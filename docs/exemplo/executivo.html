@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório executivo — prontidão pós-quântica — Empresa Exemplo</title>
+<style>
+  :root { --tinta:#191919; --suave:#666666; --grade:#e7e7e7; --eixo:#c2c2c2; --plano:#f9f9f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plano); color: var(--tinta); font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px; }
+  .folha { background: #fff; border: 1px solid rgba(11,11,11,.10); border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--tinta); padding-bottom: 10px; margin-bottom: 20px; }
+  header h1 { font-size: 22px; margin: 0; }
+  header .meta { color: var(--suave); text-align: right; font-size: 13px; }
+  h2 { font-size: 16px; margin: 24px 0 10px; }
+  .topo { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+  .heroi .rot { color: var(--suave); font-size: 13px; }
+  .heroi .valor { font-size: 64px; font-weight: 700; line-height: 1; margin: 6px 0; }
+  .heroi .valor small { font-size: 20px; color: var(--suave); font-weight: 400; }
+  .medidor { height: 10px; border-radius: 5px; background: var(--grade); overflow: hidden; margin: 8px 0; }
+  .medidor span { display: block; height: 100%; border-radius: 5px; }
+  .selo { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+  .selo i { font-style: normal; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile { border: 1px solid var(--grade); border-radius: 8px; padding: 10px 14px; }
+  .tile .v { font-size: 26px; font-weight: 600; }
+  .tile .l { color: var(--suave); font-size: 13px; }
+  .graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .barra { display: grid; grid-template-columns: 110px 1fr 40px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .barra .trilho { height: 18px; position: relative; }
+  .barra .trilho span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; min-width: 2px; transition: filter .15s; }
+  .barra:hover .trilho span { filter: brightness(.9); }
+  .barra .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .barra .rot { display: flex; gap: 6px; align-items: center; }
+  .linha-tempo { width: 100%; height: 86px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; font-size: 12px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.nw { white-space: nowrap; }
+  .decidir li { margin-bottom: 6px; }
+  .rodape { color: var(--suave); font-size: 12px; margin-top: 18px; }
+  .nota-sr { position: absolute; left: -9999px; }
+  @media print {
+    body { background: #fff; font-size: 12px; } table { font-size: 10.5px; } th, td { padding: 3px 5px; } .decidir li { margin-bottom: 2px; }
+    .heroi .valor { font-size: 52px; } h2 { margin: 14px 0 6px; } main { padding: 0; max-width: none; }
+    .folha { border: 0; padding: 0; margin: 0; break-after: page; }
+    .folha:last-child { break-after: auto; }
+    tr { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section class="folha">
+  <header>
+    <div>
+      <div style="color:var(--suave);font-size:13px">Relatório executivo</div>
+      <h1>Prontidão pós-quântica — Empresa Exemplo</h1>
+    </div>
+    <div class="meta">17 de dezembro de 2026<br>1 sistema(s) e servidor(es) avaliados</div>
+  </header>
+
+  <div class="topo">
+    <div class="heroi">
+      <div class="rot">Nota de prontidão</div>
+      <div class="valor">0 <small>de 100</small></div>
+      <div class="medidor" role="img" aria-label="Nota 0 de 100"><span style="width: 0%; background: #dc3c3d"></span></div>
+      <div class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i> Situação: Crítica</div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="v">28</div><div class="l">problemas já exploráveis hoje</div></div>
+      <div class="tile"><div class="v">26</div><div class="l">pontos que um computador quântico quebrará</div></div>
+      <div class="tile"><div class="v">69</div><div class="l">itens que exigem ação</div></div>
+      <div class="tile"><div class="v">4 anos</div><div class="l">até RSA e ECC ficarem obsoletos (2030)</div></div>
+    </div>
+  </div>
+
+  <div class="graficos">
+    <div>
+      <h2>Achados por nível de risco</h2>
+      
+      <div class="barra" title="Crítico: 28 achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: #dc3c3d">▲</span>Crítico</div>
+        <div class="trilho"><span style="width: 87.5%; background: #dc3c3d"></span></div>
+        <div class="n">28</div>
+      </div>
+      
+      <div class="barra" title="Alto: 32 achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: #f18a59">●</span>Alto</div>
+        <div class="trilho"><span style="width: 100.0%; background: #f18a59"></span></div>
+        <div class="n">32</div>
+      </div>
+      
+      <div class="barra" title="Médio: 9 achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: #8a6400">◆</span>Médio</div>
+        <div class="trilho"><span style="width: 28.1%; background: #fbb315"></span></div>
+        <div class="n">9</div>
+      </div>
+      
+      <div class="barra" title="Baixo: 7 achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: #8a8a8a">○</span>Baixo</div>
+        <div class="trilho"><span style="width: 21.9%; background: #8a8a8a"></span></div>
+        <div class="n">7</div>
+      </div>
+      
+      <div class="barra" title="OK: 6 achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: #0aac23">✓</span>OK</div>
+        <div class="trilho"><span style="width: 18.8%; background: #0aac23"></span></div>
+        <div class="n">6</div>
+      </div>
+      
+    </div>
+    <div>
+      <h2>Onde estão os riscos crítico e alto</h2>
+      
+        
+        <div class="barra" title="Código: 32 achado(s)">
+          <div class="rot">Código</div>
+          <div class="trilho"><span style="width: 100.0%; background: #257de0"></span></div>
+          <div class="n">32</div>
+        </div>
+        
+        <div class="barra" title="Configuração: 21 achado(s)">
+          <div class="rot">Configuração</div>
+          <div class="trilho"><span style="width: 65.6%; background: #257de0"></span></div>
+          <div class="n">21</div>
+        </div>
+        
+        <div class="barra" title="Arquivo: 4 achado(s)">
+          <div class="rot">Arquivo</div>
+          <div class="trilho"><span style="width: 12.5%; background: #257de0"></span></div>
+          <div class="n">4</div>
+        </div>
+        
+        <div class="barra" title="Dependência: 3 achado(s)">
+          <div class="rot">Dependência</div>
+          <div class="trilho"><span style="width: 9.4%; background: #257de0"></span></div>
+          <div class="n">3</div>
+        </div>
+        
+      
+    </div>
+  </div>
+
+  <h2>O prazo</h2>
+  
+  
+  <svg class="linha-tempo" viewBox="0 0 980 86" role="img" aria-label="Linha do tempo: hoje 2026, obsoleto em 2030, proibido em 2035">
+    <line x1="30" y1="40" x2="950" y2="40" stroke="#c2c2c2" stroke-width="2"/>
+    <rect x="398.0" y="34" width="460.0" height="12" rx="4" fill="#f18a59"/>
+    <rect x="858.0" y="34" width="92.0" height="12" rx="4" fill="#dc3c3d"/>
+    <circle cx="30.0" cy="40" r="7" fill="#191919" stroke="#fff" stroke-width="2"/>
+    <text x="30.0" y="18" font-size="13" text-anchor="start" fill="#191919" font-weight="600">Hoje (2026)</text>
+    <text x="398.0" y="18" font-size="13" fill="#191919" font-weight="600">2030: RSA e ECC obsoletos</text>
+    <text x="858.0" y="72" font-size="13" fill="#191919" font-weight="600" text-anchor="end">2035: proibidos</text>
+    <text x="30.0" y="72" font-size="12" fill="#666666">migração costuma levar anos: começar agora</text>
+  </svg>
+  <p style="margin:4px 0 0">Dados copiados hoje podem ser decifrados quando existir um computador quântico capaz (“colhe agora, decifra depois”). Informações que precisam ficar sigilosas por muitos anos já estão em risco. Prazos do NIST IR 8547.</p>
+</section>
+
+<section class="folha">
+  <h2 style="margin-top:0">Os 10 maiores riscos</h2>
+  
+  <table>
+    <thead><tr><th>#</th><th>Sistema</th><th>Problema</th><th>Risco</th><th>Ocorrências</th><th>Prazo</th><th>O que fazer</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num">1</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>Chave RSA curta demais (1024 bits): já pode ser quebrada hoje.</td>
+        <td><span class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i>Crítico</span></td>
+        <td class="num">4</td>
+        <td class="nw">0–6 meses</td>
+        <td>Trocar já (mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica.</td>
+      </tr>
+    
+      <tr>
+        <td class="num">2</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>MD5: resumo criptográfico quebrado, permite falsificar dados e assinaturas.</td>
+        <td><span class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i>Crítico</span></td>
+        <td class="num">6</td>
+        <td class="nw">0–6 meses</td>
+        <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+      </tr>
+    
+      <tr>
+        <td class="num">3</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>3DES: cifra antiga, dados protegidos por ela podem ser lidos por terceiros.</td>
+        <td><span class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i>Crítico</span></td>
+        <td class="num">6</td>
+        <td class="nw">0–6 meses</td>
+        <td>Trocar por AES-256-GCM.</td>
+      </tr>
+    
+      <tr>
+        <td class="num">4</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>RSA em assinatura digital: um computador quântico quebrará; dados copiados hoje poderão ser lidos no futuro.</td>
+        <td><span class="selo" style="color: #f18a59"><i aria-hidden="true">●</i>Alto</span></td>
+        <td class="num">6</td>
+        <td class="nw">6–18 meses</td>
+        <td>Assinatura de longa duração: migrar para SLH-DSA (FIPS 205).</td>
+      </tr>
+    
+      <tr>
+        <td class="num">5</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>EC em criptografia de chave pública: um computador quântico quebrará; dados copiados hoje poderão ser lidos no futuro.</td>
+        <td><span class="selo" style="color: #f18a59"><i aria-hidden="true">●</i>Alto</span></td>
+        <td class="num">2</td>
+        <td class="nw">6–18 meses</td>
+        <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204).</td>
+      </tr>
+    
+      <tr>
+        <td class="num">6</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>SHA-1: resumo criptográfico quebrado, permite falsificar dados e assinaturas.</td>
+        <td><span class="selo" style="color: #f18a59"><i aria-hidden="true">●</i>Alto</span></td>
+        <td class="num">9</td>
+        <td class="nw">6–18 meses</td>
+        <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+      </tr>
+    
+      <tr>
+        <td class="num">7</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>Cifra AES em modo ECB: revela padrões dos dados protegidos.</td>
+        <td><span class="selo" style="color: #f18a59"><i aria-hidden="true">●</i>Alto</span></td>
+        <td class="num">3</td>
+        <td class="nw">6–18 meses</td>
+        <td>Modo ECB vaza padrões dos dados.</td>
+      </tr>
+    
+      <tr>
+        <td class="num">8</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>Biblioteca pycrypto: biblioteca abandonada desde 2013, com falhas conhecidas.</td>
+        <td><span class="selo" style="color: #f18a59"><i aria-hidden="true">●</i>Alto</span></td>
+        <td class="num">1</td>
+        <td class="nw">6–18 meses</td>
+        <td>Trocar por cryptography (47+) ou pycryptodome.</td>
+      </tr>
+    
+      <tr>
+        <td class="num">9</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>Conexões com TLS 1.0: protocolo obsoleto, com ataques conhecidos.</td>
+        <td><span class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i>Crítico</span></td>
+        <td class="num">3</td>
+        <td class="nw">0–6 meses</td>
+        <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+      </tr>
+    
+      <tr>
+        <td class="num">10</td>
+        <td class="nw">sistema-exemplo</td>
+        <td>Conexões com TLS 1.1: protocolo obsoleto, com ataques conhecidos.</td>
+        <td><span class="selo" style="color: #dc3c3d"><i aria-hidden="true">▲</i>Crítico</span></td>
+        <td class="num">2</td>
+        <td class="nw">0–6 meses</td>
+        <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+
+  <h2>O que decidir agora</h2>
+  <ol class="decidir">
+    <li><strong>Nomear um responsável e aprovar a Fase 1 (0 a 6 meses)</strong>: corrigir os 28 problemas já exploráveis e ativar proteção híbrida pós-quântica nos sistemas expostos à internet.</li>
+    <li><strong>Exigir plano pós-quântico de fornecedores</strong> em contratos novos e renovações (bancos de dados, nuvem, certificados, VPN).</li>
+    <li><strong>Repetir este inventário a cada trimestre</strong> e incluí-lo na esteira de desenvolvimento, para que nenhum sistema novo nasça vulnerável.</li>
+  </ol>
+
+  <p class="rodape">Gerado pelo pqscan 0.5.0. Inventário completo em relatorio.html, achados.csv e cbom.json (CycloneDX 1.6). A nota de prontidão considera os achados por sistema avaliado: 100 − (críticos × 10 + altos × 4 + médios × 1) ÷ nº de sistemas.</p>
+</section>
+
+</main>
+</body>
+</html>

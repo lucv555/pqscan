@@ -1,0 +1,103 @@
+# Benchmark público do pqscan: 100 casos (positivos e negativos) nas 5 linguagens.
+# esperado: algoritmos que DEVEM ser encontrados (nomes canônicos). Lista vazia = não deve achar nada.
+# Casos marcados com "dificil" são conhecidos por enganar análise por texto (regex).
+- {id: 1, lang: py, esperado: [MD5], codigo: "import hashlib\nh = hashlib.md5(b'x')"}
+- {id: 2, lang: py, esperado: [SHA-1], codigo: "import hashlib\nh = hashlib.sha1(dados)"}
+- {id: 3, lang: py, esperado: [MD5], codigo: "import hashlib\nh = hashlib.new('md5', dados)"}
+- {id: 4, lang: py, esperado: [RSA], codigo: "from cryptography.hazmat.primitives.asymmetric import rsa\nk = rsa.generate_private_key(public_exponent=65537, key_size=2048)"}
+- {id: 5, lang: py, esperado: [EC], codigo: "from cryptography.hazmat.primitives.asymmetric import ec\nk = ec.generate_private_key(ec.SECP384R1())"}
+- {id: 6, lang: py, esperado: [DSA], codigo: "from cryptography.hazmat.primitives.asymmetric import dsa\nk = dsa.generate_private_key(key_size=2048)"}
+- {id: 7, lang: py, esperado: [Ed25519], codigo: "from cryptography.hazmat.primitives.asymmetric import ed25519\nk = ed25519.Ed25519PrivateKey.generate()"}
+- {id: 8, lang: py, esperado: [X25519], codigo: "from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey\nk = X25519PrivateKey.generate()"}
+- {id: 9, lang: py, esperado: [SHA-1], codigo: "from cryptography.hazmat.primitives import hashes\nh = hashes.Hash(hashes.SHA1())"}
+- {id: 10, lang: py, esperado: [SHA-256], codigo: "from cryptography.hazmat.primitives import hashes\nh = hashes.Hash(hashes.SHA256())"}
+- {id: 11, lang: py, esperado: [3DES], codigo: "from cryptography.hazmat.primitives.ciphers import algorithms\nc = algorithms.TripleDES(chave)"}
+- {id: 12, lang: py, esperado: [AES-ECB], codigo: "from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes\nc = Cipher(algorithms.AES(k), modes.ECB())"}
+- {id: 13, lang: py, esperado: [RC4], codigo: "from cryptography.hazmat.primitives.ciphers import algorithms\nc = algorithms.ARC4(k)"}
+- {id: 14, lang: py, esperado: [RSA], codigo: "from Crypto.PublicKey import RSA\nk = RSA.generate(1024)"}
+- {id: 15, lang: py, esperado: [3DES], codigo: "from Crypto.Cipher import DES3\nc = DES3.new(k, DES3.MODE_CBC)"}
+- {id: 16, lang: py, esperado: [RSA], codigo: "import jwt\nt = jwt.encode(p, k, algorithm='RS256')"}
+- {id: 17, lang: py, esperado: [ECDSA], codigo: "import jwt\nd = jwt.decode(t, k, algorithms=['ES256'])"}
+- {id: 18, lang: py, esperado: [TLS 1.0], codigo: "import ssl\nctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1)"}
+- {id: 19, lang: py, esperado: [ML-KEM-768], codigo: "import oqs\nkem = oqs.KeyEncapsulation('ML-KEM-768')"}
+- {id: 20, lang: py, esperado: [Blowfish], codigo: "from Crypto.Cipher import Blowfish\nc = Blowfish.new(k, Blowfish.MODE_CBC)"}
+- {id: 21, lang: py, esperado: [MD5], dificil: true, codigo: "import hashlib\nh = hashlib.new(\n    'md5',\n    dados,\n)"}
+- {id: 22, lang: py, esperado: [RSA], codigo: "from cryptography.hazmat.primitives.asymmetric import rsa\nk = rsa.generate_private_key(\n    public_exponent=65537,\n    key_size=1024,\n)"}
+- {id: 23, lang: py, esperado: [], dificil: true, codigo: "print('Não use hashlib.md5( para senhas')"}
+- {id: 24, lang: py, esperado: [], dificil: true, codigo: "def f():\n    \"\"\"Exemplo antigo:\n    rsa.generate_private_key(65537, 1024)\n    \"\"\"\n    return 1"}
+- {id: 25, lang: py, esperado: [], codigo: "# hashlib.sha1(x) era usado aqui\nimport hashlib\nh = hashlib.sha256(x)"}
+- {id: 26, lang: py, esperado: [], codigo: "md5sum = calcular_checksum(arquivo)\nrsa_key_path = '/etc/chaves/app.pem'"}
+- {id: 27, lang: py, esperado: [], codigo: "import hashlib\nh = hashlib.sha384(x)\ng = hashlib.blake2b(x)"}
+- {id: 28, lang: py, esperado: [], dificil: true, codigo: "AJUDA = \"\"\"\nalgorithms.TripleDES(k) é proibido\n\"\"\""}
+- {id: 29, lang: py, esperado: [HMAC-SHA512], codigo: "import jwt\nt = jwt.encode(p, segredo, algorithm='HS512')\nx = 1"}
+- {id: 30, lang: py, esperado: [], dificil: true, codigo: "logger.info(\"modes.ECB() desativado\")"}
+- {id: 31, lang: java, esperado: [RSA], codigo: "KeyPairGenerator g = KeyPairGenerator.getInstance(\"RSA\");\ng.initialize(2048);"}
+- {id: 32, lang: java, esperado: [EC], codigo: "KeyPairGenerator g = KeyPairGenerator.getInstance(\"EC\");"}
+- {id: 33, lang: java, esperado: [DSA], codigo: "KeyPairGenerator g = KeyPairGenerator.getInstance(\"DSA\");"}
+- {id: 34, lang: java, esperado: [AES-ECB], codigo: "Cipher c = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");"}
+- {id: 35, lang: java, esperado: [DES], codigo: "Cipher c = Cipher.getInstance(\"DES/CBC/PKCS5Padding\");"}
+- {id: 36, lang: java, esperado: [3DES], codigo: "Cipher c = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");"}
+- {id: 37, lang: java, esperado: [RC4], codigo: "Cipher c = Cipher.getInstance(\"RC4\");"}
+- {id: 38, lang: java, esperado: [RSA], codigo: "Cipher c = Cipher.getInstance(\"RSA/ECB/PKCS1Padding\");"}
+- {id: 39, lang: java, esperado: [MD5], codigo: "MessageDigest md = MessageDigest.getInstance(\"MD5\");"}
+- {id: 40, lang: java, esperado: [SHA-1], codigo: "MessageDigest md = MessageDigest.getInstance(\"SHA-1\");"}
+- {id: 41, lang: java, esperado: [RSA, SHA-1], codigo: "Signature s = Signature.getInstance(\"SHA1withRSA\");"}
+- {id: 42, lang: java, esperado: [ECDSA, SHA-256], codigo: "Signature s = Signature.getInstance(\"SHA256withECDSA\");"}
+- {id: 43, lang: java, esperado: [DH], codigo: "KeyAgreement ka = KeyAgreement.getInstance(\"DH\");"}
+- {id: 44, lang: java, esperado: [ECDH], codigo: "KeyAgreement ka = KeyAgreement.getInstance(\"ECDH\");"}
+- {id: 45, lang: java, esperado: [TLS 1.0], codigo: "SSLContext ctx = SSLContext.getInstance(\"TLSv1\");"}
+- {id: 46, lang: java, esperado: [MD5], codigo: "Mac m = Mac.getInstance(\"HmacMD5\");"}
+- {id: 47, lang: java, esperado: [RSA], dificil: true, codigo: "KeyPairGenerator g = KeyPairGenerator\n    .getInstance(\"RSA\");"}
+- {id: 48, lang: java, esperado: [], dificil: true, codigo: "String ajuda = \"Nunca use Cipher.getInstance(\\\"DES\\\")\";"}
+- {id: 49, lang: java, esperado: [SHA-512], codigo: "MessageDigest md = MessageDigest.getInstance(\"SHA-512\");"}
+- {id: 50, lang: java, esperado: [], dificil: true, codigo: "/*\nMessageDigest.getInstance(\"MD5\") era usado antes\n*/\nint x = 1;"}
+- {id: 51, lang: java, esperado: [], codigo: "// Cipher.getInstance(\"RC4\")\nint y = 2;"}
+- {id: 52, lang: java, esperado: [], codigo: "String md5Label = \"Checksum\";\nint rsaCount = 0;"}
+- {id: 53, lang: js, esperado: [RSA], codigo: "const crypto = require('crypto');\nconst k = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });"}
+- {id: 54, lang: js, esperado: [EC], codigo: "const crypto = require('crypto');\nconst k = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });"}
+- {id: 55, lang: js, esperado: [Ed25519], codigo: "const crypto = require('crypto');\ncrypto.generateKeyPair('ed25519', {}, cb);"}
+- {id: 56, lang: js, esperado: [MD5], codigo: "const crypto = require('crypto');\nconst h = crypto.createHash('md5').update(s).digest('hex');"}
+- {id: 57, lang: js, esperado: [SHA-1], codigo: "const crypto = require('crypto');\nconst h = crypto.createHash('sha1');"}
+- {id: 58, lang: js, esperado: [AES-ECB], codigo: "const crypto = require('crypto');\nconst c = crypto.createCipheriv('aes-128-ecb', k, null);"}
+- {id: 59, lang: js, esperado: [3DES], codigo: "const crypto = require('crypto');\nconst c = crypto.createCipheriv('des-ede3-cbc', k, iv);"}
+- {id: 60, lang: js, esperado: [AES-256], codigo: "const crypto = require('crypto');\nconst d = crypto.createDecipheriv('aes-256-gcm', k, iv);"}
+- {id: 61, lang: js, esperado: [RSA, SHA-1], codigo: "const crypto = require('crypto');\nconst s = crypto.createSign('RSA-SHA1');"}
+- {id: 62, lang: js, esperado: [RSA], codigo: "const jwt = require('jsonwebtoken');\njwt.sign(p, k, { algorithm: 'RS256' });"}
+- {id: 63, lang: js, esperado: [ECDSA], codigo: "const jwt = require('jsonwebtoken');\njwt.verify(t, k, { algorithms: ['ES384'] });"}
+- {id: 64, lang: js, esperado: [RSA], codigo: "const forge = require('node-forge');\nconst kp = forge.pki.rsa.generateKeyPair({ bits: 2048 });"}
+- {id: 65, lang: js, esperado: [ECDSA], codigo: "const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);"}
+- {id: 66, lang: js, esperado: [TLS 1.0], codigo: "const tls = require('tls');\ntls.connect({ host: h, minVersion: 'TLSv1' });"}
+- {id: 67, lang: js, esperado: [MD5], dificil: true, codigo: "const crypto = require('crypto');\nconst h = crypto.createHash(\n  'md5'\n);"}
+- {id: 68, lang: ts, esperado: [SHA-1], codigo: "import * as crypto from 'crypto';\nexport const h = (s: string): string => crypto.createHash('sha1').update(s).digest('hex');"}
+- {id: 69, lang: ts, esperado: [RSA], codigo: "import { generateKeyPairSync } from 'crypto';\nconst k = generateKeyPairSync('rsa', { modulusLength: 4096 });"}
+- {id: 70, lang: js, esperado: [], dificil: true, codigo: "const aviso = \"createHash('md5') está proibido\";"}
+- {id: 71, lang: js, esperado: [SHA-512], codigo: "const crypto = require('crypto');\nconst h = crypto.createHash('sha512');"}
+- {id: 72, lang: js, esperado: [], codigo: "// crypto.createHash('sha1')\nconst x = 1;"}
+- {id: 73, lang: js, esperado: [], dificil: true, codigo: "const doc = `\n  generateKeyPairSync('rsa') foi removido\n`;"}
+- {id: 74, lang: ts, esperado: [], codigo: "const algorithm: string = 'sha256-custom';\nexport default algorithm;"}
+- {id: 75, lang: go, esperado: [RSA], codigo: "k, _ := rsa.GenerateKey(rand.Reader, 2048)\n_ = k"}
+- {id: 76, lang: go, esperado: [ECDSA], codigo: "k, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)\n_ = k"}
+- {id: 77, lang: go, esperado: [Ed25519], codigo: "pub, priv, _ := ed25519.GenerateKey(rand.Reader)\n_, _ = pub, priv"}
+- {id: 78, lang: go, esperado: [ECDH], codigo: "c := ecdh.P256()\n_ = c"}
+- {id: 79, lang: go, esperado: [X25519], codigo: "c := ecdh.X25519()\n_ = c"}
+- {id: 80, lang: go, esperado: [MD5], codigo: "s := md5.Sum(dados)\n_ = s"}
+- {id: 81, lang: go, esperado: [SHA-1], codigo: "h := sha1.New()\n_ = h"}
+- {id: 82, lang: go, esperado: [3DES], codigo: "b, _ := des.NewTripleDESCipher(k)\n_ = b"}
+- {id: 83, lang: go, esperado: [RC4], codigo: "c, _ := rc4.NewCipher(k)\n_ = c"}
+- {id: 84, lang: go, esperado: [ML-KEM], codigo: "dk, _ := mlkem.GenerateKey768()\n_ = dk"}
+- {id: 85, lang: go, esperado: [TLS 1.0], codigo: "cfg := &tls.Config{MinVersion: tls.VersionTLS10}\n_ = cfg"}
+- {id: 86, lang: go, esperado: [], codigo: "// md5.New() removido\nh := sha256.New()\n_ = h"}
+- {id: 87, lang: go, esperado: [], dificil: true, codigo: "msg := \"rsa.GenerateKey( está proibido\"\n_ = msg"}
+- {id: 88, lang: go, esperado: [TLS 1.3], codigo: "cfg := &tls.Config{MinVersion: tls.VersionTLS13}\n_ = cfg"}
+- {id: 89, lang: cs, esperado: [RSA], codigo: "using var rsa = RSA.Create(2048);"}
+- {id: 90, lang: cs, esperado: [ECDSA], codigo: "using var e = ECDsa.Create();"}
+- {id: 91, lang: cs, esperado: [ECDH], codigo: "using var e = ECDiffieHellman.Create();"}
+- {id: 92, lang: cs, esperado: [MD5], codigo: "using var m = MD5.Create();"}
+- {id: 93, lang: cs, esperado: [SHA-1], codigo: "var h = SHA1.HashData(dados);"}
+- {id: 94, lang: cs, esperado: [DES], codigo: "var d = new DESCryptoServiceProvider();"}
+- {id: 95, lang: cs, esperado: [3DES], codigo: "using var t = TripleDES.Create();"}
+- {id: 96, lang: cs, esperado: [AES-ECB], codigo: "aes.Mode = CipherMode.ECB;"}
+- {id: 97, lang: cs, esperado: [TLS 1.1], codigo: "var p = SslProtocols.Tls11;"}
+- {id: 98, lang: cs, esperado: [ML-KEM], codigo: "using var k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);"}
+- {id: 99, lang: cs, esperado: [], dificil: true, codigo: "var dica = \"MD5.Create() não deve ser usado\";"}
+- {id: 100, lang: cs, esperado: [], codigo: "using var s = SHA512.Create();\n// MD5.Create()"}

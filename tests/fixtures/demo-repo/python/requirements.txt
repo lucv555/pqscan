@@ -1,0 +1,4 @@
+cryptography==41.0.7
+pycrypto==2.6.1
+pyjwt>=2.8
+requests==2.31.0

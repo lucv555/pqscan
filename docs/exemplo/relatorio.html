@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventário criptográfico e plano pós-quântico — Empresa Exemplo</title>
+<style>
+  :root { --tinta:#1b2430; --suave:#5b6675; --linha:#dde2e8; --fundo:#f6f8fa;
+          --crit:#b42318; --alto:#c4540a; --medio:#a77b00; --baixo:#3a6ea5; --ok:#2f7d4f; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--tinta);
+         margin: 0; line-height: 1.5; font-size: 14px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 28px; }
+  h1 { font-size: 30px; margin: 0 0 4px; } h2 { font-size: 21px; margin: 40px 0 12px; border-bottom: 2px solid var(--linha); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  .capa { border-bottom: 4px solid var(--tinta); padding-bottom: 24px; }
+  .capa .org { font-size: 20px; color: var(--suave); }
+  .meta { color: var(--suave); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; background: #fff; }
+  .card .n { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .card .l { color: var(--suave); font-size: 13px; }
+  .nota { display: flex; align-items: center; gap: 20px; margin: 12px 0; }
+  .nota .valor { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .barra { height: 12px; background: var(--linha); border-radius: 6px; overflow: hidden; width: 280px; }
+  .barra span { display: block; height: 100%; }
+  .r-CRITICO { color: var(--crit); } .r-ALTO { color: var(--alto); } .r-MEDIO { color: var(--medio); }
+  .r-BAIXO { color: var(--baixo); } .r-OK { color: var(--ok); }
+  .selo { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .s-CRITICO { background: var(--crit); } .s-ALTO { background: var(--alto); } .s-MEDIO { background: var(--medio); }
+  .s-BAIXO { background: var(--baixo); } .s-OK { background: var(--ok); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  th { background: var(--fundo); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.mono { min-width: 210px; word-break: break-word; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px; word-break: break-all; }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .filtros input, .filtros select { padding: 6px 8px; border: 1px solid var(--linha); border-radius: 6px; font: inherit; }
+  .filtros input { flex: 1; min-width: 220px; }
+  .fase { border-left: 4px solid var(--tinta); padding: 4px 0 4px 14px; margin: 14px 0; }
+  .fase .qtd { color: var(--suave); }
+  .aviso { background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 16px; }
+  ol.top li { margin-bottom: 10px; }
+  .pequeno { font-size: 12px; color: var(--suave); }
+  @media print {
+    main { padding: 0; max-width: none; } .filtros { display: none; }
+    h2 { break-after: avoid; } tr, .fase, .card { break-inside: avoid; }
+    .capa { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section class="capa">
+  <div class="meta">Relatório de inventário criptográfico</div>
+  <h1>Prontidão pós-quântica</h1>
+  <div class="org">Empresa Exemplo</div>
+  <p class="meta">Data: 17 de dezembro de 2026<br>
+  Escopo: 1 repositório(s) e 0 servidor(es) TLS<br>
+  Gerado pelo pqscan 0.5.0</p>
+  <p class="pequeno">Repositórios: <span class="mono">sistema-exemplo</span></p>
+  
+</section>
+
+<h2>1. Resumo executivo</h2>
+<div class="nota">
+  
+  
+  <div class="valor" style="color: var(--crit)">0</div>
+  <div>
+    <div><strong>Nota de prontidão pós-quântica</strong> (0 a 100)</div>
+    <div class="barra"><span style="width: 0%; background: var(--crit)"></span></div>
+    <div class="pequeno">Quanto maior, mais preparada a organização está. Calculada pelos achados por ativo varrido.</div>
+  </div>
+</div>
+<div class="cards">
+  
+  <div class="card"><div class="n r-CRITICO">28</div><div class="l">Crítico</div></div>
+  
+  <div class="card"><div class="n r-ALTO">32</div><div class="l">Alto</div></div>
+  
+  <div class="card"><div class="n r-MEDIO">9</div><div class="l">Médio</div></div>
+  
+  <div class="card"><div class="n r-BAIXO">7</div><div class="l">Baixo</div></div>
+  
+  <div class="card"><div class="n r-OK">6</div><div class="l">OK</div></div>
+  
+  <div class="card"><div class="n">26</div><div class="l">Vulneráveis a computador quântico</div></div>
+</div>
+<div class="aviso">
+  <p><strong>Por que agir agora.</strong> O NIST, órgão de padrões dos EUA seguido no mundo todo, definiu que RSA e criptografia de curvas elípticas serão considerados obsoletos em 2030 e proibidos a partir de 2035 (NIST IR 8547).</p>
+  <p>Dados interceptados hoje podem ser guardados e decifrados no futuro por um computador quântico. É o risco “colhe agora, decifra depois”: informações que precisam continuar sigilosas por muitos anos já estão expostas.</p>
+  <p>Migrar a criptografia de uma organização inteira costuma levar vários anos. Este inventário é o primeiro passo obrigatório: mostra onde a criptografia está e o que migrar primeiro.</p>
+</div>
+
+<h2>2. As 10 prioridades</h2>
+
+<ol class="top">
+
+  <li><span class="selo s-CRITICO">Crítico</span> <strong>RSA 1024 bits</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:11</span> (Código)<br>
+  <span>O que fazer: Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude), colhe agora, decifra depois (Mosca).</span>
+  </li>
+
+  <li><span class="selo s-CRITICO">Crítico</span> <strong>MD5</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:17</span> (Código)<br>
+  <span>O que fazer: Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-CRITICO">Crítico</span> <strong>3DES</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:27</span> (Código)<br>
+  <span>O que fazer: Trocar por AES-256-GCM.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-CRITICO">Crítico</span> <strong>3DES</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:4</span> (Código)<br>
+  <span>O que fazer: Trocar por AES-256-GCM.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-ALTO">Alto</span> <strong>EC</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:12</span> (Código)<br>
+  <span>O que fazer: Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude), colhe agora, decifra depois (Mosca).</span>
+  </li>
+
+  <li><span class="selo s-ALTO">Alto</span> <strong>RSA</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:31</span> (Código)<br>
+  <span>O que fazer: Assinatura de longa duração: migrar para SLH-DSA (FIPS 205). Na transição, assinatura híbrida clássica + PQC.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude), colhe agora, decifra depois (Mosca).</span>
+  </li>
+
+  <li><span class="selo s-ALTO">Alto</span> <strong>SHA-1</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:21</span> (Código)<br>
+  <span>O que fazer: Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-ALTO">Alto</span> <strong>AES-ECB</strong>
+  em <span class="mono">sistema-exemplo/python/app.py:27</span> (Código)<br>
+  <span>O que fazer: Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-ALTO">Alto</span> <strong>pycrypto</strong>
+  em <span class="mono">sistema-exemplo/python/requirements.txt:2</span> (Dependência)<br>
+  <span>O que fazer: Trocar por cryptography (47+) ou pycryptodome.</span>
+  <br><span class="pequeno">Prioridade elevada por: exposto à internet, dado sensível (saude).</span>
+  </li>
+
+  <li><span class="selo s-CRITICO">Crítico</span> <strong>RSA 1024 bits</strong>
+  em <span class="mono">sistema-exemplo/certs/sha1-autoassinado.pem</span> (Arquivo)<br>
+  <span>O que fazer: Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</span>
+  
+  </li>
+
+</ol>
+
+
+
+
+<h2>3. Roteiro de migração</h2>
+
+<div class="fase">
+  <h3>Fase 1 — 0 a 6 meses: Eliminar o que já está quebrado e preparar a base</h3>
+  <ul><li>Corrigir os 28 achados críticos (MD5, SHA-1, DES/3DES, RC4, RSA abaixo de 2048 bits, TLS 1.0/1.1).</li><li>Ativar TLS 1.3 com o grupo híbrido X25519MLKEM768 nos sistemas expostos à internet.</li><li>Nomear um responsável pela migração e incluir o pqscan na esteira de desenvolvimento para evitar novos usos.</li><li>Exigir de fornecedores um plano pós-quântico nos contratos novos.</li></ul>
+</div>
+
+<div class="fase">
+  <h3>Fase 2 — 6 a 18 meses: Proteger primeiro o que tem dado sensível ou de longa duração</h3>
+  <ul><li>Migrar os 5 achados de risco alto com prioridade elevada (dados sensíveis, expostos ou de longa duração).</li><li>Trocas de chave: híbrido X25519MLKEM768, depois ML-KEM-768 (FIPS 203).</li><li>Assinaturas novas: ML-DSA-65 (FIPS 204), em modo híbrido durante a transição; SLH-DSA (FIPS 205) para documentos de longa guarda.</li><li>Testar compatibilidade de clientes, balanceadores e HSMs antes de cada mudança.</li></ul>
+</div>
+
+<div class="fase">
+  <h3>Fase 3 — 18 a 36 meses: Concluir a migração antes do prazo de 2030</h3>
+  <ul><li>Tratar os 36 achados restantes de risco alto e médio.</li><li>Atualizar a PKI interna para emitir certificados pós-quânticos ou híbridos.</li><li>Padronizar AES-256-GCM e SHA-384 para dados de longa duração.</li><li>Desligar RSA e ECC remanescentes e repetir o inventário para comprovar a conclusão.</li></ul>
+</div>
+
+
+<h2>4. Todos os achados (82)</h2>
+<div class="filtros">
+  <input id="busca" type="search" placeholder="Filtrar por algoritmo, arquivo, servidor..." aria-label="Filtrar achados">
+  <select id="frisco" aria-label="Filtrar por risco"><option value="">Todos os riscos</option>
+    <option value="CRITICO">Crítico</option><option value="ALTO">Alto</option><option value="MEDIO">Médio</option><option value="BAIXO">Baixo</option><option value="OK">OK</option></select>
+  <select id="forigem" aria-label="Filtrar por origem"><option value="">Todas as origens</option>
+    <option value="code">Código</option><option value="file">Arquivo</option><option value="config">Configuração</option><option value="tls">Rede (TLS)</option><option value="dependency">Dependência</option></select>
+</div>
+<table id="achados">
+  <thead><tr><th>Risco</th><th>Prior.</th><th>Algoritmo</th><th>Tipo</th><th>Local</th><th>Origem</th><th>Confiança</th><th>Recomendação</th></tr></thead>
+  <tbody>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">7</td>
+      <td>RSA (1024)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="chave = rsa.generate_private_key(public_exponent=65537, key_size=1024)">sistema-exemplo/python/app.py:11</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">6</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="return hashlib.md5(senha.encode()).hexdigest()">sistema-exemplo/python/app.py:17</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">6</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="return Cipher(algorithms.TripleDES(chave), modes.ECB())">sistema-exemplo/python/app.py:27</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">6</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="from Crypto.Cipher import DES3">sistema-exemplo/python/app.py:4</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">6</td>
+      <td>EC</td>
+      <td>Chave pública</td>
+      <td class="mono" title="curva = ec.generate_private_key(ec.SECP256R1())">sistema-exemplo/python/app.py:12</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">6</td>
+      <td>RSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="return jwt.encode(payload, chave_privada, algorithm=&#34;RS256&#34;)">sistema-exemplo/python/app.py:31</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Assinatura de longa duração: migrar para SLH-DSA (FIPS 205). Na transição, assinatura híbrida clássica + PQC.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">5</td>
+      <td>SHA-1</td>
+      <td>Hash</td>
+      <td class="mono" title="h = hashes.Hash(hashes.SHA1())">sistema-exemplo/python/app.py:21</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">5</td>
+      <td>AES-ECB</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="return Cipher(algorithms.TripleDES(chave), modes.ECB())">sistema-exemplo/python/app.py:27</td>
+      <td>Código</td>
+      <td>Média</td>
+      <td>Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="dependency">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">5</td>
+      <td>pycrypto</td>
+      <td>Outro</td>
+      <td class="mono" title="Biblioteca abandonada desde 2013, com falhas conhecidas.">sistema-exemplo/python/requirements.txt:2</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Trocar por cryptography (47+) ou pycryptodome.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="file">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>RSA (1024)</td>
+      <td>Assinatura</td>
+      <td class="mono" title="Certificado CN=sha1.teste (válido até 2027-12-16)">sistema-exemplo/certs/sha1-autoassinado.pem</td>
+      <td>Arquivo</td>
+      <td>Alta</td>
+      <td>Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="file">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>SHA-1</td>
+      <td>Assinatura</td>
+      <td class="mono" title="Hash da assinatura do certificado CN=sha1.teste">sistema-exemplo/certs/sha1-autoassinado.pem</td>
+      <td>Arquivo</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="secret_hash: md5">sistema-exemplo/config/app.yaml:3</td>
+      <td>Configuração</td>
+      <td>Média</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>TLS 1.0</td>
+      <td>Protocolo</td>
+      <td class="mono" title="ssl_protocols TLSv1 TLSv1.1 TLSv1.2;">sistema-exemplo/config/nginx.conf:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>TLS 1.1</td>
+      <td>Protocolo</td>
+      <td class="mono" title="ssl_protocols TLSv1 TLSv1.1 TLSv1.2;">sistema-exemplo/config/nginx.conf:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>RC4</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>RSA (1024)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="default_bits = 1024">sistema-exemplo/config/openssl.cnf:2</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>SHA-1</td>
+      <td>Assinatura</td>
+      <td class="mono" title="default_md = sha1">sistema-exemplo/config/openssl.cnf:3</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>TLS 1.0</td>
+      <td>Protocolo</td>
+      <td class="mono" title="MinProtocol = TLSv1">sistema-exemplo/config/openssl.cnf:6</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>DH (1024)</td>
+      <td>Troca de chaves</td>
+      <td class="mono" title="KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com">sistema-exemplo/config/sshd_config:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com">sistema-exemplo/config/sshd_config:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="config">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>SHA-1</td>
+      <td>Assinatura</td>
+      <td class="mono" title="HostKeyAlgorithms ssh-rsa,ssh-ed25519">sistema-exemplo/config/sshd_config:7</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="using var md5 = MD5.Create();">sistema-exemplo/csharp/Seguranca.cs:10</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="var des = new DESCryptoServiceProvider();">sistema-exemplo/csharp/Seguranca.cs:12</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>TLS 1.1</td>
+      <td>Protocolo</td>
+      <td class="mono" title="var proto = SslProtocols.Tls11;">sistema-exemplo/csharp/Seguranca.cs:13</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>RSA (1024)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="using var rsa = RSA.Create(1024);">sistema-exemplo/csharp/Seguranca.cs:8</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="_ = md5.Sum([]byte(&#34;x&#34;))">sistema-exemplo/go/main.go:17</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>TLS 1.0</td>
+      <td>Protocolo</td>
+      <td class="mono" title="cfg := &amp;tls.Config{MinVersion: tls.VersionTLS10}">sistema-exemplo/go/main.go:20</td>
+      <td>Código</td>
+      <td>Média</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="return MessageDigest.getInstance(&#34;MD5&#34;).digest(dados);">sistema-exemplo/java/Cripto.java:18</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>SHA-1</td>
+      <td>Assinatura</td>
+      <td class="mono" title="return Signature.getInstance(&#34;SHA1withRSA&#34;);">sistema-exemplo/java/Cripto.java:22</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="return Cipher.getInstance(&#34;DESede/CBC/PKCS5Padding&#34;);">sistema-exemplo/java/Cripto.java:26</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>MD5</td>
+      <td>Hash</td>
+      <td class="mono" title="export const md5 = (s: string) =&gt; crypto.createHash(&#39;md5&#39;).update(s).digest(&#39;hex&#39;);">sistema-exemplo/js/legado.ts:3</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="CRITICO" data-origem="code">
+      <td><span class="selo s-CRITICO">Crítico</span></td>
+      <td class="num">4</td>
+      <td>3DES</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="export const des = (k: Buffer, iv: Buffer) =&gt; crypto.createCipheriv(&#39;des-ede3-cbc&#39;, k, iv);">sistema-exemplo/js/legado.ts:4</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="dependency">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">4</td>
+      <td>cryptography</td>
+      <td>Outro</td>
+      <td class="mono" title="Biblioteca criptográfica principal do Python. A versão 41.0.7 é anterior à 47.0.0, que traz os algoritmos pós-quânticos.">sistema-exemplo/python/requirements.txt:1</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Manter atualizada; ML-KEM e ML-DSA disponíveis a partir da 47 (com OpenSSL 3.5 a partir da 48).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="file">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>Ed25519 (256)</td>
+      <td>Assinatura</td>
+      <td class="mono" title="Chave pública Ed25519 256 bits (SSH)">sistema-exemplo/certs/deploy_ed25519.pub</td>
+      <td>Arquivo</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="file">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA (2048)</td>
+      <td>Assinatura</td>
+      <td class="mono" title="Certificado CN=rsa2048.teste (válido até 2027-01-01)">sistema-exemplo/certs/rsa2048.crt</td>
+      <td>Arquivo</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>ECDSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="SIGNING_ALG=ES256">sistema-exemplo/config/.env:1</td>
+      <td>Configuração</td>
+      <td>Média</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>SHA-1</td>
+      <td>Hash</td>
+      <td class="mono" title="PASSWORD_HASH=sha1">sistema-exemplo/config/.env:2</td>
+      <td>Configuração</td>
+      <td>Média</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA</td>
+      <td>Chave pública</td>
+      <td class="mono" title="algorithm: RS256">sistema-exemplo/config/app.yaml:2</td>
+      <td>Configuração</td>
+      <td>Média</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>ECDH</td>
+      <td>Troca de chaves</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="HostKey /etc/ssh/ssh_host_rsa_key">sistema-exemplo/config/sshd_config:2</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>Ed25519</td>
+      <td>Assinatura</td>
+      <td class="mono" title="HostKey /etc/ssh/ssh_host_ed25519_key">sistema-exemplo/config/sshd_config:3</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>X25519 (256)</td>
+      <td>Troca de chaves</td>
+      <td class="mono" title="KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com">sistema-exemplo/config/sshd_config:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="HostKeyAlgorithms ssh-rsa,ssh-ed25519">sistema-exemplo/config/sshd_config:7</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="config">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>Ed25519</td>
+      <td>Assinatura</td>
+      <td class="mono" title="HostKeyAlgorithms ssh-rsa,ssh-ed25519">sistema-exemplo/config/sshd_config:7</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>SHA-1</td>
+      <td>Hash</td>
+      <td class="mono" title="using var sha1 = SHA1.Create();">sistema-exemplo/csharp/Seguranca.cs:11</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>ECDSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="using var ecdsa = ECDsa.Create();">sistema-exemplo/csharp/Seguranca.cs:9</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="dependency">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>github.com/dgrijalva/jwt-go</td>
+      <td>Outro</td>
+      <td class="mono" title="Biblioteca arquivada, com falha conhecida.">sistema-exemplo/go/go.mod:6</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Trocar por github.com/golang-jwt/jwt.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA (2048)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="k, _ := rsa.GenerateKey(rand.Reader, 2048)">sistema-exemplo/go/main.go:15</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>ECDSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="e, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)">sistema-exemplo/go/main.go:16</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>SHA-1</td>
+      <td>Hash</td>
+      <td class="mono" title="h := sha1.New()">sistema-exemplo/go/main.go:18</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>AES-ECB</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="Cipher c = Cipher.getInstance(&#34;AES/ECB/PKCS5Padding&#34;);">sistema-exemplo/java/Cripto.java:12</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="return Signature.getInstance(&#34;SHA1withRSA&#34;);">sistema-exemplo/java/Cripto.java:22</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA (2048)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="KeyPairGenerator kpg = KeyPairGenerator.getInstance(&#34;RSA&#34;);">sistema-exemplo/java/Cripto.java:6</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="dependency">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>crypto-js</td>
+      <td>Outro</td>
+      <td class="mono" title="Desenvolvimento descontinuado pelo mantenedor.">sistema-exemplo/js/package.json:4</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Trocar pelo módulo crypto nativo do Node ou Web Crypto.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>AES-ECB</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="const c = crypto.createCipheriv(&#39;aes-128-ecb&#39;, chave, null);">sistema-exemplo/js/server.js:12</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>ECDSA</td>
+      <td>Assinatura</td>
+      <td class="mono" title="return jwt.sign(p, privateKey, { algorithm: &#39;ES256&#39; });">sistema-exemplo/js/server.js:17</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>RSA (2048)</td>
+      <td>Chave pública</td>
+      <td class="mono" title="const { publicKey, privateKey } = crypto.generateKeyPairSync(&#39;rsa&#39;, { modulusLength: 2048 });">sistema-exemplo/js/server.js:4</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>EC</td>
+      <td>Chave pública</td>
+      <td class="mono" title="const ecPair = crypto.generateKeyPairSync(&#39;ec&#39;, { namedCurve: &#39;prime256v1&#39; });">sistema-exemplo/js/server.js:5</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição.</td>
+    </tr>
+  
+    <tr data-risco="ALTO" data-origem="code">
+      <td><span class="selo s-ALTO">Alto</span></td>
+      <td class="num">3</td>
+      <td>SHA-1</td>
+      <td>Hash</td>
+      <td class="mono" title="return crypto.createHash(&#39;sha1&#39;).update(s).digest(&#39;hex&#39;);">sistema-exemplo/js/server.js:8</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="dependency">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">3</td>
+      <td>pyjwt</td>
+      <td>Outro</td>
+      <td class="mono" title="Tokens JWT.">sistema-exemplo/python/requirements.txt:3</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="config">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>TLS 1.2</td>
+      <td>Protocolo</td>
+      <td class="mono" title="ssl_protocols TLSv1 TLSv1.1 TLSv1.2;">sistema-exemplo/config/nginx.conf:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="config">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>AES-128</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM (resiste ao algoritmo de Grover).</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="config">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>AES-128</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com">sistema-exemplo/config/sshd_config:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Trocar por AES-256-GCM (resiste ao algoritmo de Grover).</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="config">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>HMAC-MD5</td>
+      <td>MAC</td>
+      <td class="mono" title="MACs hmac-md5,hmac-sha2-256">sistema-exemplo/config/sshd_config:6</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Revisar manualmente o uso deste algoritmo.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="dependency">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>Portable.BouncyCastle</td>
+      <td>Outro</td>
+      <td class="mono" title="Pacote antigo do Bouncy Castle.">sistema-exemplo/csharp/Demo.csproj:6</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Migrar para BouncyCastle.Cryptography 2.x.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="dependency">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>Go 1.22</td>
+      <td>Outro</td>
+      <td class="mono" title="Versões do Go anteriores à 1.24 não têm crypto/mlkem nem o grupo híbrido X25519MLKEM768 no TLS.">sistema-exemplo/go/go.mod:3</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Atualizar para Go 1.24 ou mais novo.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="dependency">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>org.bouncycastle:bcpkix-jdk18on</td>
+      <td>Outro</td>
+      <td class="mono" title="Bouncy Castle. A versão 1.78.1 é anterior à 1.79, que traz os algoritmos pós-quânticos.">sistema-exemplo/java/pom.xml:13</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Usar 1.79+ para os algoritmos pós-quânticos padronizados pelo NIST.</td>
+    </tr>
+  
+    <tr data-risco="MEDIO" data-origem="dependency">
+      <td><span class="selo s-MEDIO">Médio</span></td>
+      <td class="num">2</td>
+      <td>org.bouncycastle:bcprov-jdk15on</td>
+      <td>Outro</td>
+      <td class="mono" title="Linha jdk15on do Bouncy Castle, descontinuada.">sistema-exemplo/java/pom.xml:8</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Migrar para bcprov-jdk18on 1.79+ (ML-KEM, ML-DSA e SLH-DSA).</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="file">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>SHA-256</td>
+      <td>Assinatura</td>
+      <td class="mono" title="Hash da assinatura do certificado CN=rsa2048.teste">sistema-exemplo/certs/rsa2048.crt</td>
+      <td>Arquivo</td>
+      <td>Alta</td>
+      <td>Adequado. Nenhuma ação imediata.</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="config">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>HMAC-SHA1</td>
+      <td>MAC</td>
+      <td class="mono" title="ssl_ciphers &#39;ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL&#39;;">sistema-exemplo/config/nginx.conf:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Ainda seguro como HMAC, mas trocar por HMAC-SHA256.</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="dependency">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>.NET net8.0</td>
+      <td>Outro</td>
+      <td class="mono" title="ML-KEM e ML-DSA nativos (MLKem, MLDsa) só existem a partir do .NET 10.">sistema-exemplo/csharp/Demo.csproj:3</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Planejar atualização para .NET 10+ antes da migração pós-quântica.</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="dependency">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>System.IdentityModel.Tokens.Jwt</td>
+      <td>Outro</td>
+      <td class="mono" title="Tokens JWT.">sistema-exemplo/csharp/Demo.csproj:7</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico.</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="dependency">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>golang.org/x/crypto</td>
+      <td>Outro</td>
+      <td class="mono" title="Pacotes criptográficos extras do Go.">sistema-exemplo/go/go.mod:7</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Manter atualizada.</td>
+    </tr>
+  
+    <tr data-risco="BAIXO" data-origem="dependency">
+      <td><span class="selo s-BAIXO">Baixo</span></td>
+      <td class="num">1</td>
+      <td>jsonwebtoken</td>
+      <td>Outro</td>
+      <td class="mono" title="Tokens JWT.">sistema-exemplo/js/package.json:5</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="config">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>AES-256</td>
+      <td>Cifra simétrica</td>
+      <td class="mono" title="cipher: aes-256-gcm">sistema-exemplo/config/app.yaml:5</td>
+      <td>Configuração</td>
+      <td>Média</td>
+      <td>Adequado. Nenhuma ação necessária.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="config">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>sntrup761x25519</td>
+      <td>Troca de chaves</td>
+      <td class="mono" title="KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com">sistema-exemplo/config/sshd_config:4</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Já é pós-quântico. Manter e acompanhar as versões das bibliotecas.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="config">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>ChaCha20-Poly1305</td>
+      <td>Cifra autenticada</td>
+      <td class="mono" title="Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com">sistema-exemplo/config/sshd_config:5</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Adequado. Nenhuma ação necessária.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="config">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>HMAC-SHA256</td>
+      <td>MAC</td>
+      <td class="mono" title="MACs hmac-md5,hmac-sha2-256">sistema-exemplo/config/sshd_config:6</td>
+      <td>Configuração</td>
+      <td>Alta</td>
+      <td>Adequado. Nenhuma ação necessária.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="code">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>ML-KEM</td>
+      <td>Encapsulamento de chave</td>
+      <td class="mono" title="dk, _ := mlkem.GenerateKey768()">sistema-exemplo/go/main.go:19</td>
+      <td>Código</td>
+      <td>Alta</td>
+      <td>Já é pós-quântico. Manter e acompanhar as versões das bibliotecas.</td>
+    </tr>
+  
+    <tr data-risco="OK" data-origem="dependency">
+      <td><span class="selo s-OK">OK</span></td>
+      <td class="num">0</td>
+      <td>@noble/post-quantum</td>
+      <td>Outro</td>
+      <td class="mono" title="ML-KEM, ML-DSA e SLH-DSA.">sistema-exemplo/js/package.json:9</td>
+      <td>Dependência</td>
+      <td>Alta</td>
+      <td>Nenhuma.</td>
+    </tr>
+  
+  </tbody>
+</table>
+<p id="contador" class="pequeno"></p>
+
+<h2>5. Metodologia e limitações</h2>
+<ul>
+  <li><strong>Código-fonte</strong> (Python, Java, JavaScript/TypeScript, Go e C#): busca por padrões de uso de bibliotecas criptográficas. Pode haver falsos positivos (por exemplo, código não usado) e falsos negativos (algoritmo escolhido em tempo de execução). Cada achado traz o nível de confiança.</li>
+  <li><strong>Motor de análise de código</strong>: regras regex (Semgrep não estava instalado; a precisão é menor).</li>
+  <li><strong>Dependências</strong>: requirements.txt, pyproject.toml, package.json, pom.xml, build.gradle, go.mod e .csproj. Aponta bibliotecas criptográficas abandonadas, que só oferecem RSA/ECC ou em versões sem os algoritmos pós-quânticos.</li>
+  <li><strong>Arquivos</strong>: certificados e chaves (.pem, .crt, .cer, .der, .key, .p12, .pfx, chaves SSH). O conteúdo de chaves privadas nunca é copiado para o relatório; só tipo, tamanho e impressão digital.</li>
+  <li><strong>Configurações</strong>: nginx, Apache, OpenSSH, openssl.cnf e arquivos YAML/ENV/properties.</li>
+  <li><strong>Rede</strong>: conexão TLS com cada servidor informado: versão, cifra, troca de chaves, certificado e teste do grupo híbrido X25519MLKEM768.</li>
+  <li><strong>Classificação</strong>: Crítico = quebrado hoje (MD5, SHA-1 em assinatura, DES, 3DES, RC4, RSA abaixo de 2048 bits, TLS 1.1 ou anterior). Alto = vulnerável a computador quântico (RSA, DSA, DH, ECDH, ECDSA, Ed25519, X25519). Médio = atenção (AES-128, TLS 1.2). OK = AES-256, SHA-384/512, SHA-3, ML-KEM, ML-DSA, SLH-DSA e híbridos.</li>
+  <li><strong>Prioridade</strong> = risco base, mais 1 ponto se o sistema estiver exposto à internet, mais 1 se tratar dado sensível, mais 1 se a desigualdade de Mosca indicar risco: quando a vida útil do sigilo do dado somada ao tempo de migração passa do tempo estimado até existir um computador quântico capaz, o dado já está em risco hoje (“colhe agora, decifra depois”).</li>
+  <li><strong>Nota de prontidão</strong> = 100 − (críticos × 10 + altos × 4 + médios × 1) ÷ número de ativos varridos, com mínimo 0.</li>
+  <li>Este relatório é um ponto de partida técnico; decisões de migração devem considerar a arquitetura de cada sistema. Só varra sistemas próprios, públicos ou com autorização por escrito.</li>
+</ul>
+<p class="pequeno">Referências: NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), NIST IR 8547. Inventário completo em formato CycloneDX 1.6 no arquivo cbom.json.</p>
+
+
+</main>
+<script>
+(function () {
+  var busca = document.getElementById('busca'), fr = document.getElementById('frisco'),
+      fo = document.getElementById('forigem'), linhas = document.querySelectorAll('#achados tbody tr'),
+      cont = document.getElementById('contador');
+  function filtrar() {
+    var q = busca.value.toLowerCase(), r = fr.value, o = fo.value, n = 0;
+    linhas.forEach(function (tr) {
+      var ok = (!r || tr.dataset.risco === r) && (!o || tr.dataset.origem === o) &&
+               (!q || tr.textContent.toLowerCase().indexOf(q) >= 0);
+      tr.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    cont.textContent = n + ' de ' + linhas.length + ' achados exibidos';
+  }
+  [busca, fr, fo].forEach(function (el) { el.addEventListener('input', filtrar); });
+  filtrar();
+})();
+</script>
+</body>
+</html>

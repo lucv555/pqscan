@@ -1,0 +1,26 @@
+# Diretivas de configuração reconhecidas pelo scanner de configs.
+# kind: protocols | ciphers | groups | ssh_kex | ssh_hostkey | ssh_ciphers | ssh_macs | hostkey_path | md | bits | ssh_protocol
+diretivas:
+  # nginx
+  - {id: CF001, pattern: '^\s*ssl_protocols\s+(.+?);?\s*$', kind: protocols, app: nginx}
+  - {id: CF002, pattern: '^\s*ssl_ciphers\s+[''"]?(.+?)[''"]?;?\s*$', kind: ciphers, app: nginx}
+  - {id: CF003, pattern: '^\s*ssl_ecdh_curve\s+(.+?);?\s*$', kind: groups, app: nginx}
+  # apache
+  - {id: CF010, pattern: '^\s*SSLProtocol\s+(.+)$', kind: protocols, app: apache}
+  - {id: CF011, pattern: '^\s*(?:SSLCipherSuite|SSLProxyCipherSuite)\s+(?:TLSv1\.3\s+)?[''"]?(.+?)[''"]?\s*$', kind: ciphers, app: apache}
+  - {id: CF012, pattern: '^\s*SSLOpenSSLConfCmd\s+(?:Curves|Groups)\s+(.+)$', kind: groups, app: apache}
+  # OpenSSH
+  - {id: CF020, pattern: '^\s*KexAlgorithms\s+(.+)$', kind: ssh_kex, app: ssh}
+  - {id: CF021, pattern: '^\s*(?:HostKeyAlgorithms|PubkeyAcceptedAlgorithms|PubkeyAcceptedKeyTypes|CASignatureAlgorithms)\s+(.+)$', kind: ssh_hostkey, app: ssh}
+  - {id: CF022, pattern: '^\s*Ciphers\s+(.+)$', kind: ssh_ciphers, app: ssh}
+  - {id: CF023, pattern: '^\s*MACs\s+(.+)$', kind: ssh_macs, app: ssh}
+  - {id: CF024, pattern: '^\s*HostKey\s+(\S+)$', kind: hostkey_path, app: ssh}
+  - {id: CF025, pattern: '^\s*Protocol\s+([\d,]+)$', kind: ssh_protocol, app: ssh}
+  # openssl.cnf
+  - {id: CF030, pattern: '^\s*default_md\s*=\s*(\S+)', kind: md, app: openssl}
+  - {id: CF031, pattern: '^\s*default_bits\s*=\s*(\d+)', kind: bits, app: openssl}
+  - {id: CF032, pattern: '^\s*(?:MinProtocol|MaxProtocol)\s*=\s*(\S+)', kind: protocols, app: openssl}
+  - {id: CF033, pattern: '^\s*(?:CipherString|Ciphersuites)\s*=\s*(\S+)', kind: ciphers, app: openssl}
+  - {id: CF034, pattern: '^\s*(?:Groups|Curves)\s*=\s*(\S+)', kind: groups, app: openssl}
+# Chaves genéricas em YAML/ENV/properties/INI/TOML/JSON cujo valor é um algoritmo.
+chave_generica: '(?i)["'']?([\w.\-]*(?:alg|algorithm|algoritmo|cipher|cifra|hash|digest|signature|assinatura|signing|kex|curve|protocol|tls_version|ssl_version)[\w.\-]*)["'']?\s*[:=]\s*["'']?([\w.\-/:]+)'

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqscan"
+version = "0.5.0"
+description = "Inventário criptográfico e plano de migração pós-quântica (CBOM CycloneDX 1.6)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.12"
+authors = [{name = "lucv555"}]
+keywords = ["criptografia", "pos-quantico", "post-quantum", "cbom", "cyclonedx", "ml-dsa", "tls", "inventario"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Security :: Cryptography",
+  "Natural Language :: Portuguese (Brazilian)",
+]
+dependencies = [
+  "typer>=0.12",
+  "rich>=13",
+  "cryptography>=48",
+  "PyYAML>=6",
+  "Jinja2>=3.1",
+  "GitPython>=3.1",
+]
+
+[project.urls]
+Repositorio = "https://github.com/lucv555/pqscan"
+Problemas = "https://github.com/lucv555/pqscan/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.18"]
+semgrep = ["semgrep>=1.100"]
+
+[project.scripts]
+pqscan = "pqscan.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["pqscan*"]
+
+[tool.setuptools.package-data]
+pqscan = ["rules/*.yaml", "rules/semgrep/*.yaml", "output/templates/*.j2", "selo/verificador.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

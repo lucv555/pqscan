@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificador de selo pós-quântico</title>
+<style>
+  :root { --ink:#191919; --sub:#666; --line:#e2e2e2; --azul:#257de0; --bom:#0aac23; --ruim:#dc3c3d; --at:#8a6400; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f7f7f5; }
+  main { max-width:760px; margin:40px auto; padding:0 20px; }
+  h1 { font-size:26px; margin:0 0 4px; } .lead { color:var(--sub); margin:0 0 24px; }
+  .zonas { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  label.zona { display:block; background:#fff; border:2px dashed #c8c8c8; border-radius:10px; padding:18px 14px; text-align:center; cursor:pointer; min-height:120px; }
+  label.zona:hover, label.zona.sobre { border-color:var(--azul); }
+  label.zona.ok { border-style:solid; border-color:var(--azul); }
+  .zona b { display:block; margin-bottom:4px; } .zona small { color:var(--sub); } .zona .nome { display:block; margin-top:8px; font-size:13px; word-break:break-all; color:var(--azul); }
+  /* visualmente escondido, mas alcançável pelo teclado e por leitores de tela */
+  input[type=file] { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  label.zona { position:relative; }
+  label.zona:focus-within { outline:3px solid var(--azul); outline-offset:2px; }
+  .res { margin-top:24px; background:#fff; border-radius:10px; padding:20px 24px; border-left:6px solid var(--line); }
+  .res.bom { border-color:var(--bom); } .res.ruim { border-color:var(--ruim); } .res.atencao { border-color:var(--azul); }
+  .res h2 { margin:0 0 6px; font-size:22px; } .res.bom h2 { color:#08801b; } .res.ruim h2 { color:var(--ruim); }
+  .res ul { list-style:none; padding:0; margin:12px 0; } .res li { padding:3px 0; } li.s { color:#08801b; } li.n { color:var(--ruim); font-weight:600; }
+  .prob { color:var(--ruim); } .fp { font-size:13px; color:var(--sub); } code { font-size:13px; color:var(--ink); background:#f0f0ee; padding:1px 5px; border-radius:4px; }
+  footer { margin-top:32px; font-size:13px; color:var(--sub); }
+  @media (max-width:640px) { .zonas { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verificador de selo pós-quântico</h1>
+  <p class="lead">Confere se um documento é autêntico e não foi alterado. Os arquivos não saem do seu computador: a verificação roda toda aqui, sem internet.</p>
+  <div class="zonas">
+    <label class="zona" id="doc-zona"><b>1. Documento</b><small>o PDF ou outro arquivo</small><span class="nome" id="doc-nome"></span><input type="file" id="doc"></label>
+    <label class="zona" id="selo-zona"><b>2. Selo</b><small>arquivo .selo.json</small><span class="nome" id="selo-nome"></span><input type="file" id="selo" accept=".json"></label>
+    <label class="zona" id="chave-zona"><b>3. Chave pública</b><small>opcional: .publica.json do assinante</small><span class="nome" id="chave-nome"></span><input type="file" id="chave" accept=".json"></label>
+  </div>
+  <div id="resultado" class="res" hidden aria-live="polite" role="status"></div>
+  <footer>Assinatura híbrida: ML-DSA-65 (NIST FIPS 204, resistente a computador quântico) + Ed25519. Gerado pelo pqscan. Código aberto (Apache-2.0); bibliotecas criptográficas noble (MIT).</footer>
+</main>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

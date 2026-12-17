@@ -1,0 +1,2713 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:8386efce-88fb-4ef9-a275-aef52925f4b7",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqscan",
+          "version": "0.5.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "Empresa Exemplo",
+      "bom-ref": "alvo"
+    },
+    "timestamp": "2026-12-17T01:57:30Z"
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-0-03aef60be21c",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 11,
+            "additionalContext": "chave = rsa.generate_private_key(public_exponent=65537, key_size=1024)"
+          },
+          {
+            "location": "sistema-exemplo/config/openssl.cnf",
+            "line": 2,
+            "additionalContext": "default_bits = 1024"
+          },
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 8,
+            "additionalContext": "using var rsa = RSA.Create(1024);"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "7"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-1-064f3f63a843",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 17,
+            "additionalContext": "return hashlib.md5(senha.encode()).hexdigest()"
+          },
+          {
+            "location": "sistema-exemplo/config/app.yaml",
+            "line": 3,
+            "additionalContext": "secret_hash: md5"
+          },
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 10,
+            "additionalContext": "using var md5 = MD5.Create();"
+          },
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 17,
+            "additionalContext": "_ = md5.Sum([]byte(\"x\"))"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 18,
+            "additionalContext": "return MessageDigest.getInstance(\"MD5\").digest(dados);"
+          },
+          {
+            "location": "sistema-exemplo/js/legado.ts",
+            "line": 3,
+            "additionalContext": "export const md5 = (s: string) => crypto.createHash('md5').update(s).digest('hex');"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "6"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-2-93f8ab3cc7f0",
+      "name": "3DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 27,
+            "additionalContext": "return Cipher(algorithms.TripleDES(chave), modes.ECB())"
+          },
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 4,
+            "additionalContext": "from Crypto.Cipher import DES3"
+          },
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 5,
+            "additionalContext": "Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 26,
+            "additionalContext": "return Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");"
+          },
+          {
+            "location": "sistema-exemplo/js/legado.ts",
+            "line": 4,
+            "additionalContext": "export const des = (k: Buffer, iv: Buffer) => crypto.createCipheriv('des-ede3-cbc', k, iv);"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "6"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por AES-256-GCM."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-3-56c6d2654286",
+      "name": "EC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 12,
+            "additionalContext": "curva = ec.generate_private_key(ec.SECP256R1())"
+          },
+          {
+            "location": "sistema-exemplo/js/server.js",
+            "line": 5,
+            "additionalContext": "const ecPair = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "6"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-4-4d55264d0501",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 31,
+            "additionalContext": "return jwt.encode(payload, chave_privada, algorithm=\"RS256\")"
+          },
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 2,
+            "additionalContext": "HostKey /etc/ssh/ssh_host_rsa_key"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 7,
+            "additionalContext": "HostKeyAlgorithms ssh-rsa,ssh-ed25519"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 22,
+            "additionalContext": "return Signature.getInstance(\"SHA1withRSA\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "6"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Assinatura de longa duração: migrar para SLH-DSA (FIPS 205). Na transição, assinatura híbrida clássica + PQC."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/205/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-5-998b7d8361fb",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 21,
+            "additionalContext": "h = hashes.Hash(hashes.SHA1())"
+          },
+          {
+            "location": "sistema-exemplo/config/.env",
+            "line": 2,
+            "additionalContext": "PASSWORD_HASH=sha1"
+          },
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 11,
+            "additionalContext": "using var sha1 = SHA1.Create();"
+          },
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 18,
+            "additionalContext": "h := sha1.New()"
+          },
+          {
+            "location": "sistema-exemplo/js/server.js",
+            "line": 8,
+            "additionalContext": "return crypto.createHash('sha1').update(s).digest('hex');"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "5"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-6-15b01ca502cf",
+      "name": "AES-ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "mode": "ecb",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/app.py",
+            "line": 27,
+            "additionalContext": "return Cipher(algorithms.TripleDES(chave), modes.ECB())"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 12,
+            "additionalContext": "Cipher c = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");"
+          },
+          {
+            "location": "sistema-exemplo/js/server.js",
+            "line": 12,
+            "additionalContext": "const c = crypto.createCipheriv('aes-128-ecb', chave, null);"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "5"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "media"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-7-7b40561347b5",
+      "name": "pycrypto",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 2,
+            "additionalContext": "Biblioteca abandonada desde 2013, com falhas conhecidas."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "5"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por cryptography (47+) ou pycryptodome."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "2.6.1",
+      "purl": "pkg:pypi/pycrypto@2.6.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-8-bdeed800c3c5",
+      "name": "CN=sha1.teste",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=sha1.teste",
+          "issuerName": "CN=sha1.teste",
+          "notValidBefore": "2026-12-16T14:07:14+00:00",
+          "notValidAfter": "2027-12-16T14:07:14+00:00",
+          "certificateFormat": "X.509"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/certs/sha1-autoassinado.pem",
+            "additionalContext": "Certificado CN=sha1.teste (válido até 2027-12-16)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "file"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-9-d5f1a967c4e6",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/certs/sha1-autoassinado.pem",
+            "additionalContext": "Hash da assinatura do certificado CN=sha1.teste"
+          },
+          {
+            "location": "sistema-exemplo/config/openssl.cnf",
+            "line": 3,
+            "additionalContext": "default_md = sha1"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 7,
+            "additionalContext": "HostKeyAlgorithms ssh-rsa,ssh-ed25519"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 22,
+            "additionalContext": "return Signature.getInstance(\"SHA1withRSA\");"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config,file"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-10-47995b371626",
+      "name": "TLS 1.0",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 4,
+            "additionalContext": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;"
+          },
+          {
+            "location": "sistema-exemplo/config/openssl.cnf",
+            "line": 6,
+            "additionalContext": "MinProtocol = TLSv1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://www.rfc-editor.org/rfc/rfc8996"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-11-88fa48c57803",
+      "name": "TLS 1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 4,
+            "additionalContext": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://www.rfc-editor.org/rfc/rfc8996"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-12-097e31e13b01",
+      "name": "RC4",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por AES-256-GCM."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-13-ba534948a68a",
+      "name": "DH-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "1024",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 4,
+            "additionalContext": "KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Urgente: chave de 1024 bits já é considerada quebrável hoje. Trocar imediatamente (no mínimo RSA 3072 ou ECDSA P-256) e planejar a migração pós-quântica: troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/203/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-14-e7e52c950bb6",
+      "name": "DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 12,
+            "additionalContext": "var des = new DESCryptoServiceProvider();"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por AES-256-GCM."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-15-a9778486f282",
+      "name": "TLS 1.1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 13,
+            "additionalContext": "var proto = SslProtocols.Tls11;"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://www.rfc-editor.org/rfc/rfc8996"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-16-7ee4d700670b",
+      "name": "TLS 1.0",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 20,
+            "additionalContext": "cfg := &tls.Config{MinVersion: tls.VersionTLS10}"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "CRITICO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "media"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://www.rfc-editor.org/rfc/rfc8996"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-17-09fd1276eeb7",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 1,
+            "additionalContext": "Biblioteca criptográfica principal do Python. A versão 41.0.7 é anterior à 47.0.0, que traz os algoritmos pós-quânticos."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Manter atualizada; ML-KEM e ML-DSA disponíveis a partir da 47 (com OpenSSL 3.5 a partir da 48)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "41.0.7",
+      "purl": "pkg:pypi/cryptography@41.0.7"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-18-9cf1fb2df991",
+      "name": "Ed25519 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "size": 256
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/certs/deploy_ed25519.pub",
+            "additionalContext": "Chave pública Ed25519 256 bits (SSH)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "file"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-19-2a70eaeb78a1",
+      "name": "CN=rsa2048.teste",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=rsa2048.teste",
+          "issuerName": "CN=rsa2048.teste",
+          "notValidBefore": "2026-01-01T00:00:00+00:00",
+          "notValidAfter": "2027-01-01T00:00:00+00:00",
+          "certificateFormat": "X.509"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/certs/rsa2048.crt",
+            "additionalContext": "Certificado CN=rsa2048.teste (válido até 2027-01-01)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "file"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-20-938c056a5149",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/.env",
+            "line": 1,
+            "additionalContext": "SIGNING_ALG=ES256"
+          },
+          {
+            "location": "sistema-exemplo/csharp/Seguranca.cs",
+            "line": 9,
+            "additionalContext": "using var ecdsa = ECDsa.Create();"
+          },
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 16,
+            "additionalContext": "e, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+          },
+          {
+            "location": "sistema-exemplo/js/server.js",
+            "line": 17,
+            "additionalContext": "return jwt.sign(p, privateKey, { algorithm: 'ES256' });"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "media"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code,config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-21-b4ed40562519",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/app.yaml",
+            "line": 2,
+            "additionalContext": "algorithm: RS256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "media"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-22-29a36a80bb09",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/203/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-23-fffb0469d36f",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 3,
+            "additionalContext": "HostKey /etc/ssh/ssh_host_ed25519_key"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 7,
+            "additionalContext": "HostKeyAlgorithms ssh-rsa,ssh-ed25519"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar a assinatura para ML-DSA-65 (FIPS 204). Na transição, usar híbrido ECDSA + ML-DSA."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/204/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-24-53c016f858aa",
+      "name": "X25519-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "256",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 4,
+            "additionalContext": "KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Troca de chaves: usar o híbrido X25519MLKEM768 e depois ML-KEM-768 (FIPS 203)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/fips/203/final"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-25-f54652565c9f",
+      "name": "github.com/dgrijalva/jwt-go",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 6,
+            "additionalContext": "Biblioteca arquivada, com falha conhecida."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por github.com/golang-jwt/jwt."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "v3.2.0+incompatible",
+      "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0+incompatible"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-26-d227ddcd47f2",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 15,
+            "additionalContext": "k, _ := rsa.GenerateKey(rand.Reader, 2048)"
+          },
+          {
+            "location": "sistema-exemplo/java/Cripto.java",
+            "line": 6,
+            "additionalContext": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");"
+          },
+          {
+            "location": "sistema-exemplo/js/server.js",
+            "line": 4,
+            "additionalContext": "const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Substituir por algoritmo pós-quântico: ML-KEM-768 para troca de chaves/cifra (FIPS 203) ou ML-DSA-65 para assinatura (FIPS 204). Use híbrido na transição."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-27-a24e498b720f",
+      "name": "crypto-js",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 4,
+            "additionalContext": "Desenvolvimento descontinuado pelo mantenedor."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar pelo módulo crypto nativo do Node ou Web Crypto."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^4.2.0",
+      "purl": "pkg:npm/crypto-js@4.2.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-28-778540411a5c",
+      "name": "pyjwt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 3,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "2.8",
+      "purl": "pkg:pypi/pyjwt@2.8"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-29-209c50d07d31",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 4,
+            "additionalContext": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-30-4630e94e2e4c",
+      "name": "AES-128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          },
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 5,
+            "additionalContext": "Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por AES-256-GCM (resiste ao algoritmo de Grover)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-31-c1e5300d70de",
+      "name": "HMAC-MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 6,
+            "additionalContext": "MACs hmac-md5,hmac-sha2-256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "true"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Revisar manualmente o uso deste algoritmo."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-32-0a8db56c52e0",
+      "name": "Portable.BouncyCastle",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 6,
+            "additionalContext": "Pacote antigo do Bouncy Castle."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para BouncyCastle.Cryptography 2.x."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.9.0",
+      "purl": "pkg:nuget/Portable.BouncyCastle@1.9.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-33-399235f27a5c",
+      "name": "go",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 3,
+            "additionalContext": "Versões do Go anteriores à 1.24 não têm crypto/mlkem nem o grupo híbrido X25519MLKEM768 no TLS."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Atualizar para Go 1.24 ou mais novo."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.22",
+      "purl": "pkg:golang/go@1.22"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-34-09eb7100b088",
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/java/pom.xml",
+            "line": 13,
+            "additionalContext": "Bouncy Castle. A versão 1.78.1 é anterior à 1.79, que traz os algoritmos pós-quânticos."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Usar 1.79+ para os algoritmos pós-quânticos padronizados pelo NIST."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.78.1",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.78.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-35-a5598a79ce49",
+      "name": "org.bouncycastle:bcprov-jdk15on",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/java/pom.xml",
+            "line": 8,
+            "additionalContext": "Linha jdk15on do Bouncy Castle, descontinuada."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para bcprov-jdk18on 1.79+ (ML-KEM, ML-DSA e SLH-DSA)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.70",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.70"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-36-6a184e3839b4",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/certs/rsa2048.crt",
+            "additionalContext": "Hash da assinatura do certificado CN=rsa2048.teste"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Adequado. Nenhuma ação imediata."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "file"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-37-28e958984590",
+      "name": "HMAC-SHA1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/nginx.conf",
+            "line": 5,
+            "additionalContext": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:DES-CBC3-SHA:RC4-SHA:!aNULL';"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Ainda seguro como HMAC, mas trocar por HMAC-SHA256."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-38-70feb9f95c64",
+      "name": ".NET",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 3,
+            "additionalContext": "ML-KEM e ML-DSA nativos (MLKem, MLDsa) só existem a partir do .NET 10."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Planejar atualização para .NET 10+ antes da migração pós-quântica."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "net8.0",
+      "purl": "pkg:nuget/dotnet@net8.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-39-efcd287bbc3c",
+      "name": "System.IdentityModel.Tokens.Jwt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 7,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "7.5.1",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt@7.5.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-40-83ae8905669f",
+      "name": "golang.org/x/crypto",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 7,
+            "additionalContext": "Pacotes criptográficos extras do Go."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Manter atualizada."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "v0.21.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.21.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-41-a8d31038b1d7",
+      "name": "jsonwebtoken",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 5,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^9.0.2",
+      "purl": "pkg:npm/jsonwebtoken@9.0.2"
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-42-1d9053c3db71",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/app.yaml",
+            "line": 5,
+            "additionalContext": "cipher: aes-256-gcm"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "media"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Adequado. Nenhuma ação necessária."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-43-bd0d83aba3f0",
+      "name": "sntrup761x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 4,
+            "additionalContext": "KexAlgorithms diffie-hellman-group1-sha1,curve25519-sha256,sntrup761x25519-sha512@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Já é pós-quântico. Manter e acompanhar as versões das bibliotecas."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-44-ed4f971151fc",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 5,
+            "additionalContext": "Ciphers aes128-ctr,3des-cbc,chacha20-poly1305@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Adequado. Nenhuma ação necessária."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-45-a2af51e33eab",
+      "name": "HMAC-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/config/sshd_config",
+            "line": 6,
+            "additionalContext": "MACs hmac-md5,hmac-sha2-256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Adequado. Nenhuma ação necessária."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "config"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-46-28510c0d3b7f",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/main.go",
+            "line": 19,
+            "additionalContext": "dk, _ := mlkem.GenerateKey768()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Já é pós-quântico. Manter e acompanhar as versões das bibliotecas."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "code"
+        },
+        {
+          "name": "pqscan:referencia",
+          "value": "https://csrc.nist.gov/pubs/ir/8547/ipd"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-47-c962035f8bf0",
+      "name": "@noble/post-quantum",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 9,
+            "additionalContext": "ML-KEM, ML-DSA e SLH-DSA."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Nenhuma."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^0.2.1",
+      "purl": "pkg:npm/@noble/post-quantum@0.2.1"
+    }
+  ]
+}

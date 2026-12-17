@@ -1,0 +1,16 @@
+language: go
+extensions: [".go"]
+rules:
+  - {id: GO001, pattern: 'rsa\.GenerateKey\s*\(', algorithm: RSA, primitive: pke, confidence: alta}
+  - {id: GO002, pattern: 'ecdsa\.GenerateKey\s*\(', algorithm: ECDSA, primitive: signature, confidence: alta}
+  - {id: GO003, pattern: 'ed25519\.GenerateKey\s*\(', algorithm: Ed25519, primitive: signature, confidence: alta}
+  - {id: GO004, pattern: 'ecdh\.(P256|P384|P521|X25519)\s*\(\)', algorithm: "$1", primitive: key-agree, confidence: alta, map: {P256: ECDH, P384: ECDH, P521: ECDH}}
+  - {id: GO005, pattern: '\bmd5\.(?:New|Sum)\s*\(', algorithm: MD5, primitive: hash, confidence: alta}
+  - {id: GO006, pattern: '\bsha1\.(?:New|Sum)\s*\(', algorithm: SHA-1, primitive: hash, confidence: alta}
+  - {id: GO007, pattern: '\bdes\.NewTripleDESCipher\s*\(', algorithm: 3DES, primitive: block-cipher, confidence: alta}
+  - {id: GO008, pattern: '\bdes\.NewCipher\s*\(', algorithm: DES, primitive: block-cipher, confidence: alta}
+  - {id: GO009, pattern: '\brc4\.NewCipher\s*\(', algorithm: RC4, primitive: block-cipher, confidence: alta}
+  - {id: GO010, pattern: '\bmlkem\.(?:GenerateKey768|GenerateKey1024|NewDecapsulationKey768|NewDecapsulationKey1024)', algorithm: ML-KEM, primitive: kem, confidence: alta}
+  - {id: GO011, pattern: 'tls\.Version(SSL30|TLS10|TLS11|TLS12|TLS13)\b', algorithm: "$1", primitive: protocol, confidence: media}
+  - {id: GO012, pattern: 'tls\.X25519MLKEM768\b', algorithm: X25519MLKEM768, primitive: kem, confidence: alta}
+  - {id: GO013, pattern: '\bdsa\.GenerateKey\s*\(', algorithm: DSA, primitive: signature, confidence: alta}

@@ -1,0 +1,11 @@
+language: java
+extensions: [".java", ".kt", ".scala", ".groovy"]
+rules:
+  - {id: JV001, pattern: 'KeyPairGenerator\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: pke, confidence: alta}
+  - {id: JV002, pattern: 'Cipher\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: JV003, pattern: 'MessageDigest\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: JV004, pattern: 'Signature\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: JV005, pattern: 'KeyGenerator\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: JV006, pattern: 'KeyAgreement\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: key-agree, confidence: alta}
+  - {id: JV007, pattern: 'SSLContext\.getInstance\s*\(\s*"(SSLv3|TLSv1|TLSv1\.1|TLSv1\.2|TLSv1\.3)"', algorithm: "$1", primitive: protocol, confidence: alta}
+  - {id: JV008, pattern: 'Mac\.getInstance\s*\(\s*"(HmacMD5|HmacSHA1)"', algorithm: "$1", primitive: mac, confidence: alta, map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}}

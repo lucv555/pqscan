@@ -1,0 +1,7 @@
+# Casos plantados no demo-repo (código). arquivo: [algoritmos esperados]
+python/app.py: [RSA, EC, MD5, SHA-1, 3DES, AES-ECB, RSA@jwt, 3DES@import]
+java/Cripto.java: [RSA, AES-ECB, MD5, RSA@sig, SHA-1, 3DES]
+js/server.js: [RSA, EC, SHA-1, AES-ECB, ECDSA]
+js/legado.ts: [MD5, 3DES]
+go/main.go: [RSA, ECDSA, MD5, SHA-1, ML-KEM, TLS 1.0]
+csharp/Seguranca.cs: [RSA, ECDSA, MD5, SHA-1, DES, TLS 1.1]

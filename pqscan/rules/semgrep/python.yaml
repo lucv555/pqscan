@@ -1,0 +1,139 @@
+# Regras Semgrep (análise pela estrutura do código). O id é o mesmo da regra regex equivalente.
+# message: "alg=<algoritmo>;bits=<tamanho>" (metavariáveis são preenchidas pelo Semgrep).
+rules:
+  - id: PY001
+    languages: [python]
+    severity: WARNING
+    message: "alg=RSA;bits=$B"
+    metadata: {primitive: pke}
+    pattern-either:
+      - pattern: 'rsa.generate_private_key(..., key_size=$B, ...)'
+      - pattern: 'rsa.generate_private_key(...)'
+  - id: PY002
+    languages: [python]
+    severity: WARNING
+    message: "alg=EC"
+    metadata: {primitive: pke}
+    pattern: ec.generate_private_key(...)
+  - id: PY003
+    languages: [python]
+    severity: WARNING
+    message: "alg=DSA;bits=$B"
+    metadata: {primitive: signature}
+    pattern-either:
+      - pattern: 'dsa.generate_private_key(key_size=$B, ...)'
+      - pattern: 'dsa.generate_private_key(...)'
+  - id: PY004
+    languages: [python]
+    severity: WARNING
+    message: "alg=Ed25519"
+    metadata: {primitive: signature}
+    pattern-either:
+      - pattern: 'Ed25519PrivateKey.generate()'
+      - pattern: '$M.Ed25519PrivateKey.generate()'
+  - id: PY005
+    languages: [python]
+    severity: WARNING
+    message: "alg=X25519"
+    metadata: {primitive: key-agree}
+    pattern-either:
+      - pattern: 'X25519PrivateKey.generate()'
+      - pattern: '$M.X25519PrivateKey.generate()'
+  - id: PY006
+    languages: [python]
+    severity: WARNING
+    message: "alg=$H"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: 'hashes.$H(...)'
+          - pattern: '$M.hashes.$H(...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+)$'}
+  - id: PY007
+    languages: [python]
+    severity: WARNING
+    message: "alg=$H"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern: 'hashlib.$H(...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(md5|sha1|sha224)$'}
+  - id: PY008
+    languages: [python]
+    severity: WARNING
+    message: "alg=$H"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern: 'hashlib.new("$H", ...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(?i)(md4|md5|sha1)$'}
+  - id: PY009
+    languages: [python]
+    severity: WARNING
+    message: "alg=$C"
+    metadata: {primitive: block-cipher}
+    patterns:
+      - pattern-either:
+          - pattern: 'algorithms.$C(...)'
+          - pattern: '$M.algorithms.$C(...)'
+      - metavariable-regex: {metavariable: $C, regex: '^(TripleDES|DES|ARC4|Blowfish)$'}
+  - id: PY010
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES-ECB"
+    metadata: {primitive: block-cipher}
+    pattern-either:
+      - pattern: 'modes.ECB(...)'
+      - pattern: '$M.modes.ECB(...)'
+  - id: PY011
+    languages: [python]
+    severity: WARNING
+    message: "alg=$K"
+    metadata: {primitive: pke}
+    patterns:
+      - pattern-either:
+          - pattern: 'from Crypto.PublicKey import $K'
+          - pattern: 'from Cryptodome.PublicKey import $K'
+      - metavariable-regex: {metavariable: $K, regex: '^(RSA|DSA|ECC)$'}
+  - id: PY012
+    languages: [python]
+    severity: WARNING
+    message: "alg=$C"
+    metadata: {primitive: block-cipher}
+    patterns:
+      - pattern-either:
+          - pattern: 'from Crypto.Cipher import $C'
+          - pattern: 'from Cryptodome.Cipher import $C'
+      - metavariable-regex: {metavariable: $C, regex: '^(DES3|DES|ARC4|Blowfish|ARC2)$'}
+  - id: PY013
+    languages: [python]
+    severity: WARNING
+    message: "alg=RSA;bits=$B"
+    metadata: {primitive: pke}
+    pattern: RSA.generate($B, ...)
+  - id: PY014
+    languages: [python]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'jwt.encode(..., algorithm="$A", ...)'
+          - pattern: 'jwt.decode(..., algorithms=[..., "$A", ...], ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(RS\d+|ES\d+|PS\d+|HS\d+|EdDSA)$'}
+  - id: PY015
+    languages: [python]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: kem}
+    pattern-either:
+      - pattern: 'oqs.KeyEncapsulation("$A", ...)'
+      - pattern: 'oqs.Signature("$A", ...)'
+  - id: PY016
+    languages: [python]
+    severity: WARNING
+    message: "alg=$X"
+    metadata:
+      primitive: protocol
+      map: {PROTOCOL_TLSv1: "TLS 1.0", PROTOCOL_TLSv1_1: "TLS 1.1", PROTOCOL_SSLv3: "SSL 3.0", PROTOCOL_SSLv23: "TLS 1.0"}
+    patterns:
+      - pattern: 'ssl.$X'
+      - metavariable-regex: {metavariable: $X, regex: '^PROTOCOL_(TLSv1|TLSv1_1|SSLv3|SSLv23)$'}

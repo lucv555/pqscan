@@ -1,0 +1,50 @@
+# Bibliotecas criptográficas conhecidas, por ecossistema.
+# nome: nome do pacote (pypi/npm/nuget/go) ou grupo:artefato (maven; aceita * no fim).
+# risco: risco base. qv: true se só oferece algoritmos vulneráveis a computador quântico.
+# pqc_desde: versão a partir da qual a biblioteca oferece ML-KEM/ML-DSA (abaixo dela, risco MEDIO).
+# Fontes das versões: changelog do pyca/cryptography (47.0.0: módulos mlkem/mldsa; 48.0.0: com OpenSSL 3.5),
+# Bouncy Castle Java 1.79 (FIPS 203/204/205), notas de versão do Go 1.24 (crypto/mlkem, X25519MLKEM768 padrão).
+pypi:
+  - {nome: pycrypto, risco: ALTO, nota: "Biblioteca abandonada desde 2013, com falhas conhecidas.", acao: "Trocar por cryptography (47+) ou pycryptodome."}
+  - {nome: cryptography, risco: BAIXO, pqc_desde: "47.0.0", nota: "Biblioteca criptográfica principal do Python.", acao: "Manter atualizada; ML-KEM e ML-DSA disponíveis a partir da 47 (com OpenSSL 3.5 a partir da 48)."}
+  - {nome: pycryptodome, risco: BAIXO, nota: "Biblioteca criptográfica.", acao: "Conferir os algoritmos usados no código (RSA/ECC são vulneráveis a quântico)."}
+  - {nome: pycryptodomex, risco: BAIXO, nota: "Biblioteca criptográfica.", acao: "Conferir os algoritmos usados no código (RSA/ECC são vulneráveis a quântico)."}
+  - {nome: rsa, risco: ALTO, qv: true, nota: "Implementa apenas RSA.", acao: "Planejar troca por ML-KEM/ML-DSA (ex.: cryptography 48+)."}
+  - {nome: ecdsa, risco: ALTO, qv: true, nota: "Apenas curvas elípticas; o próprio projeto avisa que não é protegido contra ataques de tempo.", acao: "Trocar por cryptography e planejar ML-DSA."}
+  - {nome: pyjwt, risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."}
+  - {nome: python-jose, risco: MEDIO, nota: "Tokens JWT; projeto com manutenção irregular.", acao: "Preferir pyjwt ou joserfc e conferir o algoritmo dos tokens."}
+  - {nome: jwcrypto, risco: BAIXO, nota: "Tokens JWT/JWE.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: authlib, risco: BAIXO, nota: "OAuth/JWT.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: pyopenssl, risco: BAIXO, nota: "Interface Python para o OpenSSL.", acao: "Manter atualizada e usar OpenSSL 3.5+ no servidor."}
+  - {nome: paramiko, risco: BAIXO, nota: "Cliente/servidor SSH.", acao: "Conferir algoritmos de chave e troca de chaves do SSH."}
+  - {nome: liboqs-python, risco: OK, nota: "Algoritmos pós-quânticos (Open Quantum Safe).", acao: "Nenhuma."}
+  - {nome: oqs, risco: OK, nota: "Algoritmos pós-quânticos (Open Quantum Safe).", acao: "Nenhuma."}
+  - {nome: pqcrypto, risco: OK, nota: "Algoritmos pós-quânticos.", acao: "Nenhuma."}
+maven:
+  - {nome: "org.bouncycastle:*jdk15on", risco: MEDIO, nota: "Linha jdk15on do Bouncy Castle, descontinuada.", acao: "Migrar para bcprov-jdk18on 1.79+ (ML-KEM, ML-DSA e SLH-DSA)."}
+  - {nome: "org.bouncycastle:*", risco: BAIXO, pqc_desde: "1.79", nota: "Bouncy Castle.", acao: "Usar 1.79+ para os algoritmos pós-quânticos padronizados pelo NIST."}
+  - {nome: "com.auth0:java-jwt", risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."}
+  - {nome: "io.jsonwebtoken:jjwt*", risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: "com.nimbusds:nimbus-jose-jwt", risco: BAIXO, nota: "Tokens JWT/JOSE.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: "org.apache.santuario:xmlsec", risco: BAIXO, nota: "Assinatura XML.", acao: "Conferir algoritmos de assinatura (RSA-SHA1 é crítico)."}
+npm:
+  - {nome: crypto-js, risco: ALTO, nota: "Desenvolvimento descontinuado pelo mantenedor.", acao: "Trocar pelo módulo crypto nativo do Node ou Web Crypto."}
+  - {nome: node-forge, risco: MEDIO, nota: "Implementação de RSA/TLS em JavaScript puro, com histórico de falhas.", acao: "Preferir o crypto nativo do Node."}
+  - {nome: node-rsa, risco: ALTO, qv: true, nota: "Implementa apenas RSA.", acao: "Planejar troca por ML-KEM/ML-DSA."}
+  - {nome: elliptic, risco: ALTO, qv: true, nota: "Apenas curvas elípticas, com falhas de segurança recentes.", acao: "Trocar por @noble/curves e planejar ML-DSA (@noble/post-quantum)."}
+  - {nome: tweetnacl, risco: ALTO, qv: true, nota: "Apenas Ed25519/X25519.", acao: "Planejar migração para ML-KEM/ML-DSA (@noble/post-quantum)."}
+  - {nome: "@noble/curves", risco: ALTO, qv: true, nota: "Apenas curvas elípticas.", acao: "Planejar migração para @noble/post-quantum."}
+  - {nome: jsrsasign, risco: BAIXO, nota: "RSA/ECDSA/JWT em JavaScript.", acao: "Conferir algoritmos usados."}
+  - {nome: jsonwebtoken, risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."}
+  - {nome: jose, risco: BAIXO, nota: "Tokens JWT/JOSE.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: "@noble/post-quantum", risco: OK, nota: "ML-KEM, ML-DSA e SLH-DSA.", acao: "Nenhuma."}
+go:
+  - {nome: "github.com/dgrijalva/jwt-go", risco: ALTO, nota: "Biblioteca arquivada, com falha conhecida.", acao: "Trocar por github.com/golang-jwt/jwt."}
+  - {nome: "github.com/golang-jwt/jwt*", risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens."}
+  - {nome: "golang.org/x/crypto", risco: BAIXO, nota: "Pacotes criptográficos extras do Go.", acao: "Manter atualizada."}
+  - {nome: "github.com/cloudflare/circl", risco: OK, nota: "Algoritmos pós-quânticos (Cloudflare).", acao: "Nenhuma."}
+nuget:
+  - {nome: Portable.BouncyCastle, risco: MEDIO, nota: "Pacote antigo do Bouncy Castle.", acao: "Migrar para BouncyCastle.Cryptography 2.x."}
+  - {nome: BouncyCastle, risco: MEDIO, nota: "Pacote antigo do Bouncy Castle.", acao: "Migrar para BouncyCastle.Cryptography 2.x."}
+  - {nome: BouncyCastle.Cryptography, risco: BAIXO, nota: "Bouncy Castle para .NET.", acao: "Manter atualizada."}
+  - {nome: System.IdentityModel.Tokens.Jwt, risco: BAIXO, nota: "Tokens JWT.", acao: "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."}

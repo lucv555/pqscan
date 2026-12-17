@@ -1,0 +1,5 @@
+.git
+tests
+saida
+**/__pycache__
+*.egg-info

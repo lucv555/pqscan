@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório executivo — prontidão pós-quântica — {{ r.organizacao }}</title>
+<style>
+  :root { --tinta:#191919; --suave:#666666; --grade:#e7e7e7; --eixo:#c2c2c2; --plano:#f9f9f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--plano); color: var(--tinta); font: 14px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px; }
+  .folha { background: #fff; border: 1px solid rgba(11,11,11,.10); border-radius: 10px; padding: 28px 32px; margin-bottom: 20px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--tinta); padding-bottom: 10px; margin-bottom: 20px; }
+  header h1 { font-size: 22px; margin: 0; }
+  header .meta { color: var(--suave); text-align: right; font-size: 13px; }
+  h2 { font-size: 16px; margin: 24px 0 10px; }
+  .topo { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+  .heroi .rot { color: var(--suave); font-size: 13px; }
+  .heroi .valor { font-size: 64px; font-weight: 700; line-height: 1; margin: 6px 0; }
+  .heroi .valor small { font-size: 20px; color: var(--suave); font-weight: 400; }
+  .medidor { height: 10px; border-radius: 5px; background: var(--grade); overflow: hidden; margin: 8px 0; }
+  .medidor span { display: block; height: 100%; border-radius: 5px; }
+  .selo { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+  .selo i { font-style: normal; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tile { border: 1px solid var(--grade); border-radius: 8px; padding: 10px 14px; }
+  .tile .v { font-size: 26px; font-weight: 600; }
+  .tile .l { color: var(--suave); font-size: 13px; }
+  .graficos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .barra { display: grid; grid-template-columns: 110px 1fr 40px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .barra .trilho { height: 18px; position: relative; }
+  .barra .trilho span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; min-width: 2px; transition: filter .15s; }
+  .barra:hover .trilho span { filter: brightness(.9); }
+  .barra .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .barra .rot { display: flex; gap: 6px; align-items: center; }
+  .linha-tempo { width: 100%; height: 86px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grade); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; font-size: 12px; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.nw { white-space: nowrap; }
+  .decidir li { margin-bottom: 6px; }
+  .rodape { color: var(--suave); font-size: 12px; margin-top: 18px; }
+  .nota-sr { position: absolute; left: -9999px; }
+  @media print {
+    body { background: #fff; font-size: 12px; } table { font-size: 10.5px; } th, td { padding: 3px 5px; } .decidir li { margin-bottom: 2px; }
+    .heroi .valor { font-size: 52px; } h2 { margin: 14px 0 6px; } main { padding: 0; max-width: none; }
+    .folha { border: 0; padding: 0; margin: 0; break-after: page; }
+    .folha:last-child { break-after: auto; }
+    tr { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section class="folha">
+  <header>
+    <div>
+      <div style="color:var(--suave);font-size:13px">Relatório executivo</div>
+      <h1>Prontidão pós-quântica — {{ r.organizacao }}</h1>
+    </div>
+    <div class="meta">{{ data }}<br>{{ sistemas }} sistema(s) e servidor(es) avaliados</div>
+  </header>
+
+  <div class="topo">
+    <div class="heroi">
+      <div class="rot">Nota de prontidão</div>
+      <div class="valor">{{ nota }} <small>de 100</small></div>
+      <div class="medidor" role="img" aria-label="Nota {{ nota }} de 100"><span style="width: {{ nota }}%; background: {{ situacao_cor }}"></span></div>
+      <div class="selo" style="color: {{ situacao_cor if situacao != 'Em andamento' else '#8a6400' }}"><i aria-hidden="true">{{ situacao_icone }}</i> Situação: {{ situacao }}</div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="v">{{ criticos }}</div><div class="l">problemas já exploráveis hoje</div></div>
+      <div class="tile"><div class="v">{{ qv }}</div><div class="l">pontos que um computador quântico quebrará</div></div>
+      <div class="tile"><div class="v">{{ acao }}</div><div class="l">itens que exigem ação</div></div>
+      <div class="tile"><div class="v">{{ anos_obsoleto }} anos</div><div class="l">até RSA e ECC ficarem obsoletos ({{ ANO_OBSOLETO }})</div></div>
+    </div>
+  </div>
+
+  <div class="graficos">
+    <div>
+      <h2>Achados por nível de risco</h2>
+      {% for b in barras %}
+      <div class="barra" title="{{ b.rotulo }}: {{ b.valor }} achado(s)">
+        <div class="rot"><span aria-hidden="true" style="color: {{ b.cor if b.chave != 'MEDIO' else '#8a6400' }}">{{ b.icone }}</span>{{ b.rotulo }}</div>
+        <div class="trilho"><span style="width: {{ (b.pct * 100)|round(1) }}%; background: {{ b.cor }}"></span></div>
+        <div class="n">{{ b.valor }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <div>
+      <h2>Onde estão os riscos crítico e alto</h2>
+      {% if origens %}
+        {% for o in origens %}
+        <div class="barra" title="{{ o.rotulo }}: {{ o.valor }} achado(s)">
+          <div class="rot">{{ o.rotulo }}</div>
+          <div class="trilho"><span style="width: {{ (o.pct * 100)|round(1) }}%; background: {{ cor_serie }}"></span></div>
+          <div class="n">{{ o.valor }}</div>
+        </div>
+        {% endfor %}
+      {% else %}<p>Nenhum risco crítico ou alto encontrado.</p>{% endif %}
+    </div>
+  </div>
+
+  <h2>O prazo</h2>
+  {% set x0 = 30 %}{% set x1 = 950 %}{% set span = (ANO_PROIBIDO + 1 - ano) %}
+  {% macro px(a) %}{{ x0 + (a - ano) / span * (x1 - x0) }}{% endmacro %}
+  <svg class="linha-tempo" viewBox="0 0 980 86" role="img" aria-label="Linha do tempo: hoje {{ ano }}, obsoleto em {{ ANO_OBSOLETO }}, proibido em {{ ANO_PROIBIDO }}">
+    <line x1="{{ x0 }}" y1="40" x2="{{ x1 }}" y2="40" stroke="#c2c2c2" stroke-width="2"/>
+    <rect x="{{ px(ANO_OBSOLETO) }}" y="34" width="{{ px(ANO_PROIBIDO)|float - px(ANO_OBSOLETO)|float }}" height="12" rx="4" fill="#f18a59"/>
+    <rect x="{{ px(ANO_PROIBIDO) }}" y="34" width="{{ x1 - px(ANO_PROIBIDO)|float }}" height="12" rx="4" fill="#dc3c3d"/>
+    <circle cx="{{ px(ano) }}" cy="40" r="7" fill="#191919" stroke="#fff" stroke-width="2"/>
+    <text x="{{ px(ano) }}" y="18" font-size="13" text-anchor="start" fill="#191919" font-weight="600">Hoje ({{ ano }})</text>
+    <text x="{{ px(ANO_OBSOLETO) }}" y="18" font-size="13" fill="#191919" font-weight="600">{{ ANO_OBSOLETO }}: RSA e ECC obsoletos</text>
+    <text x="{{ px(ANO_PROIBIDO) }}" y="72" font-size="13" fill="#191919" font-weight="600" text-anchor="end">{{ ANO_PROIBIDO }}: proibidos</text>
+    <text x="{{ px(ano) }}" y="72" font-size="12" fill="#666666">migração costuma levar anos: começar agora</text>
+  </svg>
+  <p style="margin:4px 0 0">Dados copiados hoje podem ser decifrados quando existir um computador quântico capaz (“colhe agora, decifra depois”). Informações que precisam ficar sigilosas por muitos anos já estão em risco. Prazos do NIST IR 8547.</p>
+</section>
+
+<section class="folha">
+  <h2 style="margin-top:0">Os 10 maiores riscos</h2>
+  {% if riscos %}
+  <table>
+    <thead><tr><th>#</th><th>Sistema</th><th>Problema</th><th>Risco</th><th>Ocorrências</th><th>Prazo</th><th>O que fazer</th></tr></thead>
+    <tbody>
+    {% for x in riscos %}
+      <tr>
+        <td class="num">{{ loop.index }}</td>
+        <td class="nw">{{ x.sistema }}</td>
+        <td>{{ x.problema }}</td>
+        <td><span class="selo" style="color: {{ COR_RISCO[x.risco] if x.risco != 'MEDIO' else '#8a6400' }}"><i aria-hidden="true">{{ ICONE_RISCO[x.risco] }}</i>{{ RISCO[x.risco] }}</span></td>
+        <td class="num">{{ x.ocorrencias }}</td>
+        <td class="nw">{{ x.prazo }}</td>
+        <td>{{ x.acao }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Nenhum risco que exija ação.</p>{% endif %}
+
+  <h2>O que decidir agora</h2>
+  <ol class="decidir">
+    <li><strong>Nomear um responsável e aprovar a Fase 1 (0 a 6 meses)</strong>: corrigir os {{ criticos }} problemas já exploráveis e ativar proteção híbrida pós-quântica nos sistemas expostos à internet.</li>
+    <li><strong>Exigir plano pós-quântico de fornecedores</strong> em contratos novos e renovações (bancos de dados, nuvem, certificados, VPN).</li>
+    <li><strong>Repetir este inventário a cada trimestre</strong> e incluí-lo na esteira de desenvolvimento, para que nenhum sistema novo nasça vulnerável.</li>
+  </ol>
+
+  <p class="rodape">Gerado pelo pqscan {{ versao }}. Inventário completo em relatorio.html, achados.csv e cbom.json (CycloneDX 1.6). A nota de prontidão considera os achados por sistema avaliado: 100 − (críticos × 10 + altos × 4 + médios × 1) ÷ nº de sistemas.</p>
+</section>
+
+</main>
+</body>
+</html>

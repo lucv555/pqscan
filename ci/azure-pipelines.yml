@@ -1,0 +1,39 @@
+# Azure DevOps: adicione como pipeline (ou use como template) no repositório a ser analisado.
+# Em pull requests, varre a branch de destino e bloqueia só achados NOVOS.
+trigger: [main]
+pr: [main]
+
+variables:
+  PQSCAN_FALHAR_EM: CRITICO
+  PQSCAN_CAMINHO: .
+  PQSCAN_ORIGEM: "pqscan[semgrep] @ git+https://github.com/lucv555/pqscan.git@v0.5.0"
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: "3.12" }
+  - bash: pip install --quiet "$(PQSCAN_ORIGEM)"
+    displayName: Instalar pqscan
+  - bash: |
+      mkdir -p "$(Build.ArtifactStagingDirectory)/pqscan"
+      out="$(Build.ArtifactStagingDirectory)/pqscan"
+      args=(code "$(PQSCAN_CAMINHO)" --out "$out" --resumo-md "$out/resumo.md" --falhar-em "$(PQSCAN_FALHAR_EM)")
+      if [ "$(Build.Reason)" = "PullRequest" ]; then
+        alvo="${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}"
+        git worktree add --detach /tmp/base "origin/$alvo"
+        pqscan code "/tmp/base/$(PQSCAN_CAMINHO)" --ignore-arquivo /tmp/base/.pqscanignore --out /tmp/base-out > /dev/null || true
+        args+=(--comparar-com /tmp/base-out/achados.json --ignore-arquivo /tmp/base/.pqscanignore)
+      fi
+      set +e; pqscan "${args[@]}"; code=$?; set -e
+      echo "##vso[task.uploadsummary]$out/resumo.md"
+      exit $code
+    displayName: pqscan
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: $(Build.ArtifactStagingDirectory)/pqscan
+      ArtifactName: pqscan-relatorios

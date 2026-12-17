@@ -1,0 +1,91 @@
+rules:
+  - id: JS001
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A;bits=$B"
+    metadata:
+      primitive: pke
+      map: {rsa-pss: RSA}
+    patterns:
+      - pattern-either:
+          - pattern: '$C.generateKeyPairSync("$A", {..., modulusLength: $B, ...})'
+          - pattern: '$C.generateKeyPair("$A", {..., modulusLength: $B, ...}, ...)'
+          - pattern: '$C.generateKeyPairSync("$A", ...)'
+          - pattern: '$C.generateKeyPair("$A", ...)'
+          - pattern: 'generateKeyPairSync("$A", ...)'
+          - pattern: 'generateKeyPair("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(rsa|rsa-pss|ec|dsa|ed25519|ed448|x25519|x448|dh)$'}
+  - id: JS002
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    pattern-either:
+      - pattern: '$C.createHash("$A", ...)'
+      - pattern: 'createHash("$A", ...)'
+  - id: JS003
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: block-cipher}
+    pattern-either:
+      - pattern: '$C.createCipheriv("$A", ...)'
+      - pattern: '$C.createCipher("$A", ...)'
+      - pattern: 'createCipheriv("$A", ...)'
+  - id: JS004
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: block-cipher}
+    pattern-either:
+      - pattern: '$C.createDecipheriv("$A", ...)'
+      - pattern: '$C.createDecipher("$A", ...)'
+  - id: JS005
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    pattern-either:
+      - pattern: '$C.createSign("$A", ...)'
+      - pattern: '$C.createVerify("$A", ...)'
+  - id: JS006
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., algorithm: "$A", ...}'
+          - pattern: '{..., algorithms: [..., "$A", ...], ...}'
+      - metavariable-regex: {metavariable: $A, regex: '^(RS\d{3}|ES\d{3}|PS\d{3}|HS\d{3}|EdDSA)$'}
+  - id: JS007
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: pke}
+    patterns:
+      - pattern-either:
+          - pattern: '$S.generateKey({..., name: "$A", ...}, ...)'
+          - pattern: '$S.importKey($F, $K, {..., name: "$A", ...}, ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(RSA-OAEP|RSASSA-PKCS1-v1_5|RSA-PSS|ECDSA|ECDH|Ed25519|X25519)$'}
+  - id: JS008
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=RSA;bits=$B"
+    metadata: {primitive: pke}
+    pattern-either:
+      - pattern: '$F.pki.rsa.generateKeyPair({..., bits: $B, ...}, ...)'
+      - pattern: '$F.pki.rsa.generateKeyPair(...)'
+      - pattern: 'pki.rsa.generateKeyPair(...)'
+  - id: JS009
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata:
+      primitive: protocol
+      map: {TLSv1_method: "TLS 1.0", TLSv1_1_method: "TLS 1.1", SSLv3_method: "SSL 3.0"}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., minVersion: "$A", ...}'
+          - pattern: '{..., secureProtocol: "$A", ...}'
+      - metavariable-regex: {metavariable: $A, regex: '^(TLSv1|TLSv1\.1|TLSv1_method|TLSv1_1_method|SSLv3_method)$'}

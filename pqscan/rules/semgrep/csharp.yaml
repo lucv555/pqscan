@@ -1,0 +1,67 @@
+rules:
+  - id: CS001
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA;bits=$B"
+    metadata: {primitive: pke}
+    pattern-either:
+      - pattern: 'RSA.Create($B)'
+      - pattern: 'RSA.Create()'
+      - pattern: 'new RSACryptoServiceProvider($B)'
+      - pattern: 'new RSACryptoServiceProvider()'
+  - id: CS002
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=ECDSA"
+    metadata: {primitive: signature}
+    pattern-either: [{pattern: ECDsa.Create(...)}, {pattern: new ECDsaCng(...)}]
+  - {id: CS003, languages: [csharp], severity: WARNING, message: "alg=ECDH", metadata: {primitive: key-agree}, pattern: ECDiffieHellman.Create(...)}
+  - id: CS004
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=DSA"
+    metadata: {primitive: signature}
+    pattern-either: [{pattern: DSA.Create(...)}, {pattern: new DSACryptoServiceProvider(...)}]
+  - id: CS005
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=MD5"
+    metadata: {primitive: hash}
+    pattern-either: [{pattern: MD5.Create(...)}, {pattern: MD5.HashData(...)}, {pattern: new MD5CryptoServiceProvider(...)}]
+  - id: CS006
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=SHA-1"
+    metadata: {primitive: hash}
+    pattern-either: [{pattern: SHA1.Create(...)}, {pattern: SHA1.HashData(...)}, {pattern: new SHA1CryptoServiceProvider(...)}, {pattern: new SHA1Managed(...)}]
+  - id: CS007
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=3DES"
+    metadata: {primitive: block-cipher}
+    pattern-either: [{pattern: TripleDES.Create(...)}, {pattern: new TripleDESCryptoServiceProvider(...)}]
+  - id: CS008
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=DES"
+    metadata: {primitive: block-cipher}
+    pattern-either: [{pattern: DES.Create(...)}, {pattern: new DESCryptoServiceProvider(...)}]
+  - id: CS009
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RC2"
+    metadata: {primitive: block-cipher}
+    pattern-either: [{pattern: RC2.Create(...)}, {pattern: new RC2CryptoServiceProvider(...)}]
+  - {id: CS010, languages: [csharp], severity: WARNING, message: "alg=AES-ECB", metadata: {primitive: block-cipher}, pattern: CipherMode.ECB}
+  - id: CS011
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$P"
+    metadata:
+      primitive: protocol
+      map: {Ssl2: "SSL 2.0", Ssl3: "SSL 3.0", Tls: "TLS 1.0", Tls11: "TLS 1.1", Tls12: "TLS 1.2", Tls13: "TLS 1.3"}
+    patterns:
+      - pattern: 'SslProtocols.$P'
+      - metavariable-regex: {metavariable: $P, regex: '^(Ssl2|Ssl3|Tls|Tls11|Tls12|Tls13)$'}
+  - {id: CS012, languages: [csharp], severity: WARNING, message: "alg=ML-KEM", metadata: {primitive: kem}, pattern: MLKem.GenerateKey(...)}
+  - {id: CS013, languages: [csharp], severity: WARNING, message: "alg=ML-DSA", metadata: {primitive: signature}, pattern: MLDsa.GenerateKey(...)}

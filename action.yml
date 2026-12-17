@@ -1,0 +1,110 @@
+name: "pqscan: prontidão pós-quântica"
+description: "Inventário criptográfico (CBOM) e bloqueio de criptografia vulnerável nova em pull requests."
+branding: { icon: shield, color: blue }
+
+inputs:
+  caminho:
+    description: "Pasta a varrer, relativa ao repositório."
+    default: "."
+  falhar-em:
+    description: "Falha se houver achado NOVO com este risco ou maior: CRITICO, ALTO, MEDIO ou vazio para nunca falhar."
+    default: "CRITICO"
+  comentar:
+    description: "Comenta o resumo no pull request (precisa de permissions: pull-requests: write)."
+    default: "true"
+  motor:
+    description: "auto, semgrep ou regex."
+    default: "auto"
+  python-version:
+    default: "3.12"
+
+outputs:
+  novos:
+    description: "Quantidade de achados novos (ou totais, fora de pull request)."
+    value: ${{ steps.scan.outputs.novos }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with: { python-version: "${{ inputs.python-version }}" }
+
+    - name: Instalar pqscan
+      shell: bash
+      env:
+        ACAO: ${{ github.action_path }}
+      run: pip install --quiet "$ACAO[semgrep]"
+
+    - name: Varrer a base do pull request
+      # Só pull_request: nunca use pull_request_target com esta Action (ela lê código do PR).
+      if: github.event_name == 'pull_request'
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        CAMINHO: ${{ inputs.caminho }}
+        MOTOR: ${{ inputs.motor }}
+      run: |
+        git fetch --no-tags --depth=1 origin "$BASE_SHA"
+        git worktree add --detach "$RUNNER_TEMP/pqscan-base" "$BASE_SHA"
+        # As duas varreduras usam as regras de ignorar da branch de destino: o PR não esconde os próprios achados.
+        pqscan code "$RUNNER_TEMP/pqscan-base/$CAMINHO" --motor "$MOTOR" \
+          --ignore-arquivo "$RUNNER_TEMP/pqscan-base/.pqscanignore" \
+          --out "$RUNNER_TEMP/pqscan-base-out" > /dev/null || true
+
+    - name: Varrer o código atual
+      id: scan
+      shell: bash
+      env:
+        CAMINHO: ${{ inputs.caminho }}
+        MOTOR: ${{ inputs.motor }}
+        FALHAR_EM: ${{ inputs.falhar-em }}
+      run: |
+        args=(code "$CAMINHO" --motor "$MOTOR" --out pqscan-relatorios
+              --resumo-md pqscan-relatorios/resumo.md)
+        if [ -f "$RUNNER_TEMP/pqscan-base-out/achados.json" ]; then
+          args+=(--comparar-com "$RUNNER_TEMP/pqscan-base-out/achados.json"
+                 --ignore-arquivo "$RUNNER_TEMP/pqscan-base/.pqscanignore")
+        fi
+        [ -n "$FALHAR_EM" ] && args+=(--falhar-em "$FALHAR_EM")
+        mkdir -p pqscan-relatorios
+        set +e; pqscan "${args[@]}"; code=$?; set -e
+        echo "novos=$(python -c "import json;print(len(json.load(open('pqscan-relatorios/achados.json'))['achados']))")" >> "$GITHUB_OUTPUT"
+        cat pqscan-relatorios/resumo.md >> "$GITHUB_STEP_SUMMARY"
+        echo "codigo=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Guardar relatórios
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: pqscan-relatorios
+        path: pqscan-relatorios/
+
+    - name: Comentar no pull request
+      # PR de fork recebe token só de leitura: o comentário falharia, então é pulado.
+      if: inputs.comentar == 'true' && github.event.pull_request.number && github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+      run: |
+        id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+              --jq '[.[] | select(.body | contains("<!-- pqscan-resumo -->"))][0].id // empty')
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@pqscan-relatorios/resumo.md > /dev/null
+        else
+          gh api "repos/$REPO/issues/$PR/comments" -F body=@pqscan-relatorios/resumo.md > /dev/null
+        fi
+
+    - name: Resultado
+      shell: bash
+      env:
+        CODIGO: ${{ steps.scan.outputs.codigo }}
+        FALHAR_EM: ${{ inputs.falhar-em }}
+      run: |
+        if [ "$CODIGO" = "3" ]; then
+          echo "::error::pqscan encontrou criptografia vulnerável nova com risco $FALHAR_EM ou maior."
+          exit 1
+        elif [ "$CODIGO" != "0" ]; then
+          exit "$CODIGO"
+        fi

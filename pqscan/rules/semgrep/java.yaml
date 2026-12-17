@@ -1,0 +1,55 @@
+rules:
+  - id: JV001
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: pke}
+    pattern: KeyPairGenerator.getInstance("$A", ...)
+  - id: JV002
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: block-cipher}
+    pattern: Cipher.getInstance("$A", ...)
+  - id: JV003
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    pattern: MessageDigest.getInstance("$A", ...)
+  - id: JV004
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    pattern: Signature.getInstance("$A", ...)
+  - id: JV005
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: block-cipher}
+    pattern: KeyGenerator.getInstance("$A", ...)
+  - id: JV006
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: key-agree}
+    pattern: KeyAgreement.getInstance("$A", ...)
+  - id: JV007
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: protocol}
+    patterns:
+      - pattern: 'SSLContext.getInstance("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(SSLv3|TLSv1|TLSv1\.1|TLSv1\.2|TLSv1\.3)$'}
+  - id: JV008
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata:
+      primitive: mac
+      map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}
+    patterns:
+      - pattern: 'Mac.getInstance("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(HmacMD5|HmacSHA1)$'}

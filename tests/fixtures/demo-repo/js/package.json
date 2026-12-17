@@ -1,0 +1,11 @@
+{
+  "name": "demo-js",
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@noble/post-quantum": "^0.2.1"
+  }
+}

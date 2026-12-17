@@ -1,0 +1,6 @@
+jwt:
+  algorithm: RS256
+  secret_hash: md5
+crypto:
+  cipher: aes-256-gcm
+nome: "sistema-a"

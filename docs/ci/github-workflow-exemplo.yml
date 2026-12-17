@@ -1,0 +1,17 @@
+# Copie para .github/workflows/pqscan.yml no repositório a ser analisado.
+name: pqscan
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  pqscan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lucv555/pqscan@v0.5.0
+        with:
+          falhar-em: CRITICO

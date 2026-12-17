@@ -1,0 +1,12 @@
+language: javascript
+extensions: [".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"]
+rules:
+  - {id: JS001, pattern: 'generateKeyPair(?:Sync)?\s*\(\s*[''"](rsa|rsa-pss|ec|dsa|ed25519|ed448|x25519|x448|dh)[''"]', algorithm: "$1", primitive: pke, confidence: alta, map: {rsa-pss: RSA}}
+  - {id: JS002, pattern: 'createHash\s*\(\s*[''"]([\w-]+)[''"]', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: JS003, pattern: 'createCipher(?:iv)?\s*\(\s*[''"]([\w-]+)[''"]', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: JS004, pattern: 'createDecipher(?:iv)?\s*\(\s*[''"]([\w-]+)[''"]', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: JS005, pattern: 'create(?:Sign|Verify)\s*\(\s*[''"]([\w-]+)[''"]', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: JS006, pattern: 'algorithms?\s*:\s*\[?\s*[''"](RS\d{3}|ES\d{3}|PS\d{3}|HS\d{3}|EdDSA)[''"]', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: JS007, pattern: 'subtle\.(?:generateKey|importKey)\s*\(.*name\s*:\s*[''"](RSA-OAEP|RSASSA-PKCS1-v1_5|RSA-PSS|ECDSA|ECDH|Ed25519|X25519)[''"]', algorithm: "$1", primitive: pke, confidence: alta}
+  - {id: JS008, pattern: 'pki\.rsa\.generateKeyPair\s*\(', algorithm: RSA, primitive: pke, confidence: alta}
+  - {id: JS009, pattern: '(?:minVersion|secureProtocol)\s*:\s*[''"](TLSv1|TLSv1\.1|TLSv1_method|TLSv1_1_method|SSLv3_method)[''"]', algorithm: "$1", primitive: protocol, confidence: alta, map: {TLSv1_method: "TLS 1.0", TLSv1_1_method: "TLS 1.1", SSLv3_method: "SSL 3.0"}}

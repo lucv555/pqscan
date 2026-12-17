@@ -1,0 +1,36 @@
+# Inclua no .gitlab-ci.yml do projeto:  include: { local: ci/pqscan.gitlab-ci.yml }
+# Precisa de um token com escopo "api" em PQSCAN_GITLAB_TOKEN para comentar no merge request (opcional).
+pqscan:
+  stage: test
+  image: python:3.12-slim
+  variables:
+    PQSCAN_FALHAR_EM: "CRITICO"
+    PQSCAN_CAMINHO: "."
+    PQSCAN_ORIGEM: "pqscan[semgrep] @ git+https://github.com/lucv555/pqscan.git@v0.5.0"
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - apt-get update -qq && apt-get install -y -qq git curl > /dev/null
+    - pip install --quiet "$PQSCAN_ORIGEM"
+    - mkdir -p pqscan-relatorios
+    - |
+      args=(code "$PQSCAN_CAMINHO" --out pqscan-relatorios --resumo-md pqscan-relatorios/resumo.md --falhar-em "$PQSCAN_FALHAR_EM")
+      if [ -n "$CI_MERGE_REQUEST_DIFF_BASE_SHA" ]; then
+        git worktree add --detach /tmp/base "$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+        pqscan code "/tmp/base/$PQSCAN_CAMINHO" --ignore-arquivo /tmp/base/.pqscanignore --out /tmp/base-out > /dev/null || true
+        args+=(--comparar-com /tmp/base-out/achados.json --ignore-arquivo /tmp/base/.pqscanignore)
+      fi
+      set +e; pqscan "${args[@]}"; code=$?; set -e
+      if [ -n "$CI_MERGE_REQUEST_IID" ] && [ -n "$PQSCAN_GITLAB_TOKEN" ]; then
+        curl -sf -X POST -H "PRIVATE-TOKEN: $PQSCAN_GITLAB_TOKEN" \
+          --data-urlencode "body@pqscan-relatorios/resumo.md" \
+          "$CI_API_V4_URL/projects/$CI_PROJECT_ID/merge_requests/$CI_MERGE_REQUEST_IID/notes" > /dev/null || true
+      fi
+      exit $code
+  artifacts:
+    when: always
+    paths: [pqscan-relatorios/]
+    reports:
+      cyclonedx: pqscan-relatorios/cbom.json

@@ -1,0 +1,54 @@
+rules:
+  - id: GO001
+    languages: [go]
+    severity: WARNING
+    message: "alg=RSA;bits=$B"
+    metadata: {primitive: pke}
+    pattern: rsa.GenerateKey($R, $B)
+  - {id: GO002, languages: [go], severity: WARNING, message: "alg=ECDSA", metadata: {primitive: signature}, pattern: ecdsa.GenerateKey(...)}
+  - {id: GO003, languages: [go], severity: WARNING, message: "alg=Ed25519", metadata: {primitive: signature}, pattern: ed25519.GenerateKey(...)}
+  - id: GO004
+    languages: [go]
+    severity: WARNING
+    message: "alg=$C"
+    metadata:
+      primitive: key-agree
+      map: {P256: ECDH, P384: ECDH, P521: ECDH}
+    patterns:
+      - pattern: 'ecdh.$C()'
+      - metavariable-regex: {metavariable: $C, regex: '^(P256|P384|P521|X25519)$'}
+  - id: GO005
+    languages: [go]
+    severity: WARNING
+    message: "alg=MD5"
+    metadata: {primitive: hash}
+    pattern-either: [{pattern: md5.New()}, {pattern: md5.Sum(...)}]
+  - id: GO006
+    languages: [go]
+    severity: WARNING
+    message: "alg=SHA-1"
+    metadata: {primitive: hash}
+    pattern-either: [{pattern: sha1.New()}, {pattern: sha1.Sum(...)}]
+  - {id: GO007, languages: [go], severity: WARNING, message: "alg=3DES", metadata: {primitive: block-cipher}, pattern: des.NewTripleDESCipher(...)}
+  - {id: GO008, languages: [go], severity: WARNING, message: "alg=DES", metadata: {primitive: block-cipher}, pattern: des.NewCipher(...)}
+  - {id: GO009, languages: [go], severity: WARNING, message: "alg=RC4", metadata: {primitive: block-cipher}, pattern: rc4.NewCipher(...)}
+  - id: GO010
+    languages: [go]
+    severity: WARNING
+    message: "alg=ML-KEM"
+    metadata: {primitive: kem}
+    patterns:
+      - pattern: 'mlkem.$F(...)'
+      - metavariable-regex: {metavariable: $F, regex: '^(GenerateKey768|GenerateKey1024|NewDecapsulationKey768|NewDecapsulationKey1024)$'}
+  - id: GO011
+    languages: [go]
+    severity: WARNING
+    message: "alg=$V"
+    metadata:
+      primitive: protocol
+      map: {VersionSSL30: "SSL 3.0", VersionTLS10: "TLS 1.0", VersionTLS11: "TLS 1.1", VersionTLS12: "TLS 1.2", VersionTLS13: "TLS 1.3"}
+    patterns:
+      - pattern: 'tls.$V'
+      - metavariable-regex: {metavariable: $V, regex: '^Version(SSL30|TLS10|TLS11|TLS12|TLS13)$'}
+  - {id: GO012, languages: [go], severity: WARNING, message: "alg=X25519MLKEM768", metadata: {primitive: kem}, pattern: tls.X25519MLKEM768}
+  - {id: GO013, languages: [go], severity: WARNING, message: "alg=DSA", metadata: {primitive: signature}, pattern: dsa.GenerateKey(...)}

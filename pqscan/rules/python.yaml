@@ -1,0 +1,21 @@
+language: python
+extensions: [".py"]
+rules:
+  - {id: PY001, pattern: 'rsa\.generate_private_key\s*\(', algorithm: RSA, primitive: pke, confidence: alta}
+  - {id: PY002, pattern: 'ec\.generate_private_key\s*\(', algorithm: EC, primitive: pke, confidence: alta}
+  - {id: PY003, pattern: 'dsa\.generate_private_key\s*\(', algorithm: DSA, primitive: signature, confidence: alta}
+  - {id: PY004, pattern: 'Ed25519PrivateKey\.generate\s*\(', algorithm: Ed25519, primitive: signature, confidence: alta}
+  - {id: PY005, pattern: 'X25519PrivateKey\.generate\s*\(', algorithm: X25519, primitive: key-agree, confidence: alta}
+  - {id: PY006, pattern: 'hashes\.(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY007, pattern: 'hashlib\.(md5|sha1|sha224)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY008, pattern: 'hashlib\.new\s*\(\s*[''"](md4|md5|sha1)[''"]', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY009, pattern: 'algorithms\.(TripleDES|DES|ARC4|Blowfish)\s*\(', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: PY010, pattern: 'modes\.ECB\s*\(', algorithm: AES-ECB, primitive: block-cipher, confidence: media}
+  - {id: PY011, pattern: '(?:from\s+Crypto(?:dome)?\.PublicKey\s+import\s+|Crypto(?:dome)?\.PublicKey\.)(RSA|DSA|ECC)\b', algorithm: "$1", primitive: pke, confidence: media}
+  - {id: PY012, pattern: '(?:from\s+Crypto(?:dome)?\.Cipher\s+import\s+|Crypto(?:dome)?\.Cipher\.)(DES3|DES|ARC4|Blowfish|ARC2)\b', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: PY013, pattern: '\bRSA\.generate\s*\(', algorithm: RSA, primitive: pke, confidence: alta}
+  - {id: PY014, pattern: 'jwt\.(?:encode|decode)\s*\(.*algorithms?\s*=\s*\[?\s*[''"](RS\d+|ES\d+|PS\d+|HS\d+|EdDSA)[''"]', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: PY015, pattern: 'oqs\.(?:KeyEncapsulation|Signature)\s*\(\s*[''"]([^''"]+)[''"]', algorithm: "$1", primitive: kem, confidence: alta}
+  - {id: PY016, pattern: 'ssl\.PROTOCOL_(TLSv1_1|TLSv1|SSLv3|SSLv23)\b', algorithm: "$1", primitive: protocol, confidence: alta, map: {TLSv1: "TLS 1.0", TLSv1_1: "TLS 1.1", SSLv3: "SSL 3.0", SSLv23: "TLS 1.0"}}
+  - {id: PY017, pattern: 'from\s+cryptography\.hazmat\.primitives\.asymmetric\s+import\s+.*\b(mlkem)\b', algorithm: ML-KEM, primitive: kem, confidence: alta}
+  - {id: PY018, pattern: 'from\s+cryptography\.hazmat\.primitives\.asymmetric\s+import\s+.*\b(mldsa)\b', algorithm: ML-DSA, primitive: signature, confidence: alta}
