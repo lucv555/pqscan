@@ -1,5 +1,7 @@
 # pqscan
 
+Português | [English summary](README.en.md)
+
 [![testes](https://github.com/lucv555/pqscan/actions/workflows/testes.yml/badge.svg)](https://github.com/lucv555/pqscan/actions/workflows/testes.yml)
 ![licença](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.12%2B-blue)
@@ -225,6 +227,8 @@ O arquivo [`tests/benchmark/casos.yaml`](tests/benchmark/casos.yaml) tem 100 cas
 | Só texto | 96,4% (81 de 84) | 90,0% (9 alarmes falsos) |
 
 Para rodar: `python tests/benchmark/benchmark.py --motor semgrep` (ou `--motor regex`). Os casos foram escritos junto com as regras, e código do mundo real é mais variado. Trate os números como teste de regressão, não como garantia. Casos novos são bem-vindos.
+
+Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan achou toda a criptografia vulnerável dos exemplos, mas deixou passar HMAC e PBKDF2 nas três linguagens e AES em Python e Go.
 
 ## Limitações
 
