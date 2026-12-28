@@ -1,6 +1,6 @@
 # Resultados dos testes
 
-Registro de 28/12/2026, versão 0.6.0 (ainda não publicada), branch `claude/guia-p0-p1`. "Executado" quer dizer que a saída foi vista nesta data. Nenhum resultado abaixo é simulado.
+Registro de 28/12/2026, versão 0.6.0, feito antes da publicação. "Executado" quer dizer que a saída foi vista nesta data. Nenhum resultado abaixo é simulado.
 
 ## Instalação limpa
 

@@ -2,7 +2,9 @@
 
 Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Próximo passo:** o mantenedor revisa e junta o [PR 2](https://github.com/lucv555/pqscan/pull/2), que já passou em Linux, Windows, macOS e Docker. Depois: criar a tag `v0.6.0` no mesmo dia (os exemplos do README já apontam para ela) e ligar o aviso privado de falhas.
+**Situação:** o mantenedor autorizou em 28/12/2026 juntar o [PR 2](https://github.com/lucv555/pqscan/pull/2) e publicar a `v0.6.0`. Confira em [versões](https://github.com/lucv555/pqscan/releases).
+
+**Próximo passo:** ligar o aviso privado de falhas e pedir a alguém de fora que siga o guia. No código, a cobertura de AES, HMAC, PBKDF2 e hashes (abaixo, em propostas).
 
 ## O que foi feito
 
@@ -42,9 +44,8 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 
 ## Depende do mantenedor
 
-1. Juntar o PR 2 e criar a tag `v0.6.0`.
-2. Ligar o aviso privado de falhas em Settings, Security. O `SECURITY.md` cita o botão, e em 28/12/2026 ele estava desligado.
-3. Convidar uma pessoa para testar o guia.
+1. Ligar o aviso privado de falhas em Settings, Security. O `SECURITY.md` cita o botão, e em 28/12/2026 ele estava desligado.
+2. Convidar uma pessoa para testar o guia.
 
 ## Propostas, sem compromisso
 
