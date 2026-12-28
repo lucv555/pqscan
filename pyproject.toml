@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqscan"
-version = "0.6.0"
+version = "0.7.0"
 description = "Inventário criptográfico e plano de migração pós-quântica (CBOM CycloneDX 1.6)"
 readme = "README.md"
 license = {text = "Apache-2.0"}

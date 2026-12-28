@@ -89,3 +89,81 @@ rules:
           - pattern: '{..., minVersion: "$A", ...}'
           - pattern: '{..., secureProtocol: "$A", ...}'
       - metavariable-regex: {metavariable: $A, regex: '^(TLSv1|TLSv1\.1|TLSv1_method|TLSv1_1_method|SSLv3_method)$'}
+  - id: JS010
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=HMAC-$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '$C.createHmac("$A", ...)'
+          - pattern: 'createHmac("$A", ...)'
+  - id: JS011
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=HMAC"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '$C.createHmac(...)'
+          - pattern: 'createHmac(...)'
+  - id: JS012
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'CryptoJS.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^Hmac(MD5|SHA\d+)$'}
+  - id: JS013
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=HMAC-$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., name: "HMAC", ..., hash: "$A", ...}'
+          - pattern: '{..., name: "HMAC", ..., hash: {..., name: "$A", ...}, ...}'
+      - metavariable-regex: {metavariable: $A, regex: '^SHA-\d+$'}
+  - id: JS014
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=HMAC"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., name: "HMAC", ...}'
+          - pattern: '$S.sign("HMAC", ...)'
+          - pattern: '$S.verify("HMAC", ...)'
+  - id: JS015
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    patterns:
+      - pattern-either:
+          - pattern: 'pbkdf2(...)'
+          - pattern: 'pbkdf2Sync(...)'
+          - pattern: 'PBKDF2(...)'
+          - pattern: '$C.pbkdf2(...)'
+          - pattern: '$C.pbkdf2Sync(...)'
+          - pattern: '$C.PBKDF2(...)'
+  - id: JS016
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., name: "PBKDF2", ...}'
+          - pattern: '$S.importKey($F, $K, "PBKDF2", ...)'
+  - id: JS017
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '{..., alg: "$A", ...}'
+      - metavariable-regex: {metavariable: $A, regex: '^HS(256|384|512)$'}

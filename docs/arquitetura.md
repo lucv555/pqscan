@@ -38,7 +38,7 @@ Campos do `achados.json`, com valores inventados:
 
 ```json
 {
-  "ferramenta": "pqscan", "versao": "0.6.0", "organizacao": "Empresa Exemplo", "nota": 90,
+  "ferramenta": "pqscan", "versao": "0.7.0", "organizacao": "Empresa Exemplo", "nota": 90,
   "contagem": {"CRITICO": 1, "ALTO": 0, "MEDIO": 0, "BAIXO": 0, "OK": 0},
   "achados": [{
     "id": "0123456789ab", "source": "code", "location": "sistema/app.py:17",

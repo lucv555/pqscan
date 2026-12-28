@@ -9,7 +9,7 @@ from typing import Literal
 Source = Literal["code", "file", "config", "tls", "dependency"]
 Primitive = Literal[
     "pke", "kem", "signature", "hash", "block-cipher", "stream-cipher", "ae",
-    "mac", "key-agree", "protocol", "other",
+    "mac", "kdf", "key-agree", "protocol", "other",
 ]
 AssetType = Literal["algorithm", "certificate", "protocol", "related-crypto-material"]
 Risk = Literal["CRITICO", "ALTO", "MEDIO", "BAIXO", "OK"]

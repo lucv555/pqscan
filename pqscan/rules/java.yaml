@@ -8,4 +8,11 @@ rules:
   - {id: JV005, pattern: 'KeyGenerator\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: block-cipher, confidence: alta}
   - {id: JV006, pattern: 'KeyAgreement\.getInstance\s*\(\s*"([^"]+)"', algorithm: "$1", primitive: key-agree, confidence: alta}
   - {id: JV007, pattern: 'SSLContext\.getInstance\s*\(\s*"(SSLv3|TLSv1|TLSv1\.1|TLSv1\.2|TLSv1\.3)"', algorithm: "$1", primitive: protocol, confidence: alta}
-  - {id: JV008, pattern: 'Mac\.getInstance\s*\(\s*"(HmacMD5|HmacSHA1)"', algorithm: "$1", primitive: mac, confidence: alta, map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}}
+  - {id: JV008, pattern: 'Mac\.getInstance\s*\(\s*"((?i:Hmac(?:MD5|SHA1|SHA224|SHA256|SHA384|SHA512(?:/\d+)?|SHA3-\d+)))"', algorithm: "$1", primitive: mac, confidence: alta, map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}}
+  - {id: JV009, pattern: 'SecretKeyFactory\.getInstance\s*\(\s*"PBKDF2\w*"', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
+  - {id: JV010, pattern: '\bMac\.getInstance\s*\(\s*[A-Za-z_]', algorithm: "HMAC", primitive: mac, confidence: media}
+  - {id: JV011, pattern: '\bHmacAlgorithms\.HMAC_(MD5|SHA_\d+)\b', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: JV012, pattern: '\bHmacUtils\.hmac(Md5|Sha\d+)(?:Hex)?\s*\(', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: JV013, pattern: '\bAlgorithm\.HMAC(256|384|512)\s*\(', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
+  - {id: JV014, pattern: '\b(?:SignatureAlgorithm|MacAlgorithm|SIG)\.HS(256|384|512)\b', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
+  - {id: JV015, pattern: '\bnew\s+(?:Pbkdf2PasswordEncoder|PKCS5S2ParametersGenerator)\s*\(', algorithm: "PBKDF2", primitive: kdf, confidence: alta}

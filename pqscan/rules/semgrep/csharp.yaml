@@ -65,3 +65,56 @@ rules:
       - metavariable-regex: {metavariable: $P, regex: '^(Ssl2|Ssl3|Tls|Tls11|Tls12|Tls13)$'}
   - {id: CS012, languages: [csharp], severity: WARNING, message: "alg=ML-KEM", metadata: {primitive: kem}, pattern: MLKem.GenerateKey(...)}
   - {id: CS013, languages: [csharp], severity: WARNING, message: "alg=ML-DSA", metadata: {primitive: signature}, pattern: MLDsa.GenerateKey(...)}
+  - id: CS014
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $N.$A(...)'
+          - pattern: 'new System.Security.Cryptography.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^HMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS015
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '$A.HashData(...)'
+          - pattern: '$A.HashDataAsync(...)'
+          - pattern: '$A.TryHashData(...)'
+          - pattern: '$A.Create(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^HMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS016
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecurityAlgorithms.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^HmacSha(256|384|512)(Signature)?$'}
+  - id: CS017
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    patterns:
+      - pattern-either:
+          - pattern: 'new Rfc2898DeriveBytes(...)'
+          - pattern: 'new System.Security.Cryptography.Rfc2898DeriveBytes(...)'
+          - pattern: 'new Pkcs5S2ParametersGenerator(...)'
+          - pattern: 'Rfc2898DeriveBytes.Pbkdf2(...)'
+          - pattern: 'KeyDerivation.Pbkdf2(...)'
+  - id: CS018
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: '$A $V = new(...);'
+      - metavariable-regex: {metavariable: $A, regex: '^HMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
