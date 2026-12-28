@@ -48,7 +48,7 @@ Start with the **Crítico** rows in `relatorio.html`, check each file and line w
 |---|---|
 | Crítico (critical) | Breakable today: MD5, SHA-1 signatures, DES, RC4, RSA below 2048 bits, TLS 1.1 or older |
 | Alto (high) | A quantum computer will break it: RSA, ECDSA, ECDH, Ed25519, X25519 |
-| Médio (medium) | Still safe, smaller margin: AES-128, TLS 1.2 |
+| Médio (medium) | Still safe, smaller margin: AES-128, HMAC-MD5, TLS 1.2 |
 | Baixo, OK (low, OK) | No action needed now |
 | Local, Recomendação, Confiança | File and line, what to replace it with, confidence |
 
@@ -96,7 +96,9 @@ On a pull request, the action compares both branches and reports only what is ne
 
 ## How accurate it is
 
-On the three micro projects of [BF-CBOM](https://github.com/SEG-UNIBE/BF-CBOM), an independent benchmark with known answers, pqscan 0.5.0 found 12 of 14 calls in Java, 7 of 14 in Python and 8 of 14 in Go, with no false positives. It found every quantum-vulnerable or already broken algorithm in them. It missed AES, HMAC, PBKDF2 and some hashes, so most of the other tools give a more complete inventory. The [full comparison](docs/comparativo.md) (in Portuguese) covers all 14 tools.
+On the three micro projects of [BF-CBOM](https://github.com/SEG-UNIBE/BF-CBOM), an independent benchmark with known answers, pqscan 0.5.0 found 12 of 14 calls in Java, 7 of 14 in Python and 8 of 14 in Go, with no false positives. It found every quantum-vulnerable or already broken algorithm in them. It missed AES, HMAC, PBKDF2 and some hashes, so most of the other tools gave a more complete inventory.
+
+Version 0.7.0 adds rules for those in Python and Go. On 24 real projects, picked before the rules were written, it found 152 of 158 uses of hashes, HMAC and AES, up from 49. HMAC-SHA256 and PBKDF2 are still missed in Java, JavaScript and C#. The [full comparison](docs/comparativo.md) (in Portuguese) covers all 14 tools.
 
 ## Limitations
 

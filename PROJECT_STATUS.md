@@ -2,9 +2,9 @@
 
 Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Situação:** o mantenedor autorizou em 28/12/2026 juntar o [PR 2](https://github.com/lucv555/pqscan/pull/2) e publicar a `v0.6.0`. Confira em [versões](https://github.com/lucv555/pqscan/releases).
+**Situação:** a `v0.6.0` foi publicada em 28/12/2026, com o aviso privado de falhas ligado. A 0.7.0 (AES, HMAC, PBKDF2 e hashes em Python e Go) está pronta para revisão.
 
-**Próximo passo:** ligar o aviso privado de falhas e pedir a alguém de fora que siga o guia. No código, a cobertura de AES, HMAC, PBKDF2 e hashes (abaixo, em propostas).
+**Próximo passo:** o mantenedor junta o PR da 0.7.0 e publica a tag `v0.7.0`. Depois, trocar `v0.6.0` por `v0.7.0` nos exemplos do README, de `ci/` e de `docs/`. Até lá eles usam a 0.6.0, que já existe.
 
 ## O que foi feito
 
@@ -44,11 +44,11 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 
 ## Depende do mantenedor
 
-1. Ligar o aviso privado de falhas em Settings, Security. O `SECURITY.md` cita o botão, e em 28/12/2026 ele estava desligado.
+1. Juntar o PR da 0.7.0 e publicar a tag.
 2. Convidar uma pessoa para testar o guia.
 
 ## Propostas, sem compromisso
 
 - **P2, painel de inventários.** Não recomendado agora. Equipes, responsáveis e aprovações exigem servidor, login e guarda de dados sensíveis, o que muda a promessa de rodar só na máquina do usuário. Primeiro passo barato: um campo `responsavel` em cada ativo do `pqscan.yaml`, mostrado nos relatórios e no CSV.
-- **P2, cobertura.** Regras para AES, HMAC, PBKDF2 e hashes em Python e Go, que são a maior lacuna medida no [comparativo](docs/comparativo.md). Este item traria mais valor que o painel.
+- **P2, cobertura.** Python e Go feitos na 0.7.0. Faltam HMAC-SHA256 e PBKDF2 em Java, já medidos no [comparativo](docs/comparativo.md), e conferir JavaScript e C#, que não foram medidos.
 - **P3, plano de suporte.** Sem usuários conhecidos, não há base para definir. Reavaliar quando houver cinco organizações usando ou pedidos repetidos nas issues.

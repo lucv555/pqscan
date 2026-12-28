@@ -130,8 +130,8 @@ Ambientes virtuais (`.venv`, `venv*`, `node_modules`, `site-packages`) ficam de 
 |---|---|---|
 | Crítico | MD5 e SHA-1 em segurança, DES, 3DES, RC4, RSA com menos de 2048 bits, TLS 1.1 ou anterior | Já dá para quebrar hoje |
 | Alto | RSA, DSA, Diffie-Hellman, ECDH, ECDSA, Ed25519, X25519 | O computador quântico quebra |
-| Médio | AES-128, TLS 1.2 | Ainda seguro, mas com margem menor |
-| Baixo | MD5 usado como identificador ou chave de cache, certificados raiz de terceiros | Não protege segredo |
+| Médio | AES-128 (inclui Fernet), HMAC-MD5, TLS 1.2 | Ainda seguro, mas com margem menor |
+| Baixo | SHA-256, AES sem tamanho conhecido, PBKDF2, MD5 usado como identificador ou chave de cache | Adequado hoje ou não protege segredo. Entra no inventário e não baixa a nota |
 | OK | AES-256, SHA-384/512, SHA-3, ML-KEM, ML-DSA, SLH-DSA, X25519MLKEM768 | Resiste ao computador quântico |
 
 A nota é `100 − (críticos × 10 + altos × 4 + médios × 1) ÷ número de sistemas`, com mínimo zero.
@@ -240,19 +240,21 @@ O arquivo [`tests/benchmark/casos.yaml`](tests/benchmark/casos.yaml) tem 100 cas
 
 | Motor | Encontrou o que devia | Não inventou achado |
 |---|---|---|
-| Semgrep + texto | 100% (84 de 84) | 100% (nenhum alarme falso) |
-| Só texto | 96,4% (81 de 84) | 90,0% (9 alarmes falsos) |
+| Semgrep + texto | 100% (88 de 88) | 100% (nenhum alarme falso) |
+| Só texto | 96,6% (85 de 88) | 90,4% (9 alarmes falsos) |
 
 Para rodar: `python tests/benchmark/benchmark.py --motor semgrep` (ou `--motor regex`). Os casos foram escritos junto com as regras, e código do mundo real é mais variado. Trate os números como teste de regressão, não como garantia. Casos novos são bem-vindos.
 
-Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan achou toda a criptografia vulnerável dos exemplos, mas deixou passar HMAC e PBKDF2 nas três linguagens e AES em Python e Go.
+Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan 0.5.0 achou toda a criptografia vulnerável dos exemplos, mas deixou passar AES, HMAC, PBKDF2 e hashes em Python e Go. A 0.7.0 corrige isso. Em 24 projetos reais, escolhidos antes de escrever as regras, ela encontrou 152 de 158 usos de hashes, HMAC e AES, contra 49 da versão anterior.
+
+![Barras comparando quantos usos de criptografia as versões 0.6.0 e 0.7.0 encontram](docs/img/cobertura.png)
 
 ## Limitações
 
 - A análise de código não segue o caminho dos dados. Um algoritmo escolhido em tempo de execução, lido de uma variável, passa despercebido.
 - Binários, HSM, KMS de nuvem e servidores SSH remotos ainda não são analisados.
 - O selo não tem carimbo de tempo de terceiros.
-- HMAC, PBKDF2 e, em Python e Go, AES e parte dos hashes passam despercebidos ([comparativo](docs/comparativo.md)). O inventário não é completo.
+- Em Java, JavaScript e C#, HMAC com SHA-256 e PBKDF2 ainda passam despercebidos ([comparativo](docs/comparativo.md)). O inventário não é completo.
 - A versão de cada biblioteca é a escrita no manifesto, que pode não ser a instalada.
 - Não é auditoria, teste de invasão nem certificação. O resultado precisa da revisão de quem conhece o sistema.
 
