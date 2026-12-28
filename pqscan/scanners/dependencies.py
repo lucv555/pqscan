@@ -6,6 +6,7 @@ import json
 import re
 from importlib import resources
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -177,7 +178,7 @@ def _finding(eco: str, nome: str, ver: str | None, loc: str, entry: dict) -> Fin
             risco = "MEDIO"
             nota += f" A versão {ver} é anterior à {pqc}, que traz os algoritmos pós-quânticos."
     purl_nome = nome.replace(":", "/") if eco == "maven" else nome
-    purl = f"pkg:{PURL_TIPO[eco]}/{purl_nome}" + (f"@{re.sub(r'^[^0-9v]*', '', ver)}" if ver else "")
+    purl = f"pkg:{PURL_TIPO[eco]}/{quote(purl_nome)}" + (f"@{quote(re.sub(r'^[^0-9v]*', '', ver))}" if ver else "")
     return Finding(
         source="dependency", location=loc, algorithm=nome, primitive="other", context=nota.strip(),
         confidence="alta" if ver else "media", risk=risco, recommendation=acao,

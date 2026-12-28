@@ -27,6 +27,7 @@ class ScanResult:
     hosts: list[tls_scanner.HostResult] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     erros: list[str] = field(default_factory=list)
+    repos_com_erro: int = 0
     motor: str = "regex"
     ignorados: int = 0
 
@@ -84,6 +85,7 @@ def run(cfg: Config, repos: list[str] | None = None, hosts: list[Host] | None = 
             res.ignorados += n
         except Exception as exc:  # noqa: BLE001 - um repositório com erro não derruba os outros
             res.erros.append(privacidade.erro(alvo, exc))
+            res.repos_com_erro += 1
     if hosts:
         if progress:
             progress(f"Varredura TLS de {len(hosts)} host(s)")
