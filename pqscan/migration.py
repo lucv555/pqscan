@@ -9,6 +9,7 @@ REF_FIPS205 = "https://csrc.nist.gov/pubs/fips/205/final"
 REF_IR8547 = "https://csrc.nist.gov/pubs/ir/8547/ipd"
 REF_SP800131 = "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final"
 REF_TLS_HYBRID = "https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/"
+REF_OWASP_SENHAS = "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
 REF_RFC8996 = "https://www.rfc-editor.org/rfc/rfc8996"
 
 
@@ -53,6 +54,12 @@ def recommend(algorithm: str, primitive: str, long_lived: bool = False) -> tuple
         return "Preferir AES-256-GCM.", REF_IR8547
     if name == "HMAC-SHA1":
         return "Ainda seguro como HMAC, mas trocar por HMAC-SHA256.", REF_SP800131
+    if name == "HMAC":
+        return "Conferir no código qual hash é usado. Preferir HMAC-SHA256.", REF_SP800131
+    if name == "HMAC-MD5":
+        return "Trocar por HMAC-SHA256.", REF_SP800131
+    if name == "PBKDF2":
+        return "Conferir o número de repetições. Para senhas com SHA-256, a OWASP indica 600 mil ou mais.", REF_OWASP_SENHAS
     if info(name).risk == "OK":
         return "Adequado. Nenhuma ação necessária.", REF_IR8547
     return "Revisar manualmente o uso deste algoritmo.", REF_IR8547

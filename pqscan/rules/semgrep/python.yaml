@@ -48,7 +48,7 @@ rules:
       - pattern-either:
           - pattern: 'hashes.$H(...)'
           - pattern: '$M.hashes.$H(...)'
-      - metavariable-regex: {metavariable: $H, regex: '^(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+)$'}
+      - metavariable-regex: {metavariable: $H, regex: '^(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA512_224|SHA512_256|SHA3_224|SHA3_256|SHA3_384|SHA3_512|BLAKE2b|BLAKE2s)$'}
   - id: PY007
     languages: [python]
     severity: WARNING
@@ -56,7 +56,7 @@ rules:
     metadata: {primitive: hash}
     patterns:
       - pattern: 'hashlib.$H(...)'
-      - metavariable-regex: {metavariable: $H, regex: '^(md5|sha1|sha224)$'}
+      - metavariable-regex: {metavariable: $H, regex: '^(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)$'}
   - id: PY008
     languages: [python]
     severity: WARNING
@@ -64,7 +64,7 @@ rules:
     metadata: {primitive: hash}
     patterns:
       - pattern: 'hashlib.new("$H", ...)'
-      - metavariable-regex: {metavariable: $H, regex: '^(?i)(md4|md5|sha1)$'}
+      - metavariable-regex: {metavariable: $H, regex: '^(?i)(md4|md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)$'}
   - id: PY009
     languages: [python]
     severity: WARNING
@@ -137,3 +137,135 @@ rules:
     patterns:
       - pattern: 'ssl.$X'
       - metavariable-regex: {metavariable: $X, regex: '^PROTOCOL_(TLSv1|TLSv1_1|SSLv3|SSLv23)$'}
+  - id: PY019
+    languages: [python]
+    severity: WARNING
+    message: "alg=HMAC-$H"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'hmac.new($K, $M, hashlib.$H, ...)'
+          - pattern: 'hmac.new(..., digestmod=hashlib.$H, ...)'
+          - pattern: 'hmac.new($K, $M, "$H", ...)'
+          - pattern: 'hmac.new(..., digestmod="$H", ...)'
+          - pattern: 'HMAC.new($K, $M, $H, ...)'
+          - pattern: 'HMAC.new(..., digestmod=$H, ...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(?i)(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)$'}
+  - id: PY020
+    languages: [python]
+    severity: WARNING
+    message: "alg=HMAC-$H"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'hmac.digest($K, $M, hashlib.$H)'
+          - pattern: 'hmac.digest($K, $M, "$H")'
+      - metavariable-regex: {metavariable: $H, regex: '^(?i)(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)$'}
+  - id: PY021
+    languages: [python]
+    severity: WARNING
+    message: "alg=HMAC-$H"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'HMAC($K, hashes.$H(...), ...)'
+          - pattern: 'HMAC($K, algorithm=hashes.$H(...), ...)'
+          - pattern: '$X.HMAC($K, hashes.$H(...), ...)'
+          - pattern: '$X.HMAC($K, algorithm=hashes.$H(...), ...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA512_224|SHA512_256|SHA3_224|SHA3_256|SHA3_384|SHA3_512|BLAKE2b|BLAKE2s)$'}
+  - id: PY022
+    languages: [python]
+    severity: WARNING
+    message: "alg=HMAC"
+    metadata: {primitive: mac}
+    pattern-either:
+      - pattern: 'hmac.new(...)'
+      - pattern: 'hmac.digest($K, $M, $D)'
+      - pattern: 'hmac.HMAC(...)'
+      - pattern: 'HMAC.new(...)'
+  - id: PY023
+    languages: [python]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    pattern-either:
+      - pattern: 'hashlib.pbkdf2_hmac(...)'
+      - pattern: 'PBKDF2HMAC(...)'
+      - pattern: '$X.PBKDF2HMAC(...)'
+      - pattern: 'PBKDF2(...)'
+      - pattern: '$X.PBKDF2(...)'
+  - id: PY024
+    languages: [python]
+    severity: WARNING
+    message: "alg=$C"
+    metadata: {primitive: block-cipher}
+    patterns:
+      - pattern-either:
+          - pattern: 'algorithms.$C(...)'
+          - pattern: '$M.algorithms.$C(...)'
+      - metavariable-regex: {metavariable: $C, regex: '^(AES|AES128|AES256)$'}
+  - id: PY025
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES"
+    metadata: {primitive: ae}
+    pattern-either:
+      - pattern: 'AESGCM(...)'
+      - pattern: '$X.AESGCM(...)'
+      - pattern: 'AESCCM(...)'
+      - pattern: '$X.AESCCM(...)'
+      - pattern: 'AESGCMSIV(...)'
+      - pattern: '$X.AESGCMSIV(...)'
+      - pattern: 'AESSIV(...)'
+      - pattern: '$X.AESSIV(...)'
+      - pattern: 'AESOCB3(...)'
+      - pattern: '$X.AESOCB3(...)'
+  - id: PY026
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES-$B"
+    metadata: {primitive: ae}
+    patterns:
+      - pattern-either:
+          - pattern: 'AESGCM.generate_key($B)'
+          - pattern: 'AESGCM.generate_key(bit_length=$B)'
+          - pattern: 'AESCCM.generate_key($B)'
+          - pattern: 'AESCCM.generate_key(bit_length=$B)'
+          - pattern: 'AESGCMSIV.generate_key($B)'
+          - pattern: 'AESGCMSIV.generate_key(bit_length=$B)'
+          - pattern: 'AESSIV.generate_key($B)'
+          - pattern: 'AESSIV.generate_key(bit_length=$B)'
+          - pattern: 'AESOCB3.generate_key($B)'
+          - pattern: 'AESOCB3.generate_key(bit_length=$B)'
+      - metavariable-regex: {metavariable: $B, regex: '^(128|192|256)$'}
+  - id: PY027
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES-ECB"
+    metadata: {primitive: block-cipher}
+    pattern-either:
+      - pattern: 'AES.new($K, AES.MODE_ECB, ...)'
+      - pattern: 'AES.new(..., mode=AES.MODE_ECB, ...)'
+      - pattern: '$X.AES.new($K, $Y.MODE_ECB, ...)'
+  - id: PY028
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES"
+    metadata: {primitive: block-cipher}
+    pattern: 'AES.new(...)'
+  - id: PY029
+    languages: [python]
+    severity: WARNING
+    message: "alg=AES-128"
+    metadata: {primitive: ae}
+    pattern-either:
+      - pattern: 'Fernet(...)'
+      - pattern: '$X.Fernet(...)'
+  - id: PY030
+    languages: [python]
+    severity: WARNING
+    message: "alg=$H"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern: '$H.new(...)'
+      - metavariable-regex: {metavariable: $H, regex: '^(MD4|MD5|SHA|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+|BLAKE2[bs])$'}

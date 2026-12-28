@@ -25,9 +25,9 @@
 - {id: 22, lang: py, esperado: [RSA], codigo: "from cryptography.hazmat.primitives.asymmetric import rsa\nk = rsa.generate_private_key(\n    public_exponent=65537,\n    key_size=1024,\n)"}
 - {id: 23, lang: py, esperado: [], dificil: true, codigo: "print('Não use hashlib.md5( para senhas')"}
 - {id: 24, lang: py, esperado: [], dificil: true, codigo: "def f():\n    \"\"\"Exemplo antigo:\n    rsa.generate_private_key(65537, 1024)\n    \"\"\"\n    return 1"}
-- {id: 25, lang: py, esperado: [], codigo: "# hashlib.sha1(x) era usado aqui\nimport hashlib\nh = hashlib.sha256(x)"}
+- {id: 25, lang: py, esperado: [SHA-256], codigo: "# hashlib.sha1(x) era usado aqui\nimport hashlib\nh = hashlib.sha256(x)"}
 - {id: 26, lang: py, esperado: [], codigo: "md5sum = calcular_checksum(arquivo)\nrsa_key_path = '/etc/chaves/app.pem'"}
-- {id: 27, lang: py, esperado: [], codigo: "import hashlib\nh = hashlib.sha384(x)\ng = hashlib.blake2b(x)"}
+- {id: 27, lang: py, esperado: [SHA-384, BLAKE2], codigo: "import hashlib\nh = hashlib.sha384(x)\ng = hashlib.blake2b(x)"}
 - {id: 28, lang: py, esperado: [], dificil: true, codigo: "AJUDA = \"\"\"\nalgorithms.TripleDES(k) é proibido\n\"\"\""}
 - {id: 29, lang: py, esperado: [HMAC-SHA512], codigo: "import jwt\nt = jwt.encode(p, segredo, algorithm='HS512')\nx = 1"}
 - {id: 30, lang: py, esperado: [], dificil: true, codigo: "logger.info(\"modes.ECB() desativado\")"}
@@ -86,7 +86,7 @@
 - {id: 83, lang: go, esperado: [RC4], codigo: "c, _ := rc4.NewCipher(k)\n_ = c"}
 - {id: 84, lang: go, esperado: [ML-KEM], codigo: "dk, _ := mlkem.GenerateKey768()\n_ = dk"}
 - {id: 85, lang: go, esperado: [TLS 1.0], codigo: "cfg := &tls.Config{MinVersion: tls.VersionTLS10}\n_ = cfg"}
-- {id: 86, lang: go, esperado: [], codigo: "// md5.New() removido\nh := sha256.New()\n_ = h"}
+- {id: 86, lang: go, esperado: [SHA-256], codigo: "// md5.New() removido\nh := sha256.New()\n_ = h"}
 - {id: 87, lang: go, esperado: [], dificil: true, codigo: "msg := \"rsa.GenerateKey( está proibido\"\n_ = msg"}
 - {id: 88, lang: go, esperado: [TLS 1.3], codigo: "cfg := &tls.Config{MinVersion: tls.VersionTLS13}\n_ = cfg"}
 - {id: 89, lang: cs, esperado: [RSA], codigo: "using var rsa = RSA.Create(2048);"}

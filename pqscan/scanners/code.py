@@ -80,9 +80,16 @@ def _key_size(lines: list[str], idx: int) -> int | None:
 
 def _algorithm(rule: Rule, m: re.Match) -> str:
     alg = rule.algorithm
-    if alg.startswith("$"):
-        alg = m.group(int(alg[1:]))
+    alg = re.sub(r"\$(\d)", lambda g: m.group(int(g.group(1))), alg)
     return str(rule.map.get(alg, alg))
+
+
+GENERICOS = ("AES", "HMAC")  # nomes sem detalhe, dispensados quando a mesma linha já diz "AES-ECB" ou "HMAC-SHA256"
+
+
+def _sem_genericos(findings: list[Finding]) -> list[Finding]:
+    detalhes = {(f.location, g) for f in findings for g in GENERICOS if f.algorithm.upper().startswith(f"{g}-")}
+    return [f for f in findings if (f.location, f.algorithm) not in detalhes]
 
 
 def scan_text(text: str, location_base: str, rulesets: list[RuleSet], ext: str) -> list[Finding]:
@@ -114,7 +121,7 @@ def scan_text(text: str, location_base: str, rulesets: list[RuleSet], ext: str) 
                             confidence=rule.confidence,  # type: ignore[arg-type]
                             extra={"regra": rule.id, "linguagem": rule.language},
                         ))
-    return out
+    return _sem_genericos(out)
 
 
 MOTORES = ("auto", "semgrep", "regex")
@@ -222,7 +229,7 @@ def _from_semgrep(matches, text: str, loc: str) -> list[Finding]:
                 key_size=size, context=ctx, confidence="alta",
                 extra={"regra": m.rule_id, "motor": "semgrep"},
             )
-    return list(by_key.values())
+    return _sem_genericos(list(by_key.values()))
 
 
 def is_git_url(alvo: str) -> bool:

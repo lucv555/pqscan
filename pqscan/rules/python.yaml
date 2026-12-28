@@ -6,9 +6,9 @@ rules:
   - {id: PY003, pattern: 'dsa\.generate_private_key\s*\(', algorithm: DSA, primitive: signature, confidence: alta}
   - {id: PY004, pattern: 'Ed25519PrivateKey\.generate\s*\(', algorithm: Ed25519, primitive: signature, confidence: alta}
   - {id: PY005, pattern: 'X25519PrivateKey\.generate\s*\(', algorithm: X25519, primitive: key-agree, confidence: alta}
-  - {id: PY006, pattern: 'hashes\.(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
-  - {id: PY007, pattern: 'hashlib\.(md5|sha1|sha224)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
-  - {id: PY008, pattern: 'hashlib\.new\s*\(\s*[''"](md4|md5|sha1)[''"]', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY006, pattern: 'hashes\.(MD5|SHA1|SHA224|SHA256|SHA384|SHA512(?:_\d+)?|SHA3_\d+|BLAKE2[bs])\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY007, pattern: 'hashlib\.(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: PY008, pattern: 'hashlib\.new\s*\(\s*[''"](md4|md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)[''"]', algorithm: "$1", primitive: hash, confidence: alta}
   - {id: PY009, pattern: 'algorithms\.(TripleDES|DES|ARC4|Blowfish)\s*\(', algorithm: "$1", primitive: block-cipher, confidence: alta}
   - {id: PY010, pattern: 'modes\.ECB\s*\(', algorithm: AES-ECB, primitive: block-cipher, confidence: media}
   - {id: PY011, pattern: '(?:from\s+Crypto(?:dome)?\.PublicKey\s+import\s+|Crypto(?:dome)?\.PublicKey\.)(RSA|DSA|ECC)\b', algorithm: "$1", primitive: pke, confidence: media}
@@ -19,3 +19,15 @@ rules:
   - {id: PY016, pattern: 'ssl\.PROTOCOL_(TLSv1_1|TLSv1|SSLv3|SSLv23)\b', algorithm: "$1", primitive: protocol, confidence: alta, map: {TLSv1: "TLS 1.0", TLSv1_1: "TLS 1.1", SSLv3: "SSL 3.0", SSLv23: "TLS 1.0"}}
   - {id: PY017, pattern: 'from\s+cryptography\.hazmat\.primitives\.asymmetric\s+import\s+.*\b(mlkem)\b', algorithm: ML-KEM, primitive: kem, confidence: alta}
   - {id: PY018, pattern: 'from\s+cryptography\.hazmat\.primitives\.asymmetric\s+import\s+.*\b(mldsa)\b', algorithm: ML-DSA, primitive: signature, confidence: alta}
+  - {id: PY019, pattern: '\b(?:hmac\.new|HMAC\.new)\s*\([^#]*?(?:hashlib\.|digestmod\s*=\s*|,\s*)[''"]?(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s|MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA512_224|SHA512_256|SHA3_224|SHA3_256|SHA3_384|SHA3_512|BLAKE2b|BLAKE2s)\b(?!\s*[(.])', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: PY020, pattern: '\bhmac\.digest\s*\([^#]*?(?:hashlib\.|,\s*)[''"]?(md5|sha1|sha224|sha256|sha384|sha512|sha3_224|sha3_256|sha3_384|sha3_512|blake2b|blake2s)\b(?!\s*[(.])', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: PY021, pattern: '\bHMAC\s*\([^#]*?hashes\.(MD5|SHA1|SHA224|SHA256|SHA384|SHA512|SHA512_224|SHA512_256|SHA3_224|SHA3_256|SHA3_384|SHA3_512|BLAKE2b|BLAKE2s)\s*\(', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: PY022, pattern: '\b(?:hmac\.(?:new|digest|HMAC)|HMAC\.new)\s*\(', algorithm: HMAC, primitive: mac, confidence: media}
+  - {id: PY023, pattern: '\b(?:hashlib\.pbkdf2_hmac|PBKDF2HMAC|PBKDF2)\s*\(', algorithm: PBKDF2, primitive: kdf, confidence: alta}
+  - {id: PY024, pattern: '\balgorithms\.(AES|AES128|AES256)\s*\(', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: PY025, pattern: '\bAES(?:GCM|CCM|GCMSIV|SIV|OCB3)\s*\(', algorithm: AES, primitive: ae, confidence: alta}
+  - {id: PY026, pattern: '\bAES(?:GCM|CCM|GCMSIV|SIV|OCB3)\.generate_key\s*\(\s*(?:bit_length\s*=\s*)?(128|192|256)\b', algorithm: "AES-$1", primitive: ae, confidence: alta}
+  - {id: PY027, pattern: '\bAES\.new\s*\([^#]*\bMODE_(ECB)\b', algorithm: "AES-$1", primitive: block-cipher, confidence: alta}
+  - {id: PY028, pattern: '\bAES\.new\s*\(', algorithm: AES, primitive: block-cipher, confidence: alta}
+  - {id: PY029, pattern: '\bFernet\s*\(', algorithm: AES-128, primitive: ae, confidence: alta}
+  - {id: PY030, pattern: '\b(MD4|MD5|SHA|SHA1|SHA224|SHA256|SHA384|SHA512|SHA3_\d+|BLAKE2[bs])\.new\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
