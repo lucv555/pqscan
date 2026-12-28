@@ -1,5 +1,14 @@
 # Resultados dos testes
 
+## Versão 0.7.1, 28/12/2026 (ainda não publicada)
+
+| Conferência | Resultado |
+|---|---|
+| `pytest`, Linux, Python 3.13 | 156 passaram, 3 pulados |
+| Chamadas com o nome completo, 12 em Java, 10 em Kotlin e 19 em C# | todas encontradas nos dois motores |
+| Arquivos dos 115 projetos reais que citam HMAC ou PBKDF2 | mesmos 110 achados de antes: nenhum perdido e nenhum novo |
+| `ruff check .` e `mypy` | sem avisos e 0 erros |
+
 ## Versão 0.7.0, publicada em 28/12/2026
 
 | Conferência | Resultado |

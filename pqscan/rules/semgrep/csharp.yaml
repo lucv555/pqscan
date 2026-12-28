@@ -6,53 +6,91 @@ rules:
     metadata: {primitive: pke}
     pattern-either:
       - pattern: 'RSA.Create($B)'
+      - pattern: 'System.Security.Cryptography.RSA.Create($B)'
       - pattern: 'RSA.Create()'
+      - pattern: 'System.Security.Cryptography.RSA.Create()'
       - pattern: 'new RSACryptoServiceProvider($B)'
+      - pattern: 'new System.Security.Cryptography.RSACryptoServiceProvider($B)'
       - pattern: 'new RSACryptoServiceProvider()'
+      - pattern: 'new System.Security.Cryptography.RSACryptoServiceProvider()'
   - id: CS002
     languages: [csharp]
     severity: WARNING
     message: "alg=ECDSA"
     metadata: {primitive: signature}
-    pattern-either: [{pattern: ECDsa.Create(...)}, {pattern: new ECDsaCng(...)}]
-  - {id: CS003, languages: [csharp], severity: WARNING, message: "alg=ECDH", metadata: {primitive: key-agree}, pattern: ECDiffieHellman.Create(...)}
+    pattern-either:
+      - pattern: 'ECDsa.Create(...)'
+      - pattern: 'System.Security.Cryptography.ECDsa.Create(...)'
+      - pattern: 'new ECDsaCng(...)'
+      - pattern: 'new System.Security.Cryptography.ECDsaCng(...)'
+  - {id: CS003, languages: [csharp], severity: WARNING, message: "alg=ECDH", metadata: {primitive: key-agree}, pattern-either: [{pattern: 'ECDiffieHellman.Create(...)'}, {pattern: 'System.Security.Cryptography.ECDiffieHellman.Create(...)'}]}
   - id: CS004
     languages: [csharp]
     severity: WARNING
     message: "alg=DSA"
     metadata: {primitive: signature}
-    pattern-either: [{pattern: DSA.Create(...)}, {pattern: new DSACryptoServiceProvider(...)}]
+    pattern-either:
+      - pattern: 'DSA.Create(...)'
+      - pattern: 'System.Security.Cryptography.DSA.Create(...)'
+      - pattern: 'new DSACryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.DSACryptoServiceProvider(...)'
   - id: CS005
     languages: [csharp]
     severity: WARNING
     message: "alg=MD5"
     metadata: {primitive: hash}
-    pattern-either: [{pattern: MD5.Create(...)}, {pattern: MD5.HashData(...)}, {pattern: new MD5CryptoServiceProvider(...)}]
+    pattern-either:
+      - pattern: 'MD5.Create(...)'
+      - pattern: 'System.Security.Cryptography.MD5.Create(...)'
+      - pattern: 'MD5.HashData(...)'
+      - pattern: 'System.Security.Cryptography.MD5.HashData(...)'
+      - pattern: 'new MD5CryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.MD5CryptoServiceProvider(...)'
   - id: CS006
     languages: [csharp]
     severity: WARNING
     message: "alg=SHA-1"
     metadata: {primitive: hash}
-    pattern-either: [{pattern: SHA1.Create(...)}, {pattern: SHA1.HashData(...)}, {pattern: new SHA1CryptoServiceProvider(...)}, {pattern: new SHA1Managed(...)}]
+    pattern-either:
+      - pattern: 'SHA1.Create(...)'
+      - pattern: 'System.Security.Cryptography.SHA1.Create(...)'
+      - pattern: 'SHA1.HashData(...)'
+      - pattern: 'System.Security.Cryptography.SHA1.HashData(...)'
+      - pattern: 'new SHA1CryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.SHA1CryptoServiceProvider(...)'
+      - pattern: 'new SHA1Managed(...)'
+      - pattern: 'new System.Security.Cryptography.SHA1Managed(...)'
   - id: CS007
     languages: [csharp]
     severity: WARNING
     message: "alg=3DES"
     metadata: {primitive: block-cipher}
-    pattern-either: [{pattern: TripleDES.Create(...)}, {pattern: new TripleDESCryptoServiceProvider(...)}]
+    pattern-either:
+      - pattern: 'TripleDES.Create(...)'
+      - pattern: 'System.Security.Cryptography.TripleDES.Create(...)'
+      - pattern: 'new TripleDESCryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.TripleDESCryptoServiceProvider(...)'
   - id: CS008
     languages: [csharp]
     severity: WARNING
     message: "alg=DES"
     metadata: {primitive: block-cipher}
-    pattern-either: [{pattern: DES.Create(...)}, {pattern: new DESCryptoServiceProvider(...)}]
+    pattern-either:
+      - pattern: 'DES.Create(...)'
+      - pattern: 'System.Security.Cryptography.DES.Create(...)'
+      - pattern: 'new DESCryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.DESCryptoServiceProvider(...)'
   - id: CS009
     languages: [csharp]
     severity: WARNING
     message: "alg=RC2"
     metadata: {primitive: block-cipher}
-    pattern-either: [{pattern: RC2.Create(...)}, {pattern: new RC2CryptoServiceProvider(...)}]
-  - {id: CS010, languages: [csharp], severity: WARNING, message: "alg=AES-ECB", metadata: {primitive: block-cipher}, pattern: CipherMode.ECB}
+    pattern-either:
+      - pattern: 'RC2.Create(...)'
+      - pattern: 'System.Security.Cryptography.RC2.Create(...)'
+      - pattern: 'new RC2CryptoServiceProvider(...)'
+      - pattern: 'new System.Security.Cryptography.RC2CryptoServiceProvider(...)'
+  - {id: CS010, languages: [csharp], severity: WARNING, message: "alg=AES-ECB", metadata: {primitive: block-cipher}, pattern-either: [{pattern: 'CipherMode.ECB'}, {pattern: 'System.Security.Cryptography.CipherMode.ECB'}]}
   - id: CS011
     languages: [csharp]
     severity: WARNING
@@ -61,10 +99,12 @@ rules:
       primitive: protocol
       map: {Ssl2: "SSL 2.0", Ssl3: "SSL 3.0", Tls: "TLS 1.0", Tls11: "TLS 1.1", Tls12: "TLS 1.2", Tls13: "TLS 1.3"}
     patterns:
-      - pattern: 'SslProtocols.$P'
+      - pattern-either:
+          - pattern: 'SslProtocols.$P'
+          - pattern: 'System.Security.Authentication.SslProtocols.$P'
       - metavariable-regex: {metavariable: $P, regex: '^(Ssl2|Ssl3|Tls|Tls11|Tls12|Tls13)$'}
-  - {id: CS012, languages: [csharp], severity: WARNING, message: "alg=ML-KEM", metadata: {primitive: kem}, pattern: MLKem.GenerateKey(...)}
-  - {id: CS013, languages: [csharp], severity: WARNING, message: "alg=ML-DSA", metadata: {primitive: signature}, pattern: MLDsa.GenerateKey(...)}
+  - {id: CS012, languages: [csharp], severity: WARNING, message: "alg=ML-KEM", metadata: {primitive: kem}, pattern-either: [{pattern: 'MLKem.GenerateKey(...)'}, {pattern: 'System.Security.Cryptography.MLKem.GenerateKey(...)'}]}
+  - {id: CS013, languages: [csharp], severity: WARNING, message: "alg=ML-DSA", metadata: {primitive: signature}, pattern-either: [{pattern: 'MLDsa.GenerateKey(...)'}, {pattern: 'System.Security.Cryptography.MLDsa.GenerateKey(...)'}]}
   - id: CS014
     languages: [csharp]
     severity: WARNING
@@ -84,9 +124,13 @@ rules:
     patterns:
       - pattern-either:
           - pattern: '$A.HashData(...)'
+          - pattern: 'System.Security.Cryptography.$A.HashData(...)'
           - pattern: '$A.HashDataAsync(...)'
+          - pattern: 'System.Security.Cryptography.$A.HashDataAsync(...)'
           - pattern: '$A.TryHashData(...)'
+          - pattern: 'System.Security.Cryptography.$A.TryHashData(...)'
           - pattern: '$A.Create(...)'
+          - pattern: 'System.Security.Cryptography.$A.Create(...)'
       - metavariable-regex: {metavariable: $A, regex: '^HMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
   - id: CS016
     languages: [csharp]
@@ -108,6 +152,7 @@ rules:
           - pattern: 'new System.Security.Cryptography.Rfc2898DeriveBytes(...)'
           - pattern: 'new Pkcs5S2ParametersGenerator(...)'
           - pattern: 'Rfc2898DeriveBytes.Pbkdf2(...)'
+          - pattern: 'System.Security.Cryptography.Rfc2898DeriveBytes.Pbkdf2(...)'
           - pattern: 'KeyDerivation.Pbkdf2(...)'
   - id: CS018
     languages: [csharp]

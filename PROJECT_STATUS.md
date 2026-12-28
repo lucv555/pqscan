@@ -4,9 +4,7 @@ Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de con
 
 **Situação:** as versões `v0.6.0` e `v0.7.0` foram publicadas em 28/12/2026. A 0.7.0 encontra AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#. O aviso privado de falhas está ligado.
 
-**Próximo passo:** corrigir, em um PR separado, a falha abaixo.
-
-**Falha conhecida:** em Java, com o Semgrep, chamadas escritas com o nome completo e sem `import` não são encontradas, por exemplo `javax.crypto.Cipher.getInstance("DES")`. O motor de texto encontra.
+**Próximo passo:** publicar a 0.7.1, que corrige chamadas com o nome completo em Java, Kotlin e C# ([CHANGELOG](CHANGELOG.md)). Depois, trocar `v0.7.0` por `v0.7.1` nos exemplos do README, de `ci/` e de `docs/`.
 
 ## O que foi feito
 
@@ -46,7 +44,8 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 
 ## Depende do mantenedor
 
-1. Convidar uma pessoa para testar o guia.
+1. Publicar a tag `v0.7.1`.
+2. Convidar uma pessoa para testar o guia.
 
 ## Propostas, sem compromisso
 

@@ -15,4 +15,4 @@ rules:
   - {id: JV012, pattern: '\bHmacUtils\.hmac(Md5|Sha\d+)(?:Hex)?\s*\(', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
   - {id: JV013, pattern: '\bAlgorithm\.HMAC(256|384|512)\s*\(', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
   - {id: JV014, pattern: '\b(?:SignatureAlgorithm|MacAlgorithm|SIG)\.HS(256|384|512)\b', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
-  - {id: JV015, pattern: '\bnew\s+(?:Pbkdf2PasswordEncoder|PKCS5S2ParametersGenerator)\s*\(', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
+  - {id: JV015, pattern: '\bnew\s+(?:[\w.]+\.)?(?:Pbkdf2PasswordEncoder|PKCS5S2ParametersGenerator)\s*\(', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
