@@ -7,7 +7,7 @@
 <title>Inventário criptográfico e plano pós-quântico — Empresa Exemplo</title>
 <style>
   :root { --tinta:#1b2430; --suave:#5b6675; --linha:#dde2e8; --fundo:#f6f8fa;
-          --crit:#b42318; --alto:#c4540a; --medio:#a77b00; --baixo:#3a6ea5; --ok:#2f7d4f; }
+          --crit:#b42318; --alto:#c4540a; --medio:#8a6500; --baixo:#3a6ea5; --ok:#2f7d4f; }
   * { box-sizing: border-box; }
   body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--tinta);
          margin: 0; line-height: 1.5; font-size: 14px; }
@@ -44,7 +44,10 @@
   .aviso { background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 16px; }
   ol.top li { margin-bottom: 10px; }
   .pequeno { font-size: 12px; color: var(--suave); }
+  .rolagem { overflow-x: auto; }
+  @media screen and (max-width: 700px) { main { padding: 18px 14px; } .barra { width: 160px; } .rolagem table { min-width: 640px; } }
   @media print {
+    .rolagem { overflow: visible; }
     main { padding: 0; max-width: none; } .filtros { display: none; }
     h2 { break-after: avoid; } tr, .fase, .card { break-inside: avoid; }
     .capa { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; break-after: page; }
@@ -59,9 +62,9 @@
   <div class="meta">Relatório de inventário criptográfico</div>
   <h1>Prontidão pós-quântica</h1>
   <div class="org">Empresa Exemplo</div>
-  <p class="meta">Data: 17 de dezembro de 2026<br>
+  <p class="meta">Data: 28 de dezembro de 2026<br>
   Escopo: 1 repositório(s) e 0 servidor(es) TLS<br>
-  Gerado pelo pqscan 0.5.0</p>
+  Gerado pelo pqscan 0.6.0</p>
   <p class="pequeno">Repositórios: <span class="mono">sistema-exemplo</span></p>
   
 </section>
@@ -192,6 +195,7 @@
   <select id="forigem" aria-label="Filtrar por origem"><option value="">Todas as origens</option>
     <option value="code">Código</option><option value="file">Arquivo</option><option value="config">Configuração</option><option value="tls">Rede (TLS)</option><option value="dependency">Dependência</option></select>
 </div>
+<div class="rolagem" tabindex="0" role="region" aria-label="Todos os achados">
 <table id="achados">
   <thead><tr><th>Risco</th><th>Prior.</th><th>Algoritmo</th><th>Tipo</th><th>Local</th><th>Origem</th><th>Confiança</th><th>Recomendação</th></tr></thead>
   <tbody>
@@ -280,7 +284,7 @@
       <td>Cifra simétrica</td>
       <td class="mono" title="return Cipher(algorithms.TripleDES(chave), modes.ECB())">sistema-exemplo/python/app.py:27</td>
       <td>Código</td>
-      <td>Média</td>
+      <td>Alta</td>
       <td>Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.</td>
     </tr>
   
@@ -487,7 +491,7 @@
       <td class="num">4</td>
       <td>MD5</td>
       <td>Hash</td>
-      <td class="mono" title="_ = md5.Sum([]byte(&#34;x&#34;))">sistema-exemplo/go/main.go:17</td>
+      <td class="mono" title="_ = md5.Sum([]byte(&#34;***&#34;))">sistema-exemplo/go/main.go:17</td>
       <td>Código</td>
       <td>Alta</td>
       <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
@@ -500,7 +504,7 @@
       <td>Protocolo</td>
       <td class="mono" title="cfg := &amp;tls.Config{MinVersion: tls.VersionTLS10}">sistema-exemplo/go/main.go:20</td>
       <td>Código</td>
-      <td>Média</td>
+      <td>Alta</td>
       <td>Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).</td>
     </tr>
   
@@ -542,7 +546,7 @@
       <td class="num">4</td>
       <td>MD5</td>
       <td>Hash</td>
-      <td class="mono" title="export const md5 = (s: string) =&gt; crypto.createHash(&#39;md5&#39;).update(s).digest(&#39;hex&#39;);">sistema-exemplo/js/legado.ts:3</td>
+      <td class="mono" title="export const md5 = (s: string) =&gt; crypto.createHash(&#39;md5&#39;).update(s).digest(&#39;***&#39;);">sistema-exemplo/js/legado.ts:3</td>
       <td>Código</td>
       <td>Alta</td>
       <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
@@ -861,7 +865,7 @@
       <td class="num">3</td>
       <td>SHA-1</td>
       <td>Hash</td>
-      <td class="mono" title="return crypto.createHash(&#39;sha1&#39;).update(s).digest(&#39;hex&#39;);">sistema-exemplo/js/server.js:8</td>
+      <td class="mono" title="return crypto.createHash(&#39;sha1&#39;).update(s).digest(&#39;***&#39;);">sistema-exemplo/js/server.js:8</td>
       <td>Código</td>
       <td>Alta</td>
       <td>Trocar por SHA-256 ou superior (SHA-384 para dados de longa duração).</td>
@@ -1100,12 +1104,13 @@
   
   </tbody>
 </table>
+</div>
 <p id="contador" class="pequeno"></p>
 
 <h2>5. Metodologia e limitações</h2>
 <ul>
   <li><strong>Código-fonte</strong> (Python, Java, JavaScript/TypeScript, Go e C#): busca por padrões de uso de bibliotecas criptográficas. Pode haver falsos positivos (por exemplo, código não usado) e falsos negativos (algoritmo escolhido em tempo de execução). Cada achado traz o nível de confiança.</li>
-  <li><strong>Motor de análise de código</strong>: regras regex (Semgrep não estava instalado; a precisão é menor).</li>
+  <li><strong>Motor de análise de código</strong>: Semgrep (estrutura do código, ignora comentários e textos) com regras regex como complemento.</li>
   <li><strong>Dependências</strong>: requirements.txt, pyproject.toml, package.json, pom.xml, build.gradle, go.mod e .csproj. Aponta bibliotecas criptográficas abandonadas, que só oferecem RSA/ECC ou em versões sem os algoritmos pós-quânticos.</li>
   <li><strong>Arquivos</strong>: certificados e chaves (.pem, .crt, .cer, .der, .key, .p12, .pfx, chaves SSH). O conteúdo de chaves privadas nunca é copiado para o relatório; só tipo, tamanho e impressão digital.</li>
   <li><strong>Configurações</strong>: nginx, Apache, OpenSSH, openssl.cnf e arquivos YAML/ENV/properties.</li>

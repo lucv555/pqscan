@@ -1,7 +1,7 @@
 {
   "ferramenta": "pqscan",
-  "versao": "0.5.0",
-  "gerado_em": "2026-12-17T01:57:30.983280+00:00",
+  "versao": "0.6.0",
+  "gerado_em": "2026-12-28T16:11:06.408545+00:00",
   "organizacao": "Empresa Exemplo",
   "nota": 0,
   "contagem": {
@@ -11,7 +11,7 @@
     "BAIXO": 7,
     "OK": 6
   },
-  "motor": "regex",
+  "motor": "semgrep",
   "achados": [
     {
       "source": "code",
@@ -30,8 +30,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY001",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [
           "exposto à internet",
@@ -59,8 +58,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY007",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -87,8 +85,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY009",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -115,8 +112,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY012",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -143,8 +139,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY002",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [
           "exposto à internet",
@@ -172,8 +167,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY014",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/fips/205/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -201,8 +195,7 @@
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY006",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -223,14 +216,13 @@
       "classical_weak": true,
       "risk": "ALTO",
       "recommendation": "Modo ECB vaza padrões dos dados. Trocar por AES-256-GCM.",
-      "confidence": "media",
+      "confidence": "alta",
       "asset_type": "algorithm",
       "priority": 5,
       "asset": "sistema-exemplo/python",
       "extra": {
         "regra": "PY010",
-        "linguagem": "python",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [
           "exposto à internet",
@@ -603,8 +595,7 @@
       "asset": "",
       "extra": {
         "regra": "CS005",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "d3de5400f5658a2f"
@@ -628,8 +619,7 @@
       "asset": "",
       "extra": {
         "regra": "CS008",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "6c6b10fcfb07784d"
@@ -653,8 +643,7 @@
       "asset": "",
       "extra": {
         "regra": "CS011",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://www.rfc-editor.org/rfc/rfc8996",
         "motivos_prioridade": [],
         "impressao": "a47d467906286122"
@@ -678,8 +667,7 @@
       "asset": "",
       "extra": {
         "regra": "CS001",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "010fb5e4dd950d37"
@@ -692,7 +680,7 @@
       "algorithm": "MD5",
       "primitive": "hash",
       "key_size": null,
-      "context": "_ = md5.Sum([]byte(\"x\"))",
+      "context": "_ = md5.Sum([]byte(\"***\"))",
       "quantum_vulnerable": false,
       "classical_weak": true,
       "risk": "CRITICO",
@@ -703,13 +691,12 @@
       "asset": "",
       "extra": {
         "regra": "GO005",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
-        "impressao": "4a5ed7c69e8607a2"
+        "impressao": "a5550f0d0e022839"
       },
-      "id": "a761aa68d1f0"
+      "id": "5fa26171673f"
     },
     {
       "source": "code",
@@ -722,14 +709,13 @@
       "classical_weak": true,
       "risk": "CRITICO",
       "recommendation": "Migrar para TLS 1.3 e ativar o grupo híbrido X25519MLKEM768 (OpenSSL 3.5+, ou versões recentes de nginx/Java/Go).",
-      "confidence": "media",
+      "confidence": "alta",
       "asset_type": "algorithm",
       "priority": 4,
       "asset": "",
       "extra": {
         "regra": "GO011",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://www.rfc-editor.org/rfc/rfc8996",
         "motivos_prioridade": [],
         "impressao": "2e555966ff5183e0"
@@ -753,8 +739,7 @@
       "asset": "",
       "extra": {
         "regra": "JV003",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "1e043b1a71355797"
@@ -778,8 +763,7 @@
       "asset": "",
       "extra": {
         "regra": "JV004",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "b183bd786e81beaf"
@@ -803,8 +787,7 @@
       "asset": "",
       "extra": {
         "regra": "JV002",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "25bbb7ad555fe95b"
@@ -817,7 +800,7 @@
       "algorithm": "MD5",
       "primitive": "hash",
       "key_size": null,
-      "context": "export const md5 = (s: string) => crypto.createHash('md5').update(s).digest('hex');",
+      "context": "export const md5 = (s: string) => crypto.createHash('md5').update(s).digest('***');",
       "quantum_vulnerable": false,
       "classical_weak": true,
       "risk": "CRITICO",
@@ -828,13 +811,12 @@
       "asset": "",
       "extra": {
         "regra": "JS002",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
-        "impressao": "2ecf21f3ccfc52ba"
+        "impressao": "9af6d4d09e3fe471"
       },
-      "id": "98a771682b7e"
+      "id": "e21bd31b375d"
     },
     {
       "source": "code",
@@ -853,8 +835,7 @@
       "asset": "",
       "extra": {
         "regra": "JS003",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "e512ffe4b8fcc8c4"
@@ -1202,8 +1183,7 @@
       "asset": "",
       "extra": {
         "regra": "CS006",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "78e0cb286d6cde06"
@@ -1227,8 +1207,7 @@
       "asset": "",
       "extra": {
         "regra": "CS002",
-        "linguagem": "csharp",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/fips/204/final",
         "motivos_prioridade": [],
         "impressao": "ad8c815ab8dbf8d3"
@@ -1253,7 +1232,7 @@
       "extra": {
         "ecossistema": "go",
         "versao": "v3.2.0+incompatible",
-        "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0+incompatible",
+        "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0%2Bincompatible",
         "pacote": "github.com/dgrijalva/jwt-go",
         "motivos_prioridade": [],
         "impressao": "a20cdcb66b3d3466"
@@ -1277,8 +1256,7 @@
       "asset": "",
       "extra": {
         "regra": "GO001",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "49db39bf3daa42eb"
@@ -1302,8 +1280,7 @@
       "asset": "",
       "extra": {
         "regra": "GO002",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/fips/204/final",
         "motivos_prioridade": [],
         "impressao": "1c07111db9029458"
@@ -1327,8 +1304,7 @@
       "asset": "",
       "extra": {
         "regra": "GO006",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "5ed5168e5147364d"
@@ -1352,8 +1328,7 @@
       "asset": "",
       "extra": {
         "regra": "JV002",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "bbb7de06c92d208e"
@@ -1377,8 +1352,7 @@
       "asset": "",
       "extra": {
         "regra": "JV004",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/fips/204/final",
         "motivos_prioridade": [],
         "impressao": "f091306a4102f962"
@@ -1402,8 +1376,7 @@
       "asset": "",
       "extra": {
         "regra": "JV001",
-        "linguagem": "java",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "0c6eb70ffeb290a3"
@@ -1452,8 +1425,7 @@
       "asset": "",
       "extra": {
         "regra": "JS003",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
         "impressao": "1d34cdc7cd7d9d7b"
@@ -1477,8 +1449,7 @@
       "asset": "",
       "extra": {
         "regra": "JS006",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/fips/204/final",
         "motivos_prioridade": [],
         "impressao": "c24de0a3694eb53e"
@@ -1502,8 +1473,7 @@
       "asset": "",
       "extra": {
         "regra": "JS001",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "48acf4136df514d3"
@@ -1527,8 +1497,7 @@
       "asset": "",
       "extra": {
         "regra": "JS001",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "e6318ee7ebe8fce0"
@@ -1541,7 +1510,7 @@
       "algorithm": "SHA-1",
       "primitive": "hash",
       "key_size": null,
-      "context": "return crypto.createHash('sha1').update(s).digest('hex');",
+      "context": "return crypto.createHash('sha1').update(s).digest('***');",
       "quantum_vulnerable": false,
       "classical_weak": true,
       "risk": "ALTO",
@@ -1552,13 +1521,12 @@
       "asset": "",
       "extra": {
         "regra": "JS002",
-        "linguagem": "javascript",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
         "motivos_prioridade": [],
-        "impressao": "ccb35f954e681be2"
+        "impressao": "06fd19a3e6191648"
       },
-      "id": "90bb7e64454b"
+      "id": "88b5f8ddfb81"
     },
     {
       "source": "dependency",
@@ -2044,8 +2012,7 @@
       "asset": "",
       "extra": {
         "regra": "GO010",
-        "linguagem": "go",
-        "motor": "regex",
+        "motor": "semgrep",
         "referencia": "https://csrc.nist.gov/pubs/ir/8547/ipd",
         "motivos_prioridade": [],
         "impressao": "cf7b05205ed8cbef"
@@ -2070,7 +2037,7 @@
       "extra": {
         "ecossistema": "npm",
         "versao": "^0.2.1",
-        "purl": "pkg:npm/@noble/post-quantum@0.2.1",
+        "purl": "pkg:npm/%40noble/post-quantum@0.2.1",
         "pacote": "@noble/post-quantum",
         "motivos_prioridade": [],
         "impressao": "6c4a018b78c02c6b"

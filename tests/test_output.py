@@ -99,3 +99,11 @@ def test_so_bibliotecas_para_ferramentas_sem_cbom(tmp_path):
     libs = {c["name"] for c in completo["components"] if c["type"] == "library"}
     assert {c["name"] for c in doc["components"]} == libs and len(libs) == 14
     assert {c["type"] for c in doc["components"]} == {"library"}
+
+
+def test_tabelas_rolam_dentro_da_tela_pequena(resultado):
+    from pqscan.output import executive
+
+    for html in (report.render(resultado), executive.render(resultado)):
+        assert "@media screen and (max-width: 700px)" in html
+        assert html.count("<table") == html.count('<div class="rolagem" tabindex="0" role="region" aria-label="')

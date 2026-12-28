@@ -154,6 +154,10 @@ def scan(root: str | Path, rulesets: list[RuleSet] | None = None, motor: str = "
     if motor_efetivo(motor) == "semgrep":
         sg = semgrep_engine.run([p for p, _ in arquivos])
 
+    por_arquivo: dict[Path, list] = {}
+    for m in sg.matches if sg else ():
+        por_arquivo.setdefault(m.path, []).append(m)
+
     findings: list[Finding] = []
     for p, text in arquivos:
         loc = rel(p, root)
@@ -169,7 +173,7 @@ def scan(root: str | Path, rulesets: list[RuleSet] | None = None, motor: str = "
         for f in regex_fs:
             if f.extra.get("regra") not in sg.regras:
                 f.extra["motor"] = "regex"
-        findings += _from_semgrep([m for m in sg.matches if m.path == p.resolve()], text, loc)
+        findings += _from_semgrep(por_arquivo.get(p.resolve(), []), text, loc)
     for f in findings:
         marcar_contexto(f)
     return findings

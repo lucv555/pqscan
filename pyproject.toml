@@ -42,7 +42,7 @@ pqscan = "pqscan.cli:app"
 include = ["pqscan*"]
 
 [tool.setuptools.package-data]
-pqscan = ["rules/*.yaml", "rules/semgrep/*.yaml", "output/templates/*.j2", "selo/verificador.html"]
+pqscan = ["rules/*.yaml", "rules/semgrep/*.yaml", "output/templates/*.j2", "selo/verificador.html", "selo/LICENCAS-TERCEIROS.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
