@@ -1,4 +1,4 @@
-"""AES, HMAC, PBKDF2 e hashes em Python e Go, nos dois motores."""
+"""AES, HMAC, PBKDF2 e hashes em Python e Go; HMAC e PBKDF2 em Java, JavaScript e C#. Nos dois motores."""
 import pytest
 
 from pqscan import risk
@@ -49,6 +49,56 @@ GO = {
     "sha256 := calcular(a)\nif !hmac.Equal(a, b) { return }": set(),
     "x := 1 // aes.NewCipher(k)": None,  # comentário no fim da linha: só o Semgrep sabe ignorar
 }
+JAVA = {
+    'Mac m = Mac.getInstance("HmacSHA256");': {"HMAC-SHA256"},
+    'Mac m = Mac.getInstance("HmacSHA512", "BC");': {"HMAC-SHA512"},
+    'Mac m = Mac.getInstance("HmacSHA1");': {"HMAC-SHA1"},
+    'Mac m = Mac.getInstance(escolhido());': {"HMAC"},
+    'String s = HmacUtils.hmacSha256Hex(k, d);': {"HMAC-SHA256"},
+    'HmacUtils h = new HmacUtils(HmacAlgorithms.HMAC_SHA_384, k);': {"HMAC-SHA384"},
+    'Algorithm a = Algorithm.HMAC256(k);': {"HMAC-SHA256"},
+    'String t = Jwts.builder().signWith(SignatureAlgorithm.HS512, k).compact();': {"HMAC-SHA512"},
+    'SecretKeyFactory f = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");': {"PBKDF2"},
+    'PasswordEncoder p = new Pbkdf2PasswordEncoder(k, 16, 310000, 256);': {"PBKDF2"},
+    # iscas
+    'Mac m = Mac.getInstance("AESCMAC");': set(),
+    'SecretKeyFactory f = SecretKeyFactory.getInstance("scrypt");': set(),
+    'String hmac = calcular(d);\nint pbkdf2 = 0;': set(),
+    '// Mac.getInstance("HmacSHA256")\nint x = 1;': set(),
+}
+JS = {
+    "const m = crypto.createHmac('sha256', k).update(d).digest('hex')": {"HMAC-SHA256"},
+    "const { createHmac } = require('crypto')\nconst m = createHmac('SHA512', k)": {"HMAC-SHA512"},
+    "const m = crypto.createHmac(escolhido, k)": {"HMAC"},
+    "const m = CryptoJS.HmacSHA256(d, k)": {"HMAC-SHA256"},
+    "const k = await crypto.subtle.importKey('raw', b, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])": {"HMAC-SHA256"},
+    "const k = await crypto.subtle.generateKey({ name: 'HMAC', hash: { name: 'SHA-384' } }, true, ['sign'])": {"HMAC-SHA384"},
+    "const s = await crypto.subtle.sign('HMAC', k, d)": {"HMAC"},
+    "crypto.pbkdf2(s, sal, 600000, 32, 'sha256', cb)": {"PBKDF2"},
+    "const k = crypto.pbkdf2Sync(s, sal, 600000, 32, 'sha256')": {"PBKDF2"},
+    "const k = CryptoJS.PBKDF2(s, sal, { keySize: 8 })": {"PBKDF2"},
+    "const k = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' }, b, 256)": {"PBKDF2"},
+    "const k = await crypto.subtle.importKey('raw', b, 'PBKDF2', false, ['deriveKey'])": {"PBKDF2"},
+    "const t = await new SignJWT(p).setProtectedHeader({ alg: 'HS256' }).sign(k)": {"HMAC-SHA256"},
+    # iscas
+    "const hmac = calcular(d); const x = { name: 'HMACIA', hash: 'abc' }": set(),
+    "// crypto.createHmac('sha256', k)\nconst pbkdf2 = null": set(),
+}
+CS = {
+    "using var h = new HMACSHA256(k);": {"HMAC-SHA256"},
+    "var m = HMACSHA512.HashData(k, d);": {"HMAC-SHA512"},
+    "var h = new System.Security.Cryptography.HMACSHA1(k);": {"HMAC-SHA1"},
+    "HMACSHA256 h = new(k);": {"HMAC-SHA256"},
+    "var h = new HMACMD5(k);": {"HMAC-MD5"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.HmacSha256Signature);": {"HMAC-SHA256"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.HmacSha512);": {"HMAC-SHA512"},
+    "var p = new Rfc2898DeriveBytes(s, sal, 600000, HashAlgorithmName.SHA256);": {"PBKDF2"},
+    "var p = Rfc2898DeriveBytes.Pbkdf2(s, sal, 600000, HashAlgorithmName.SHA256, 32);": {"PBKDF2"},
+    "var p = KeyDerivation.Pbkdf2(s, sal, KeyDerivationPrf.HMACSHA256, 600000, 32);": {"PBKDF2"},
+    # iscas
+    "var hmacSha256 = Calcular(d);\nint pbkdf2 = 0;": set(),
+    "// new HMACSHA256(k)\nint x = 1;": set(),
+}
 SO_SEMGREP = {  # exigem entender os imports ou a chamada inteira
     "from hashlib import sha256\nh = sha256(d)": {"SHA-256"},
     "import hashlib as hl\nh = hl.sha256(d)": {"SHA-256"},
@@ -59,10 +109,14 @@ SO_SEMGREP = {  # exigem entender os imports ou a chamada inteira
 }
 
 
+MOLDE = {"go": "package main\n\nfunc f() {\n%s\n}\n", "java": "class A {\n  void f() throws Exception {\n%s\n  }\n}\n",
+         "cs": "class A\n{\n  void F()\n  {\n%s\n  }\n}\n"}
+
+
 def achados(tmp_path, casos: dict, ext: str, motor: str) -> dict:
     trechos = list(casos)
     for n, t in enumerate(trechos):
-        texto = "package main\n\nfunc f() {\n\t" + t.replace("\n", "\n\t") + "\n}\n" if ext == "go" else t + "\n"
+        texto = MOLDE.get(ext, "%s\n") % t
         (tmp_path / f"a{n:03d}.{ext}").write_text(texto, encoding="utf-8")
     por: dict[str, set] = {t: set() for t in trechos}
     for f in risk.apply(code.scan(tmp_path, motor=motor)):
@@ -75,7 +129,7 @@ MOTORES = ["regex", pytest.param("semgrep", marks=pytest.mark.skipif(
 
 
 @pytest.mark.parametrize("motor", MOTORES)
-@pytest.mark.parametrize("ext,casos", [("py", PY), ("go", GO)])
+@pytest.mark.parametrize("ext,casos", [("py", PY), ("go", GO), ("java", JAVA), ("js", JS), ("ts", JS), ("cs", CS)])
 def test_encontra_criptografia_simetrica(tmp_path, motor, ext, casos):
     esperado = {t: a for t, a in casos.items() if a is not None}
     if motor == "semgrep":
@@ -86,6 +140,13 @@ def test_encontra_criptografia_simetrica(tmp_path, motor, ext, casos):
 @pytest.mark.skipif(not semgrep_engine.disponivel(), reason="Semgrep não instalado")
 def test_semgrep_entende_imports_e_chamadas_longas(tmp_path):
     assert achados(tmp_path, SO_SEMGREP, "py", "semgrep") == SO_SEMGREP
+
+
+@pytest.mark.skipif(not semgrep_engine.disponivel(), reason="Semgrep não instalado")
+def test_semgrep_segue_constante_e_texto_nao_conta(tmp_path):
+    casos = {'final String ALG = "HmacSHA256";\nMac m = Mac.getInstance(ALG);': {"HMAC-SHA256"},
+             'String ajuda = "use Mac.getInstance(\\"HmacSHA256\\")";': set()}
+    assert achados(tmp_path, casos, "java", "semgrep") == casos
 
 
 def test_uso_seguro_nao_baixa_a_nota(tmp_path):

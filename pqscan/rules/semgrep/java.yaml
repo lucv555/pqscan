@@ -52,4 +52,69 @@ rules:
       map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}
     patterns:
       - pattern: 'Mac.getInstance("$A", ...)'
-      - metavariable-regex: {metavariable: $A, regex: '^(HmacMD5|HmacSHA1)$'}
+      - metavariable-regex: {metavariable: $A, regex: '^(?i)Hmac(?:MD5|SHA1|SHA224|SHA256|SHA384|SHA512(?:/\d+)?|SHA3-\d+)$'}
+  - id: JV009
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecretKeyFactory.getInstance("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(?i)PBKDF2'}
+  - id: JV010
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=HMAC"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'Mac.getInstance($A, ...)'
+      - pattern-not: 'Mac.getInstance("...", ...)'
+  - id: JV011
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'HmacAlgorithms.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^HMAC_(MD5|SHA_\d+)$'}
+  - id: JV012
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'HmacUtils.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^hmac(Md5|Sha\d+)(Hex)?$'}
+  - id: JV013
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'Algorithm.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^HMAC(256|384|512)$'}
+  - id: JV014
+    languages: [java, kotlin]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'SignatureAlgorithm.$A'
+          - pattern: 'MacAlgorithm.$A'
+          - pattern: '$X.SIG.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^HS(256|384|512)$'}
+  - id: JV015
+    languages: [java]
+    severity: WARNING
+    message: "alg=PBKDF2"
+    metadata: {primitive: kdf}
+    patterns:
+      - pattern-either:
+          - pattern: 'new Pbkdf2PasswordEncoder(...)'
+          - pattern: 'new PKCS5S2ParametersGenerator(...)'

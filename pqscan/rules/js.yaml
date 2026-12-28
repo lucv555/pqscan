@@ -10,3 +10,11 @@ rules:
   - {id: JS007, pattern: 'subtle\.(?:generateKey|importKey)\s*\(.*name\s*:\s*[''"](RSA-OAEP|RSASSA-PKCS1-v1_5|RSA-PSS|ECDSA|ECDH|Ed25519|X25519)[''"]', algorithm: "$1", primitive: pke, confidence: alta}
   - {id: JS008, pattern: 'pki\.rsa\.generateKeyPair\s*\(', algorithm: RSA, primitive: pke, confidence: alta}
   - {id: JS009, pattern: '(?:minVersion|secureProtocol)\s*:\s*[''"](TLSv1|TLSv1\.1|TLSv1_method|TLSv1_1_method|SSLv3_method)[''"]', algorithm: "$1", primitive: protocol, confidence: alta, map: {TLSv1_method: "TLS 1.0", TLSv1_1_method: "TLS 1.1", SSLv3_method: "SSL 3.0"}}
+  - {id: JS010, pattern: '\bcreateHmac\s*\(\s*[''\"`]([\w-]+)[''\"`]', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: JS011, pattern: '\bcreateHmac\s*\(', algorithm: "HMAC", primitive: mac, confidence: media}
+  - {id: JS012, pattern: '\bCryptoJS\.Hmac(MD5|SHA\d+)\s*\(', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: JS013, pattern: '\bname\s*:\s*[''\"]HMAC[''\"]\s*,\s*hash\s*:\s*(?:\{\s*name\s*:\s*)?[''\"](SHA-\d+)[''\"]', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: JS014, pattern: '\bname\s*:\s*[''\"]HMAC[''\"]|\bsubtle\.(?:sign|verify)\s*\(\s*[''\"]HMAC[''\"]', algorithm: "HMAC", primitive: mac, confidence: media}
+  - {id: JS015, pattern: '(?<!function )\b(?:pbkdf2|pbkdf2Sync|PBKDF2)\s*\(', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
+  - {id: JS016, pattern: '\bname\s*:\s*[''\"]PBKDF2[''\"]|\bsubtle\.importKey\s*\([^)]*[''\"]PBKDF2[''\"]', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
+  - {id: JS017, pattern: '\balg\s*:\s*[''\"]HS(256|384|512)[''\"]', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
