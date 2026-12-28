@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from .. import privacidade
 from ..algorithms import split_combined
 from ..model import Finding
 from . import semgrep_engine
@@ -109,8 +110,9 @@ def scan_text(text: str, location_base: str, rulesets: list[RuleSet], ext: str) 
                         size = _key_size(lines, i) if n == 0 and prim in ("pke", "signature", "key-agree") else None
                         out.append(Finding(
                             source="code", location=f"{location_base}:{i + 1}", algorithm=alg,
-                            primitive=prim, key_size=size, context=line.strip()[:200],
-                            confidence=rule.confidence, extra={"regra": rule.id, "linguagem": rule.language},
+                            primitive=prim, key_size=size, context=line.strip()[:200],  # type: ignore[arg-type]
+                            confidence=rule.confidence,  # type: ignore[arg-type]
+                            extra={"regra": rule.id, "linguagem": rule.language},
                         ))
     return out
 
@@ -238,7 +240,8 @@ class Target:
             from git import Repo  # import tardio: GitPython exige git instalado
 
             self._tmp = tempfile.mkdtemp(prefix="pqscan-")
-            nome = re.sub(r"\.git$", "", self.alvo.rstrip("/").split("/")[-1]) or "repo"
+            limpo = privacidade.alvo(self.alvo)  # o nome da pasta aparece em todos os locais do relatório
+            nome = re.sub(r"\.git$", "", limpo.rstrip("/").split("/")[-1]) or "repo"
             destino = Path(self._tmp) / nome
             # sem submódulos e sem hooks; GitPython recusa protocolos inseguros (ext::, file::) por padrão
             Repo.clone_from(self.alvo, destino, depth=1, multi_options=["--no-recurse-submodules"])

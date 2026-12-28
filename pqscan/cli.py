@@ -130,6 +130,7 @@ def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
              motor: str = "auto", sem_ignore: bool = False, comparar_com: Path | None = None,
              falhar_em: str | None = None, resumo_md: Path | None = None,
              ignore_arquivo: Path | None = None) -> None:
+    falhar_em = falhar_em or None
     if falhar_em:
         falhar_em = falhar_em.upper().replace("Í", "I").replace("É", "E")
         if falhar_em not in NIVEIS_FALHA:
@@ -145,7 +146,7 @@ def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
                       motor=motor, usar_ignore=not sem_ignore, ignore_arquivo=ignore_arquivo)
     except (code_scanner.SemgrepAusente, ValueError) as exc:
         console.print(f"[red]{exc}[/red]")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from exc
     if repos:
         nome = "Semgrep + regex" if res.motor == "semgrep" else "regex (instale o Semgrep para mais precisão)"
         console.print(f"Análise de código: {nome}")
@@ -155,11 +156,11 @@ def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
         existentes = compare(res, jsonout.load_impressoes(comparar_com))
         console.print(f"Modo comparação: {len(res.findings)} achado(s) novo(s); {existentes} já existiam antes.")
     arquivos = _write_outputs(res, out)
-    falhou = bool(falhar_em) and any(RISK_ORDER[f.risk] >= RISK_ORDER[falhar_em] for f in res.findings)
+    falhou = falhar_em is not None and any(RISK_ORDER[f.risk] >= RISK_ORDER[falhar_em] for f in res.findings)
     if resumo_md:
         arquivos.append(markdown.write(res, resumo_md, modo_diff=bool(comparar_com), falhou=falhou, limite=falhar_em))
     _summary(res, arquivos, time.monotonic() - inicio)
-    if falhou:
+    if falhou and falhar_em:
         console.print(f"[bold red]Falhou:[/bold red] há achado(s) com risco {RISCO[falhar_em].lower()} ou maior.")
         raise typer.Exit(3)
 
@@ -174,7 +175,7 @@ def init(
         out = write_example(path, force=force)
     except FileExistsError:
         console.print(f"[red]{path} já existe.[/red] Use --force para sobrescrever.")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from None
     console.print(f"[green]Criado:[/green] {out}")
 
 

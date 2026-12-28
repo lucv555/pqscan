@@ -43,3 +43,26 @@ def test_ssh_e_protegida():
 def test_location_relativa():
     fs = files.scan(CERTS)
     assert all(f.location.startswith("certs/") for f in fs)
+
+
+def test_chave_pos_quantica_e_reconhecida(tmp_path):
+    from cryptography.hazmat.primitives import serialization as ser
+    from cryptography.hazmat.primitives.asymmetric import mldsa
+
+    pem = mldsa.MLDSA65PrivateKey.generate().public_key().public_bytes(
+        ser.Encoding.PEM, ser.PublicFormat.SubjectPublicKeyInfo)
+    (tmp_path / "nova.pem").write_bytes(pem)
+    f = files.scan(tmp_path)[0]
+    assert (f.algorithm, f.primitive) == ("ML-DSA-65", "signature")
+
+
+def test_dsa_continua_reconhecida_sem_aviso(tmp_path, recwarn):
+    from cryptography.hazmat.primitives import serialization as ser
+    from cryptography.hazmat.primitives.asymmetric import dsa
+
+    pem = dsa.generate_private_key(1024).public_key().public_bytes(ser.Encoding.PEM, ser.PublicFormat.SubjectPublicKeyInfo)
+    (tmp_path / "velha.pem").write_bytes(pem)
+    recwarn.clear()
+    assert files.scan(tmp_path)[0].algorithm == "DSA"
+    assert not recwarn.list
+    assert files._antigo("modulo_removido", "X") == ()

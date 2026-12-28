@@ -113,8 +113,8 @@ def ler_chave_privada(path: str | Path, senha: str | None) -> ChavePrivada:
     meta = {}
     for linha in data.decode("utf-8", "replace").splitlines():
         if linha.startswith("# ") and ":" in linha:
-            k, v = linha[2:].split(":", 1)
-            meta[k.strip()] = v.strip()
+            campo, v = linha[2:].split(":", 1)
+            meta[campo.strip()] = v.strip()
     blocos = [b"-----BEGIN" + b for b in data.split(b"-----BEGIN")[1:]]
     pw = senha.encode() if senha else None
     ml = ed = None

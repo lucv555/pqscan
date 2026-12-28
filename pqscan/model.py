@@ -39,6 +39,10 @@ class Finding:
     extra: dict = field(default_factory=dict)  # metadados para CBOM/relatório (ex.: dados do certificado)
     id: str = field(default="")
 
+    # Impressão calculada com a linha original, como até a 0.5.0. Fica só na memória (não é campo do
+    # dataclass, então não vai para nenhum relatório) e serve para comparar com um achados.json antigo.
+    impressao_antiga = ""
+
     def __post_init__(self) -> None:
         if self.source not in SOURCES:
             raise ValueError(f"source inválido: {self.source}")

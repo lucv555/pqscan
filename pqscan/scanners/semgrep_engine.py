@@ -70,7 +70,9 @@ def rule_ids() -> set[str]:
 
 
 def _chunks(paths: list[Path]) -> list[list[Path]]:
-    out, atual, tam = [], [], 0
+    out: list[list[Path]] = []
+    atual: list[Path] = []
+    tam = 0
     for p in paths:
         n = len(str(p)) + 3
         if atual and tam + n > MAX_CMD:

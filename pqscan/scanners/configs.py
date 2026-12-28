@@ -1,6 +1,7 @@
 """Scanner de arquivos de configuração (nginx, apache, sshd, openssl, YAML/ENV)."""
 from __future__ import annotations
 
+import json
 import re
 from importlib import resources
 from pathlib import Path
@@ -129,6 +130,18 @@ def _fix_primitive(f: Finding) -> Finding:
     return f
 
 
+def e_inventario(text: str) -> bool:
+    """achados.json do pqscan ou CBOM/SBOM CycloneDX: descreve criptografia, não é configuração."""
+    if '"pqscan"' not in text and '"CycloneDX"' not in text:
+        return False
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return False
+    return isinstance(d, dict) and (d.get("ferramenta") == "pqscan" and "achados" in d
+                                    or d.get("bomFormat") == "CycloneDX" and "specVersion" in d)
+
+
 def scan(root: str | Path) -> list[Finding]:
     root = Path(root)
     out: list[Finding] = []
@@ -136,7 +149,7 @@ def scan(root: str | Path) -> list[Finding]:
         if not is_candidate(p):
             continue
         text = read_text(p)
-        if text is None:
+        if text is None or (p.suffix.lower() == ".json" and e_inventario(text)):
             continue
         generic = p.suffix.lower() in GENERIC_EXT or p.name.lower().startswith(".env")
         out += [_fix_primitive(f) for f in scan_text(text, rel(p, root), generic)]

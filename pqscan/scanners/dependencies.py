@@ -57,7 +57,7 @@ def _line_of(text: str, needle: str) -> int:
 # ---------- leitores de manifesto: devolvem [(nome, versão, linha)] ----------
 
 def parse_requirements(text: str) -> list[tuple[str, str | None, int]]:
-    out = []
+    out: list[tuple[str, str | None, int]] = []
     for i, line in enumerate(text.splitlines(), 1):
         line = line.split("#", 1)[0].strip()
         if not line or line.startswith(("-", "git+", "http")):
@@ -94,7 +94,7 @@ def parse_package_json(text: str) -> list[tuple[str, str | None, int]]:
         data = json.loads(text)
     except json.JSONDecodeError:
         return []
-    out = []
+    out: list[tuple[str, str | None, int]] = []
     for chave in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
         for nome, ver in (data.get(chave) or {}).items():
             out.append((nome, str(ver), _line_of(text, f'"{nome}"')))
@@ -102,9 +102,9 @@ def parse_package_json(text: str) -> list[tuple[str, str | None, int]]:
 
 
 def parse_pom(text: str) -> list[tuple[str, str | None, int]]:
-    props = dict(re.findall(r"<([\w.\-]+)>([^<${}]+)</\1>", re.search(r"<properties>(.*?)</properties>", text, re.S).group(1))) \
-        if "<properties>" in text else {}
-    out = []
+    bloco_props = re.search(r"<properties>(.*?)</properties>", text, re.S)
+    props = dict(re.findall(r"<([\w.\-]+)>([^<${}]+)</\1>", bloco_props.group(1))) if bloco_props else {}
+    out: list[tuple[str, str | None, int]] = []
     for bloco in re.finditer(r"<dependency>(.*?)</dependency>", text, re.S):
         b = bloco.group(1)
         g = re.search(r"<groupId>\s*([^<]+?)\s*</groupId>", b)
@@ -121,7 +121,7 @@ def parse_pom(text: str) -> list[tuple[str, str | None, int]]:
 
 
 def parse_gradle(text: str) -> list[tuple[str, str | None, int]]:
-    out = []
+    out: list[tuple[str, str | None, int]] = []
     for i, line in enumerate(text.splitlines(), 1):
         for m in re.finditer(r"['\"]([\w.\-]+):([\w.\-]+):([\w.\-+]+)['\"]", line):
             out.append((f"{m.group(1)}:{m.group(2)}", m.group(3), i))
@@ -163,6 +163,8 @@ def parse_csproj(text: str) -> tuple[list[tuple[str, str | None, int]], tuple[st
 # ---------- geração dos achados ----------
 
 def _finding(eco: str, nome: str, ver: str | None, loc: str, entry: dict) -> Finding:
+    if ver and re.search(r"[/@]", ver):  # URL Git ou caminho local: não é versão e pode ter credencial
+        ver = None
     risco = entry["risco"]
     acao = entry.get("acao", "")
     nota = entry.get("nota", "")

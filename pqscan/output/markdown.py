@@ -7,6 +7,8 @@ from ..labels import ORIGEM, RISCO
 from ..risk import RISK_ORDER
 
 MARCA = "<!-- pqscan-resumo -->"
+
+
 def _celula(texto: str) -> str:
     """Texto vindo do código varrido (nomes de arquivo, trechos) não pode quebrar a tabela nem virar
     link, menção (@usuario) ou HTML no comentário do pull request."""
@@ -21,7 +23,7 @@ def render(res, modo_diff: bool = False, falhou: bool = False, limite: str | Non
     c = res.contagem
     titulo = "achados novos neste PR" if modo_diff else "achados"
     linhas = [MARCA, "## pqscan: criptografia e prontidão pós-quântica", ""]
-    if falhou:
+    if falhou and limite:
         linhas.append(f"❌ **Bloqueado**: há {titulo} com risco {RISCO[limite].lower()} ou maior.")
     elif modo_diff and not res.findings:
         linhas.append("✅ Nenhum uso novo de criptografia vulnerável.")
