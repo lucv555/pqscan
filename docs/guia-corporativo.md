@@ -82,12 +82,12 @@ Para levar a outra ferramenta, veja [interoperabilidade](interoperabilidade.md).
 ```bash
 cd pqscan
 git fetch --tags
-git checkout v0.6.0                    # a versão que você quer
+git checkout v0.7.0                    # a versão que você quer
 pipx install --force ".[semgrep]"
 python scripts/verificar_instalacao.py
 ```
 
-Leia o [CHANGELOG](../CHANGELOG.md) antes. Para voltar, repita com a versão anterior, sem a última linha se ela não existir naquela versão. Regras de `.pqscanignore` e relatórios da 0.5.0 funcionam na 0.6.0. No caminho inverso, alguns achados podem reaparecer como novos. E a 0.5.0 grava linhas de código inteiras nos relatórios, então só volte a ela por pouco tempo.
+Leia o [CHANGELOG](../CHANGELOG.md) antes. Para voltar, repita com a versão anterior, sem a última linha se ela não existir naquela versão. Regras de `.pqscanignore` e relatórios da 0.5.0 funcionam na 0.6.0 e nas seguintes. No caminho inverso, alguns achados podem reaparecer como novos. E a 0.5.0 grava linhas de código inteiras nos relatórios, então só volte a ela por pouco tempo.
 
 ## 8. Problemas comuns
 
