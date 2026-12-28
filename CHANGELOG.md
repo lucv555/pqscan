@@ -2,6 +2,7 @@
 
 ## 0.7.0
 - Em Python e Go, encontra AES, HMAC, PBKDF2, SHA-2, SHA-3 e BLAKE2. Em Python, também Fernet e os hashes do pycryptodome, inclusive MD5 e SHA-1, que antes passavam. Em 24 projetos reais, passou de 49 para 152 usos encontrados, de 158 ([comparativo](docs/comparativo.md)).
+- Em Java, JavaScript, TypeScript e C#, encontra HMAC (com SHA-1, SHA-2 e SHA-3), PBKDF2 e tokens JWT assinados com HS256, HS384 e HS512. Em 115 projetos reais, passou de 2 para 70 usos encontrados, de 80.
 - **Mudança de comportamento:** os relatórios trazem mais linhas de risco baixo ou OK, que não baixam a nota. AES-ECB e MD5 do pycryptodome, AES-128, Fernet e HMAC-MD5 baixam a nota quando aparecem.
 - Se você usa `--comparar-com`, gere a base de novo com a 0.7.0. Senão, o que passou a ser encontrado aparece como novo e pode bloquear o CI com `--falhar-em`.
 

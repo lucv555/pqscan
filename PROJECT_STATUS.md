@@ -2,7 +2,7 @@
 
 Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Situação:** a `v0.6.0` foi publicada em 28/12/2026, com o aviso privado de falhas ligado. A 0.7.0 (AES, HMAC, PBKDF2 e hashes em Python e Go) está pronta para revisão.
+**Situação:** a `v0.6.0` foi publicada em 28/12/2026, com o aviso privado de falhas ligado. A 0.7.0 (AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#) está pronta para revisão.
 
 **Próximo passo:** o mantenedor junta o PR da 0.7.0 e publica a tag `v0.7.0`. Depois, trocar `v0.6.0` por `v0.7.0` nos exemplos do README, de `ci/` e de `docs/`. Até lá eles usam a 0.6.0, que já existe.
 
@@ -50,5 +50,5 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 ## Propostas, sem compromisso
 
 - **P2, painel de inventários.** Não recomendado agora. Equipes, responsáveis e aprovações exigem servidor, login e guarda de dados sensíveis, o que muda a promessa de rodar só na máquina do usuário. Primeiro passo barato: um campo `responsavel` em cada ativo do `pqscan.yaml`, mostrado nos relatórios e no CSV.
-- **P2, cobertura.** Python e Go feitos na 0.7.0. Faltam HMAC-SHA256 e PBKDF2 em Java, já medidos no [comparativo](docs/comparativo.md), e conferir JavaScript e C#, que não foram medidos.
+- **P2, cobertura.** Python, Go e o HMAC e PBKDF2 de Java, JavaScript e C# foram feitos na 0.7.0. Faltam SHA-256 e AES (fora do modo ECB) em C# e os 10 casos listados no [comparativo](docs/comparativo.md). Para estes, medir depois em projetos diferentes.
 - **P3, plano de suporte.** Sem usuários conhecidos, não há base para definir. Reavaliar quando houver cinco organizações usando ou pedidos repetidos nas issues.

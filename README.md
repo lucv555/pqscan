@@ -254,7 +254,7 @@ Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) nu
 - A análise de código não segue o caminho dos dados. Um algoritmo escolhido em tempo de execução, lido de uma variável, passa despercebido.
 - Binários, HSM, KMS de nuvem e servidores SSH remotos ainda não são analisados.
 - O selo não tem carimbo de tempo de terceiros.
-- Em Java, JavaScript e C#, HMAC com SHA-256 e PBKDF2 ainda passam despercebidos ([comparativo](docs/comparativo.md)). O inventário não é completo.
+- O inventário não é completo. Em Java, JavaScript e C#, a 0.7.0 encontrou 70 de 80 usos de HMAC e PBKDF2 em projetos reais, e em C# ainda não há regra para SHA-256 nem para AES fora do modo ECB ([comparativo](docs/comparativo.md)).
 - A versão de cada biblioteca é a escrita no manifesto, que pode não ser a instalada.
 - Não é auditoria, teste de invasão nem certificação. O resultado precisa da revisão de quem conhece o sistema.
 

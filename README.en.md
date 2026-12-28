@@ -98,7 +98,7 @@ On a pull request, the action compares both branches and reports only what is ne
 
 On the three micro projects of [BF-CBOM](https://github.com/SEG-UNIBE/BF-CBOM), an independent benchmark with known answers, pqscan 0.5.0 found 12 of 14 calls in Java, 7 of 14 in Python and 8 of 14 in Go, with no false positives. It found every quantum-vulnerable or already broken algorithm in them. It missed AES, HMAC, PBKDF2 and some hashes, so most of the other tools gave a more complete inventory.
 
-Version 0.7.0 adds rules for those in Python and Go. On 24 real projects, picked before the rules were written, it found 152 of 158 uses of hashes, HMAC and AES, up from 49. HMAC-SHA256 and PBKDF2 are still missed in Java, JavaScript and C#. The [full comparison](docs/comparativo.md) (in Portuguese) covers all 14 tools.
+Version 0.7.0 adds rules for those in Python and Go. On 24 real projects, picked before the rules were written, it found 152 of 158 uses of hashes, HMAC and AES, up from 49. It also adds HMAC and PBKDF2 rules for Java, JavaScript and C#: on 115 more projects, picked the same way, it found 70 of 80 uses, up from 2. SHA-256 and most AES in C# are still not covered. The [full comparison](docs/comparativo.md) (in Portuguese) covers all 14 tools.
 
 ## Limitations
 

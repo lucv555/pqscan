@@ -4,8 +4,10 @@ const path = require("node:path");
 const linhas = [
   ["Python, exemplos do BF-CBOM", 7, 14, 14],
   ["Go, exemplos do BF-CBOM", 8, 14, 14],
-  ["24 projetos reais: hashes, HMAC e AES", 49, 152, 158],
-  ["4 projetos reais: AES e PBKDF2", 0, 19, 19],
+  ["Java, exemplos do BF-CBOM", 12, 14, 14],
+  ["24 projetos reais em Python e Go: hashes, HMAC e AES", 49, 152, 158],
+  ["4 projetos reais em Python e Go: AES e PBKDF2", 0, 19, 19],
+  ["115 projetos reais em Java, JavaScript e C#: HMAC e PBKDF2", 2, 70, 80],
 ];
 const barra = (v, t, cor, nome) => `<div class="l"><span class="n">${nome}</span><div class="t"><div style="width:${(100 * v) / t}%;background:${cor}"></div></div><b>${v} de ${t}</b></div>`;
 const html = `<meta charset="utf-8"><style>

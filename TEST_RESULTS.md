@@ -4,15 +4,16 @@
 
 | Conferência | Resultado |
 |---|---|
-| `pytest`, Linux, Python 3.13 | 141 passaram, 3 pulados |
+| `pytest`, Linux, Python 3.13 | 150 passaram, 3 pulados |
 | `ruff check .` e `mypy` | sem avisos e 0 erros |
 | Benchmark de 100 casos, Semgrep | 88 de 88 encontrados, nenhum alarme falso |
 | Benchmark de 100 casos, só texto | 85 de 88 encontrados, 9 alarmes falsos |
-| Exemplos do BF-CBOM | Python 14 de 14, Go 14 de 14, Java 12 de 14, nenhuma isca marcada |
+| Exemplos do BF-CBOM | Python 14 de 14, Go 14 de 14, Java 14 de 14, nenhuma isca marcada |
 | 24 projetos reais, hashes, HMAC e AES | 152 de 158, contra 49 na 0.6.0 |
 | 4 projetos reais, AES e PBKDF2 | 19 de 19, contra 0 na 0.6.0 |
+| 115 projetos reais em Java, JavaScript e C#, HMAC e PBKDF2 | 70 de 80, contra 2 na 0.6.0 |
 | Relatório da 0.6.0 usado como base, sistema de demonstração | 0 achados novos, 82 reconhecidos |
-| 2.000 arquivos com Semgrep | 77 s em uma medição |
+| 2.000 arquivos com Semgrep | 77 s em uma medição, antes das regras de Java, JavaScript e C# |
 
 Três dos 100 casos (25, 27 e 86) mudaram de gabarito: usavam SHA-256, SHA-384 ou BLAKE2 e esperavam nenhum achado. Agora esses hashes fazem parte do inventário. O método dos projetos reais está no [comparativo](docs/comparativo.md).
 
