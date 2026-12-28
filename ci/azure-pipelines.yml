@@ -6,7 +6,7 @@ pr: [main]
 variables:
   PQSCAN_FALHAR_EM: CRITICO
   PQSCAN_CAMINHO: .
-  PQSCAN_ORIGEM: "pqscan[semgrep] @ git+https://github.com/lucv555/pqscan.git@v0.6.0"
+  PQSCAN_ORIGEM: "pqscan[semgrep] @ git+https://github.com/lucv555/pqscan.git@v0.7.0"
 
 pool:
   vmImage: ubuntu-latest

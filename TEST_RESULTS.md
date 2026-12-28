@@ -1,6 +1,15 @@
 # Resultados dos testes
 
-## Versão 0.7.0, 28/12/2026 (ainda não publicada)
+## Versão 0.7.1, 28/12/2026 (ainda não publicada)
+
+| Conferência | Resultado |
+|---|---|
+| `pytest`, Linux, Python 3.13 | 156 passaram, 3 pulados |
+| Chamadas com o nome completo, 12 em Java, 10 em Kotlin e 19 em C# | todas encontradas nos dois motores |
+| Arquivos dos 115 projetos reais que citam HMAC ou PBKDF2 | mesmos 110 achados de antes: nenhum perdido e nenhum novo |
+| `ruff check .` e `mypy` | sem avisos e 0 erros |
+
+## Versão 0.7.0, publicada em 28/12/2026
 
 | Conferência | Resultado |
 |---|---|
@@ -14,6 +23,7 @@
 | 115 projetos reais em Java, JavaScript e C#, HMAC e PBKDF2 | 70 de 80, contra 2 na 0.6.0 |
 | Relatório da 0.6.0 usado como base, sistema de demonstração | 0 achados novos, 82 reconhecidos |
 | 2.000 arquivos com Semgrep | 77 s em uma medição, antes das regras de Java, JavaScript e C# |
+| Instalação a partir da tag `v0.7.0`, com Semgrep, Linux, Python 3.13 | passou |
 
 Três dos 100 casos (25, 27 e 86) mudaram de gabarito: usavam SHA-256, SHA-384 ou BLAKE2 e esperavam nenhum achado. Agora esses hashes fazem parte do inventário. O método dos projetos reais está no [comparativo](docs/comparativo.md).
 

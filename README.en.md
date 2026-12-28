@@ -65,7 +65,7 @@ The CBOM was read and written back without loss by cyclonedx-python-lib 11.14.0 
 ## Update, roll back, remove
 
 ```bash
-git fetch --tags && git checkout v0.6.0    # or an older tag, to roll back
+git fetch --tags && git checkout v0.7.0    # or an older tag, to roll back
 pipx install --force ".[semgrep]"
 python scripts/verificar_instalacao.py     # ends with "Instalação aprovada." (installation approved)
 pipx uninstall pqscan
@@ -87,7 +87,7 @@ permissions:
   pull-requests: write
 steps:
   - uses: actions/checkout@v4
-  - uses: lucv555/pqscan@v0.6.0
+  - uses: lucv555/pqscan@v0.7.0
     with:
       falhar-em: CRITICO   # fail on new findings at this level: CRITICO, ALTO or MEDIO
 ```

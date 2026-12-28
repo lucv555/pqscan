@@ -4,44 +4,58 @@ rules:
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: pke}
-    pattern: KeyPairGenerator.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'KeyPairGenerator.getInstance("$A", ...)'
+      - pattern: 'java.security.KeyPairGenerator.getInstance("$A", ...)'
   - id: JV002
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: block-cipher}
-    pattern: Cipher.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'Cipher.getInstance("$A", ...)'
+      - pattern: 'javax.crypto.Cipher.getInstance("$A", ...)'
   - id: JV003
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: hash}
-    pattern: MessageDigest.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'MessageDigest.getInstance("$A", ...)'
+      - pattern: 'java.security.MessageDigest.getInstance("$A", ...)'
   - id: JV004
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: signature}
-    pattern: Signature.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'Signature.getInstance("$A", ...)'
+      - pattern: 'java.security.Signature.getInstance("$A", ...)'
   - id: JV005
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: block-cipher}
-    pattern: KeyGenerator.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'KeyGenerator.getInstance("$A", ...)'
+      - pattern: 'javax.crypto.KeyGenerator.getInstance("$A", ...)'
   - id: JV006
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: key-agree}
-    pattern: KeyAgreement.getInstance("$A", ...)
+    pattern-either:
+      - pattern: 'KeyAgreement.getInstance("$A", ...)'
+      - pattern: 'javax.crypto.KeyAgreement.getInstance("$A", ...)'
   - id: JV007
     languages: [java, kotlin]
     severity: WARNING
     message: "alg=$A"
     metadata: {primitive: protocol}
     patterns:
-      - pattern: 'SSLContext.getInstance("$A", ...)'
+      - pattern-either:
+          - pattern: 'SSLContext.getInstance("$A", ...)'
+          - pattern: 'javax.net.ssl.SSLContext.getInstance("$A", ...)'
       - metavariable-regex: {metavariable: $A, regex: '^(SSLv3|TLSv1|TLSv1\.1|TLSv1\.2|TLSv1\.3)$'}
   - id: JV008
     languages: [java, kotlin]
@@ -51,7 +65,9 @@ rules:
       primitive: mac
       map: {HmacMD5: MD5, HmacSHA1: HMAC-SHA1}
     patterns:
-      - pattern: 'Mac.getInstance("$A", ...)'
+      - pattern-either:
+          - pattern: 'Mac.getInstance("$A", ...)'
+          - pattern: 'javax.crypto.Mac.getInstance("$A", ...)'
       - metavariable-regex: {metavariable: $A, regex: '^(?i)Hmac(?:MD5|SHA1|SHA224|SHA256|SHA384|SHA512(?:/\d+)?|SHA3-\d+)$'}
   - id: JV009
     languages: [java, kotlin]
@@ -61,6 +77,7 @@ rules:
     patterns:
       - pattern-either:
           - pattern: 'SecretKeyFactory.getInstance("$A", ...)'
+          - pattern: 'javax.crypto.SecretKeyFactory.getInstance("$A", ...)'
       - metavariable-regex: {metavariable: $A, regex: '^(?i)PBKDF2'}
   - id: JV010
     languages: [java, kotlin]
@@ -70,7 +87,9 @@ rules:
     patterns:
       - pattern-either:
           - pattern: 'Mac.getInstance($A, ...)'
+          - pattern: 'javax.crypto.Mac.getInstance($A, ...)'
       - pattern-not: 'Mac.getInstance("...", ...)'
+      - pattern-not: 'javax.crypto.Mac.getInstance("...", ...)'
   - id: JV011
     languages: [java, kotlin]
     severity: WARNING
@@ -117,4 +136,6 @@ rules:
     patterns:
       - pattern-either:
           - pattern: 'new Pbkdf2PasswordEncoder(...)'
+          - pattern: 'new org.springframework.security.crypto.password.Pbkdf2PasswordEncoder(...)'
           - pattern: 'new PKCS5S2ParametersGenerator(...)'
+          - pattern: 'new org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator(...)'

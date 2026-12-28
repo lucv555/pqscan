@@ -39,4 +39,4 @@ Os relatórios ficam só na pasta de `--out` (por padrão, `saida/`). Apagar a p
 
 ## Relatórios feitos até a versão 0.5.0
 
-Até a 0.5.0, a linha inteira do código ia para o relatório, com qualquer senha que estivesse nela. Se você tem relatórios dessas versões, apague ou gere de novo com a 0.6.0. Se algum saiu da sua organização e a linha tinha uma senha, troque a senha.
+Até a 0.5.0, a linha inteira do código ia para o relatório, com qualquer senha que estivesse nela. Se você tem relatórios dessas versões, apague ou gere de novo com a 0.6.0 ou mais nova. Se algum saiu da sua organização e a linha tinha uma senha, troque a senha.

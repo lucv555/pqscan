@@ -1,5 +1,9 @@
 # Mudanças
 
+## 0.7.1
+- **Correção:** com o Semgrep, que é o padrão, chamadas escritas com o nome completo e sem `import` não apareciam em Java, Kotlin e C#. Isso valia para todos os algoritmos, inclusive os críticos, por exemplo `javax.crypto.Cipher.getInstance("DES")` e `System.Security.Cryptography.MD5.Create()`. O motor de texto só falhava em `new System.Security.Cryptography...`. A falha existe desde a primeira versão pública.
+- Exemplos de CI e de instalação apontam para a `v0.7.0`.
+
 ## 0.7.0
 - Em Python e Go, encontra AES, HMAC, PBKDF2, SHA-2, SHA-3 e BLAKE2. Em Python, também Fernet e os hashes do pycryptodome, inclusive MD5 e SHA-1, que antes passavam. Em 24 projetos reais, passou de 49 para 152 usos encontrados, de 158 ([comparativo](docs/comparativo.md)).
 - Em Java, JavaScript, TypeScript e C#, encontra HMAC (com SHA-1, SHA-2 e SHA-3), PBKDF2 e tokens JWT assinados com HS256, HS384 e HS512. Em 115 projetos reais, passou de 2 para 70 usos encontrados, de 80.
