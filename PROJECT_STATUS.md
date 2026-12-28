@@ -2,7 +2,7 @@
 
 Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Próximo passo:** o mantenedor revisa as mudanças. Depois: abrir o PR, conferir Windows, macOS e Docker no CI, juntar, criar a tag `v0.6.0` no mesmo dia (os exemplos do README já apontam para ela) e ligar o aviso privado de falhas.
+**Próximo passo:** o mantenedor revisa e junta o [PR 2](https://github.com/lucv555/pqscan/pull/2), que já passou em Linux, Windows, macOS e Docker. Depois: criar a tag `v0.6.0` no mesmo dia (os exemplos do README já apontam para ela) e ligar o aviso privado de falhas.
 
 ## O que foi feito
 
@@ -10,7 +10,7 @@ Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de con
 |---|---|---|---|---|
 | P0.1 Escopo, limites, licença e manutenção | Parcial: faltavam política de versões e o texto da licença das bibliotecas noble | Pronto | `README.md`, `SUPPORT.md`, `SECURITY.md`, `pqscan/selo/LICENCAS-TERCEIROS.txt` | Só documentos |
 | P0.2 Relatórios sem dados privados | **Falhava:** a linha inteira do código, com senhas, ia para todos os relatórios | Pronto, com limites descritos no `PRIVACY.md` | `pqscan/privacidade.py`, `tests/test_privacidade.py` | Reverter o commit; ids e comparações antigos seguem válidos |
-| P0.3 Instalação limpa e esquema | Parcial: CI em Linux e Windows, em modo de desenvolvimento | Linux comprovado em 4 versões do Python. Windows, macOS e Docker esperam o CI | `scripts/verificar_instalacao.py`, `TEST_RESULTS.md` | Só testes |
+| P0.3 Instalação limpa e esquema | Parcial: CI em Linux e Windows, em modo de desenvolvimento | Pronto em Linux, Windows, macOS e Docker | `scripts/verificar_instalacao.py`, `TEST_RESULTS.md` | Só testes |
 | P1.1 Guia, inglês, exemplos, leitura, vídeo, atualização | Parcial: havia resumo em inglês e exemplos | Pronto | `docs/guia-corporativo.md`, `README.en.md`, `docs/exemplo/`, `docs/video/` | Só documentos |
 | P1.2 Ferramentas de governança | Ausente | Pronto para 3 ferramentas | `docs/interoperabilidade.md`, opção `--bibliotecas-cdx` | Deixar de usar a opção |
 
@@ -21,7 +21,7 @@ Outros defeitos encontrados e corrigidos, cada um com teste: relatórios do pqsc
 | Item | Estado |
 |---|---|
 | Instalação reproduzível, configuração sem segredo | Feito. As versões das dependências têm mínimo, não são travadas: é uma ferramenta instalada isolada pelo pipx |
-| Estilo, tipos, testes, fluxo completo e pacote no CI | Configurado em `.github/workflows/testes.yml`. A parte nova ainda não rodou no GitHub |
+| Estilo, tipos, testes, fluxo completo e pacote no CI | Feito em `.github/workflows/testes.yml`. A [primeira execução](https://github.com/lucv555/pqscan/actions/runs/52343250998) passou |
 | Falhas parciais, rede, erros úteis | Feito: código 1 em análise incompleta, mensagens com solução |
 | Observabilidade | Local: tempo no fim de cada análise, avisos no relatório e `pqscan diagnostico`. Sem telemetria, por decisão |
 | Atualizar e voltar atrás | Testado entre 0.5.0 e 0.6.0 |
@@ -42,7 +42,7 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 
 ## Depende do mantenedor
 
-1. Autorizar o envio ao GitHub, a junção e a tag `v0.6.0`.
+1. Juntar o PR 2 e criar a tag `v0.6.0`.
 2. Ligar o aviso privado de falhas em Settings, Security. O `SECURITY.md` cita o botão, e em 28/12/2026 ele estava desligado.
 3. Convidar uma pessoa para testar o guia.
 

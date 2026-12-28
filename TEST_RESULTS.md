@@ -13,8 +13,8 @@ Cada linha é um ambiente novo, sem o código instalado em modo de desenvolvimen
 | Linux x86_64, Python 3.14.11 | passou | passou | Executado, também a partir do pacote pronto (wheel) |
 | Linux x86_64, Python 3.15.3 | passou | passou | Executado |
 | Base da imagem Docker (`python:3.12-slim-trixie`), usuário comum | passou | | Executado |
-| `docker build` completo | | | **Não executado.** O ambiente de teste não acessa `deb.debian.org`. O CI vai rodar |
-| Windows e macOS | | | **Não executado na 0.6.0.** O CI vai rodar. A 0.5.0 passou no CI em Windows |
+| Imagem Docker completa, no GitHub | passou | | Executado: montagem, `diagnostico` e análise da demonstração ([registro](https://github.com/lucv555/pqscan/actions/runs/52343250998)) |
+| Windows e macOS, Python 3.12 e 3.14, no GitHub | passou | | Executado: conferência completa a partir do pacote pronto ([registro](https://github.com/lucv555/pqscan/actions/runs/52343250998)) |
 
 ## Testes automáticos
 
@@ -22,6 +22,7 @@ Cada linha é um ambiente novo, sem o código instalado em modo de desenvolvimen
 |---|---|---|
 | `pytest`, Linux, Python 3.13 | 106 passaram, 3 pulados | 135 passaram, 3 pulados |
 | `pytest`, base Docker com OpenSSL 3.5.10 | não medido | 137 passaram, 1 pulado |
+| `pytest`, Windows, Python 3.12 e 3.13, no GitHub | passou, total não consultado | 134 passaram, 4 pulados |
 | Selo entre Python e JavaScript, com `npm ci` | não medido | 6 passaram; `npm audit` sem falhas conhecidas nas dependências da página |
 | `ruff check .` | não existia | sem avisos |
 | `mypy` | 13 erros | 0 erros em 33 arquivos |
