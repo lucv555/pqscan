@@ -7,7 +7,7 @@
 <title>Inventário criptográfico e plano pós-quântico — {{ r.organizacao }}</title>
 <style>
   :root { --tinta:#1b2430; --suave:#5b6675; --linha:#dde2e8; --fundo:#f6f8fa;
-          --crit:#b42318; --alto:#c4540a; --medio:#a77b00; --baixo:#3a6ea5; --ok:#2f7d4f; }
+          --crit:#b42318; --alto:#c4540a; --medio:#8a6500; --baixo:#3a6ea5; --ok:#2f7d4f; }
   * { box-sizing: border-box; }
   body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--tinta);
          margin: 0; line-height: 1.5; font-size: 14px; }
@@ -44,7 +44,10 @@
   .aviso { background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 16px; }
   ol.top li { margin-bottom: 10px; }
   .pequeno { font-size: 12px; color: var(--suave); }
+  .rolagem { overflow-x: auto; }
+  @media screen and (max-width: 700px) { main { padding: 18px 14px; } .barra { width: 160px; } .rolagem table { min-width: 640px; } }
   @media print {
+    .rolagem { overflow: visible; }
     main { padding: 0; max-width: none; } .filtros { display: none; }
     h2 { break-after: avoid; } tr, .fase, .card { break-inside: avoid; }
     .capa { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; break-after: page; }
@@ -104,6 +107,7 @@
 
 {% if r.hosts %}
 <h2>3. Servidores TLS</h2>
+<div class="rolagem" tabindex="0" role="region" aria-label="Servidores TLS">
 <table>
   <thead><tr><th>Servidor</th><th>Versão</th><th>Cifra</th><th>Troca de chaves</th><th>Certificado</th><th>Validade</th><th>Pós-quântico</th></tr></thead>
   <tbody>
@@ -124,6 +128,7 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 <p class="pequeno">“Não verificado”: o teste do grupo híbrido X25519MLKEM768 exige OpenSSL 3.5 ou superior na máquina que rodou a varredura (a imagem Docker do pqscan já inclui).</p>
 {% endif %}
 
@@ -143,6 +148,7 @@
   <select id="forigem" aria-label="Filtrar por origem"><option value="">Todas as origens</option>
     {% for k, v in ORIGEM.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
 </div>
+<div class="rolagem" tabindex="0" role="region" aria-label="Todos os achados">
 <table id="achados">
   <thead><tr><th>Risco</th><th>Prior.</th><th>Algoritmo</th><th>Tipo</th><th>Local</th><th>Origem</th><th>Confiança</th><th>Recomendação</th></tr></thead>
   <tbody>
@@ -160,6 +166,7 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 <p id="contador" class="pequeno"></p>
 
 <h2>{{ '6' if r.hosts else '5' }}. Metodologia e limitações</h2>

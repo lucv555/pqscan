@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable
 
-from . import ignore, risk
+from . import ignore, privacidade, risk
 from .config import Config
 from .model import Finding, Host
 from .scanners import code as code_scanner
@@ -27,6 +27,7 @@ class ScanResult:
     hosts: list[tls_scanner.HostResult] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     erros: list[str] = field(default_factory=list)
+    repos_com_erro: int = 0
     motor: str = "regex"
     ignorados: int = 0
 
@@ -53,14 +54,19 @@ def scan_code_target(alvo: str, progress: Progress | None = None, motor: str = "
     """
     with code_scanner.Target(alvo) as path:
         if progress:
-            progress(f"Varredura de {alvo}")
+            progress(f"Varredura de {privacidade.alvo(alvo)}")
         fs = (code_scanner.scan(path, motor=motor) + deps_scanner.scan(path)
               + files_scanner.scan(path) + configs_scanner.scan(path))
-        if not usar_ignore:
-            return fs, 0
-        if ignore_arquivo is not None:
-            return ignore.apply(fs, ignore.load_file(ignore_arquivo), path.name, inline=False)
-        return ignore.apply(fs, ignore.load(path), path.name)
+        n = 0
+        if usar_ignore and ignore_arquivo is not None:
+            fs, n = ignore.apply(fs, ignore.load_file(ignore_arquivo), path.name, inline=False)
+        elif usar_ignore:
+            fs, n = ignore.apply(fs, ignore.load(path), path.name)
+        # por último: as regras de ignorar precisam da linha original (comentário pqscan:ignorar)
+        for f in fs:
+            f.impressao_antiga = impressao(f)
+            privacidade.limpar(f)
+        return fs, n
 
 
 def run(cfg: Config, repos: list[str] | None = None, hosts: list[Host] | None = None,
@@ -68,7 +74,7 @@ def run(cfg: Config, repos: list[str] | None = None, hosts: list[Host] | None = 
         usar_ignore: bool = True, ignore_arquivo: Path | None = None) -> ScanResult:
     repos = cfg.repos if repos is None else repos
     hosts = cfg.hosts if hosts is None else hosts
-    res = ScanResult(organizacao=cfg.organizacao, repos=list(repos))
+    res = ScanResult(organizacao=cfg.organizacao, repos=[privacidade.alvo(r) for r in repos])
     if repos:
         res.motor = code_scanner.motor_efetivo(motor)
     for alvo in repos:
@@ -78,12 +84,15 @@ def run(cfg: Config, repos: list[str] | None = None, hosts: list[Host] | None = 
             res.findings += fs
             res.ignorados += n
         except Exception as exc:  # noqa: BLE001 - um repositório com erro não derruba os outros
-            res.erros.append(f"{alvo}: {exc.__class__.__name__}: {exc}")
+            res.erros.append(privacidade.erro(alvo, exc))
+            res.repos_com_erro += 1
     if hosts:
         if progress:
             progress(f"Varredura TLS de {len(hosts)} host(s)")
         res.hosts = tls_scanner.scan(hosts, timeout=timeout)
         for h in res.hosts:
+            for f in h.findings:
+                privacidade.limpar(f)
             res.findings += h.findings
             if not h.ok:
                 res.erros.append(f"{h.location}: {h.erro}")
@@ -109,7 +118,8 @@ def impressao(f: Finding) -> str:
 def compare(res: ScanResult, anterior: list[str] | set[str]) -> int:
     """Deixa só os achados novos (impressão ausente na varredura anterior). Retorna quantos já existiam."""
     antes = set(anterior)
-    novos = [f for f in res.findings if f.extra.get("impressao") not in antes]
+    novos = [f for f in res.findings
+             if not antes & {f.extra.get("impressao"), f.impressao_antiga}]
     existentes = len(res.findings) - len(novos)
     res.findings = novos
     return existentes

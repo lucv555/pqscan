@@ -6,17 +6,38 @@ from __future__ import annotations
 
 import hashlib
 import re
+import warnings
 from datetime import timezone
+from importlib import import_module
 from pathlib import Path
+from typing import Any
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import dh, dsa, ec, ed448, ed25519, rsa, x448, x25519
+from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, rsa, x448, x25519
 from cryptography.hazmat.primitives.serialization import pkcs12
 
-from ..model import Finding
+from ..model import Finding, Source
 from .common import rel, walk
 
+
+
+def _antigo(modulo: str, *classes: str) -> Any:
+    """Classes de algoritmos que a biblioteca cryptography avisou que vai remover (DSA e DH).
+
+    Sem elas o pqscan continua funcionando: essas chaves passam a aparecer como não lidas.
+    """
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            m = import_module(f"cryptography.hazmat.primitives.asymmetric.{modulo}")
+            return tuple(getattr(m, c) for c in classes)
+        except (ImportError, AttributeError):
+            return ()
+
+
+DSA = _antigo("dsa", "DSAPublicKey", "DSAPrivateKey")
+DH = _antigo("dh", "DHPublicKey", "DHPrivateKey")
 EXTENSOES = {".pem", ".crt", ".cer", ".der", ".key", ".p12", ".pfx", ".jks", ".pub", ".p7b", ".csr"}
 NOMES = re.compile(r"^id_(rsa|dsa|ecdsa|ed25519)(\.pub)?$")
 PEM_BLOCO = re.compile(rb"-----BEGIN ([A-Z0-9 ]+)-----.+?-----END \1-----", re.S)
@@ -40,10 +61,14 @@ def key_info(key) -> tuple[str, int | None, str]:
         return "X25519", 256, ""
     if isinstance(key, (x448.X448PublicKey, x448.X448PrivateKey)):
         return "X448", 448, ""
-    if isinstance(key, (dsa.DSAPublicKey, dsa.DSAPrivateKey)):
+    if isinstance(key, DSA):
         return "DSA", key.key_size, ""
-    if isinstance(key, (dh.DHPublicKey, dh.DHPrivateKey)):
+    if isinstance(key, DH):
         return "DH", key.key_size, ""
+    # chaves pós-quânticas (cryptography >= 48): MLDSA65PublicKey, MLKEM768PrivateKey...
+    m = re.match(r"^(MLDSA|MLKEM)(\d+)", type(key).__name__)
+    if m:
+        return f"{m.group(1)[:2]}-{m.group(1)[2:]}-{m.group(2)}", None, ""
     return type(key).__name__, None, ""
 
 
@@ -63,7 +88,7 @@ def _hash_name(cert: x509.Certificate) -> str | None:
     return h.name if h else None
 
 
-def cert_findings(cert: x509.Certificate, location: str, source: str = "file") -> list[Finding]:
+def cert_findings(cert: x509.Certificate, location: str, source: Source = "file") -> list[Finding]:
     """Achados de um certificado: chave pública + hash da assinatura."""
     pub = cert.public_key()
     alg, size, curve = key_info(pub)
@@ -104,7 +129,7 @@ def key_finding(key, location: str, private: bool, extra_ctx: str = "") -> Findi
     ctx = f"{tipo} {alg}{' ' + curve if curve else ''}{' ' + str(size) + ' bits' if size else ''}{extra_ctx}"
     return Finding(
         source="file", location=location, algorithm=alg,
-        primitive="key-agree" if alg in ("X25519", "X448", "DH") else "pke" if alg == "RSA" else "signature",
+        primitive="key-agree" if alg in ("X25519", "X448", "DH") else "kem" if alg.startswith("ML-KEM") else "pke" if alg == "RSA" else "signature",
         key_size=size, context=ctx, confidence="alta", asset_type="related-crypto-material",
         extra={"material": "private-key" if private else "public-key",
                "fingerprint": _fingerprint_pub(pub), "curve": curve},
@@ -127,6 +152,7 @@ def _scan_pem(data: bytes, location: str) -> list[Finding]:
         return [Finding(source="file", location=location, algorithm="RSA", primitive="signature",
                         context=f"Repositório de certificados raiz (trust store) com {n_certs} certificados de terceiros",
                         confidence="alta", asset_type="certificate", extra={"trust_store": True, "certificados": n_certs})]
+    k: Any
     for m in PEM_BLOCO.finditer(data):
         label = m.group(1).decode()
         block = m.group(0)
@@ -211,6 +237,12 @@ def _scan_ssh_pub(text: str, location: str) -> list[Finding]:
 
 
 def scan_file(path: Path, location: str) -> list[Finding]:
+    with warnings.catch_warnings():  # ler uma chave DSA ou DH antiga não é problema do pqscan: é o achado
+        warnings.simplefilter("ignore")
+        return _scan_file(path, location)
+
+
+def _scan_file(path: Path, location: str) -> list[Finding]:
     try:
         data = path.read_bytes()
     except OSError:

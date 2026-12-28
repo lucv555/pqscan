@@ -57,3 +57,37 @@ def test_all_com_config(tmp_path):
     r = runner.invoke(app, ["all", "--config", str(cfg), "--out", str(tmp_path / "s")])
     assert r.exit_code == 0, r.output
     assert (tmp_path / "s" / "relatorio.html").read_text(encoding="utf-8").count("Teste") >= 1
+
+
+def test_pasta_de_saida_impossivel_da_mensagem_util(tmp_path):
+    ocupado = tmp_path / "ocupado"
+    ocupado.write_text("sou um arquivo")
+    r = runner.invoke(app, ["code", str(DEMO), "--motor", "regex", "--out", str(ocupado)])
+    assert r.exit_code == 1 and "Não consegui gravar" in r.output and "--out" in r.output
+
+
+def test_diagnostico_sem_dados_privados(monkeypatch):
+    from pathlib import Path as P
+
+    r = runner.invoke(app, ["diagnostico"])
+    assert r.exit_code == 0, r.output
+    for item in ("pqscan", "Python", "Sistema", "Semgrep", "OpenSSL", "git"):
+        assert item in r.output
+    assert str(P.home()) not in r.output and str(P.cwd()) not in r.output
+
+
+def test_erro_inesperado_nao_mostra_variaveis():
+    assert app.pretty_exceptions_show_locals is False
+
+
+def test_alvo_que_nao_abriu_nao_passa_como_aprovado(tmp_path):
+    """Um caminho errado na pipeline não pode virar 'nenhum achado, nota 100, código 0'."""
+    r = runner.invoke(app, ["code", str(tmp_path / "caminho-errado"), "--out", str(tmp_path / "s")])
+    assert r.exit_code == 1 and "incompleta" in r.output
+    r = runner.invoke(app, ["code", str(DEMO / "go"), str(tmp_path / "caminho-errado"), "--motor", "regex",
+                            "--out", str(tmp_path / "s")])
+    assert r.exit_code == 0 and "Aviso" in r.output  # um alvo com erro não derruba os outros
+    r = runner.invoke(app, ["code", str(DEMO / "certs"), str(tmp_path / "caminho-errado"), "--motor", "regex",
+                            "--out", str(tmp_path / "s"), "--falhar-em", "CRITICO", "--comparar-com",
+                            str(tmp_path / "s" / "achados.json")])
+    assert r.exit_code != 0  # pediu para bloquear: análise pela metade não aprova

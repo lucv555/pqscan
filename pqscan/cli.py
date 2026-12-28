@@ -1,7 +1,10 @@
 """Interface de linha de comando do pqscan."""
 from __future__ import annotations
 
+import platform
 import re
+import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -17,6 +20,7 @@ from .output import csv as csv_out
 from .pipeline import ScanResult, compare, run
 from .risk import RISK_ORDER
 from .scanners import code as code_scanner
+from .scanners import semgrep_engine
 from .scanners import tls as tls_scanner
 
 app = typer.Typer(
@@ -24,6 +28,7 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
     rich_markup_mode="rich",
+    pretty_exceptions_show_locals=False,  # um erro inesperado não pode imprimir o conteúdo das variáveis
 )
 console = Console()
 
@@ -45,6 +50,9 @@ OPT_IGNORE_ARQ = typer.Option(None, "--ignore-arquivo",
 OPT_COMPARAR = typer.Option(None, "--comparar-com", help="achados.json de uma varredura anterior: mostra só os achados novos.")
 OPT_FALHAR = typer.Option(None, "--falhar-em", help="Sai com código 3 se houver achado com este risco ou maior (CRITICO, ALTO ou MEDIO).")
 OPT_RESUMO = typer.Option(None, "--resumo-md", help="Grava um resumo em Markdown (para comentário de pull request).")
+OPT_BIBLIOTECAS = typer.Option(None, "--bibliotecas-cdx",
+                              help="Grava também um CycloneDX só com as bibliotecas criptográficas, para ferramentas que "
+                                   "não aceitam CBOM (ex.: Dependency-Track 4.x).")
 NIVEIS_FALHA = ("CRITICO", "ALTO", "MEDIO")
 
 
@@ -129,7 +137,8 @@ def _summary(res: ScanResult, arquivos: list[Path], segundos: float) -> None:
 def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
              motor: str = "auto", sem_ignore: bool = False, comparar_com: Path | None = None,
              falhar_em: str | None = None, resumo_md: Path | None = None,
-             ignore_arquivo: Path | None = None) -> None:
+             ignore_arquivo: Path | None = None, bibliotecas_cdx: Path | None = None) -> None:
+    falhar_em = falhar_em or None
     if falhar_em:
         falhar_em = falhar_em.upper().replace("Í", "I").replace("É", "E")
         if falhar_em not in NIVEIS_FALHA:
@@ -145,7 +154,7 @@ def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
                       motor=motor, usar_ignore=not sem_ignore, ignore_arquivo=ignore_arquivo)
     except (code_scanner.SemgrepAusente, ValueError) as exc:
         console.print(f"[red]{exc}[/red]")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from exc
     if repos:
         nome = "Semgrep + regex" if res.motor == "semgrep" else "regex (instale o Semgrep para mais precisão)"
         console.print(f"Análise de código: {nome}")
@@ -154,14 +163,25 @@ def _execute(cfg: Config, repos: list[str], hosts, out: Path, timeout: float,
     if comparar_com:
         existentes = compare(res, jsonout.load_impressoes(comparar_com))
         console.print(f"Modo comparação: {len(res.findings)} achado(s) novo(s); {existentes} já existiam antes.")
-    arquivos = _write_outputs(res, out)
-    falhou = bool(falhar_em) and any(RISK_ORDER[f.risk] >= RISK_ORDER[falhar_em] for f in res.findings)
+    try:
+        arquivos = _write_outputs(res, out)
+    except OSError as exc:
+        console.print(f"[red]Não consegui gravar os relatórios em {out}:[/red] {exc.strerror or exc.__class__.__name__}. "
+                      "Escolha outra pasta com --out ou confira a permissão de escrita.")
+        raise typer.Exit(1) from exc
+    falhou = falhar_em is not None and any(RISK_ORDER[f.risk] >= RISK_ORDER[falhar_em] for f in res.findings)
     if resumo_md:
         arquivos.append(markdown.write(res, resumo_md, modo_diff=bool(comparar_com), falhou=falhou, limite=falhar_em))
+    if bibliotecas_cdx:
+        libs = [f for f in res.findings if f.source == "dependency"]
+        arquivos.append(cbom.write(libs, bibliotecas_cdx, res.organizacao, res.data.strftime("%Y-%m-%dT%H:%M:%SZ")))
     _summary(res, arquivos, time.monotonic() - inicio)
-    if falhou:
+    if falhou and falhar_em:
         console.print(f"[bold red]Falhou:[/bold red] há achado(s) com risco {RISCO[falhar_em].lower()} ou maior.")
         raise typer.Exit(3)
+    if res.repos_com_erro and (falhar_em or res.repos_com_erro == len(repos) and not hosts):
+        console.print("[bold red]Varredura incompleta:[/bold red] veja os avisos acima. O resultado não vale como aprovação.")
+        raise typer.Exit(1)
 
 
 @app.command()
@@ -174,7 +194,7 @@ def init(
         out = write_example(path, force=force)
     except FileExistsError:
         console.print(f"[red]{path} já existe.[/red] Use --force para sobrescrever.")
-        raise typer.Exit(1)
+        raise typer.Exit(1) from None
     console.print(f"[green]Criado:[/green] {out}")
 
 
@@ -189,11 +209,12 @@ def code(
     falhar_em: str | None = OPT_FALHAR,
     resumo_md: Path | None = OPT_RESUMO,
     ignore_arquivo: Path | None = OPT_IGNORE_ARQ,
+    bibliotecas_cdx: Path | None = OPT_BIBLIOTECAS,
 ) -> None:
     """Varre código, dependências, certificados/chaves e configurações."""
     cfg = _load_cfg(config)
     _execute(cfg, list(alvos), [], out, 5.0, motor, sem_ignore, comparar_com, falhar_em, resumo_md,
-             ignore_arquivo)
+             ignore_arquivo, bibliotecas_cdx)
 
 
 @app.command()
@@ -233,6 +254,7 @@ def all_(
     falhar_em: str | None = OPT_FALHAR,
     resumo_md: Path | None = OPT_RESUMO,
     ignore_arquivo: Path | None = OPT_IGNORE_ARQ,
+    bibliotecas_cdx: Path | None = OPT_BIBLIOTECAS,
 ) -> None:
     """Varre os repositórios e servidores do pqscan.yaml e gera os relatórios."""
     cfg = _load_cfg(config)
@@ -245,7 +267,7 @@ def all_(
     if cfg.hosts:
         _aviso_openssl()
     _execute(cfg, cfg.repos, cfg.hosts, out, timeout, motor, sem_ignore, comparar_com, falhar_em, resumo_md,
-             ignore_arquivo)
+             ignore_arquivo, bibliotecas_cdx)
 
 
 @app.command()
@@ -260,6 +282,32 @@ def ignorar(
         raise typer.Exit(1)
     p = ignore.add_id(pasta, achado_id, motivo)
     console.print(f"[green]Registrado em[/green] {p}")
+
+
+@app.command()
+def diagnostico() -> None:
+    """Mostra as versões do ambiente, para pedir ajuda. Não mostra caminhos, usuário nem dados analisados."""
+    def versao(*cmd: str) -> str:
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=20,
+                               env=semgrep_engine.ambiente())
+            m = re.search(r"\d+(\.\d+)+", r.stdout)
+            return m.group(0) if m else "instalado, versão não lida"
+        except (OSError, subprocess.SubprocessError):
+            return "instalado, mas não executa"
+
+    semgrep, openssl, git = semgrep_engine.executavel(), shutil.which("openssl"), shutil.which("git")
+    linhas = [
+        ("pqscan", __version__),
+        ("Python", platform.python_version()),
+        ("Sistema", f"{platform.system()} {platform.machine()}"),
+        ("Semgrep", versao(semgrep, "--version") if semgrep else "ausente: a análise usa só texto"),
+        ("OpenSSL", versao(openssl, "version") if openssl else "ausente"),
+        ("Teste pós-quântico de TLS", "disponível" if tls_scanner.openssl_supports_pqc() else "indisponível (precisa do OpenSSL 3.5 ou mais novo)"),
+        ("git", versao(git, "--version") if git else "ausente: não dá para analisar endereços Git"),
+    ]
+    for nome, valor in linhas:
+        console.print(f"{nome}: {valor}", highlight=False)
 
 
 def _aviso_openssl() -> None:

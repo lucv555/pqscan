@@ -46,3 +46,8 @@ def test_versao_tupla():
     assert deps.versao_tupla("^4.2.0") == (4, 2, 0)
     assert deps.versao_tupla("v3.2.0+incompatible") == (3, 2, 0)
     assert deps.versao_tupla(None) is None
+
+
+def test_pom_malformado_nao_derruba_a_varredura():
+    texto = "<project><properties><a>1</a><dependency><groupId>org.bouncycastle</groupId><artifactId>bcprov-jdk18on</artifactId></dependency>"
+    assert deps.parse_pom(texto) == [("org.bouncycastle:bcprov-jdk18on", None, 1)]

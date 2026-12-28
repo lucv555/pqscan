@@ -74,3 +74,36 @@ def test_relatorio(resultado, tmp_path):
 
 def test_nota(resultado):
     assert 0 <= resultado.nota <= 100
+
+
+def test_purl_na_forma_canonica(resultado):
+    purls = {f.extra["purl"] for f in resultado.findings if f.source == "dependency"}
+    assert "pkg:npm/%40noble/post-quantum@0.2.1" in purls
+    assert "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0%2Bincompatible" in purls
+    assert "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.70" in purls
+
+
+def test_so_bibliotecas_para_ferramentas_sem_cbom(tmp_path):
+    """O Dependency-Track 4.x recusa o arquivo inteiro se houver um componente cryptographic-asset."""
+    from typer.testing import CliRunner
+
+    from pqscan.cli import app
+
+    alvo = tmp_path / "bibliotecas.cdx.json"
+    r = CliRunner().invoke(app, ["code", str(FIX / "demo-repo"), "--motor", "regex", "--out", str(tmp_path / "s"),
+                                 "--bibliotecas-cdx", str(alvo)])
+    assert r.exit_code == 0, r.output
+    doc = json.loads(alvo.read_text(encoding="utf-8"))
+    assert not list(_validator().iter_errors(doc))
+    completo = json.loads((tmp_path / "s" / "cbom.json").read_text(encoding="utf-8"))
+    libs = {c["name"] for c in completo["components"] if c["type"] == "library"}
+    assert {c["name"] for c in doc["components"]} == libs and len(libs) == 14
+    assert {c["type"] for c in doc["components"]} == {"library"}
+
+
+def test_tabelas_rolam_dentro_da_tela_pequena(resultado):
+    from pqscan.output import executive
+
+    for html in (report.render(resultado), executive.render(resultado)):
+        assert "@media screen and (max-width: 700px)" in html
+        assert html.count("<table") == html.count('<div class="rolagem" tabindex="0" role="region" aria-label="')

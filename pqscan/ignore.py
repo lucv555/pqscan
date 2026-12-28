@@ -11,10 +11,11 @@ from __future__ import annotations
 
 import fnmatch
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
+from . import privacidade
 from .model import Finding
 
 ARQUIVO = ".pqscanignore"
@@ -76,12 +77,19 @@ def _relpath(f: Finding, base: str) -> str:
     return loc[len(base) + 1:] if base and loc.startswith(base + "/") else loc
 
 
+def _id_publicado(f: Finding) -> str:
+    """Id que aparece no relatório, calculado do trecho limpo. O id da linha original vale para regras antigas."""
+    return replace(f, context=privacidade.trecho(f), id="").id
+
+
 def is_ignored(f: Finding, r: Regras, base: str, inline: bool = True) -> bool:
     if inline and "pqscan" in f.context and MARCA_LINHA.search(f.context):
         return True
     if r.vazio():
         return False
-    if f.id in r.ids or f.extra.get("regra") in r.regras:
+    if f.extra.get("regra") in r.regras:
+        return True
+    if r.ids and (f.id in r.ids or _id_publicado(f) in r.ids):
         return True
     path = _relpath(f, base)
     if any(_path_match(path, p) for p in r.caminhos):

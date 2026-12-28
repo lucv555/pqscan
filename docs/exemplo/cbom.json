@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:8386efce-88fb-4ef9-a275-aef52925f4b7",
+  "serialNumber": "urn:uuid:38a14efb-ac85-4a99-a416-527e8c6ea027",
   "version": 1,
   "metadata": {
     "tools": {
@@ -9,7 +9,7 @@
         {
           "type": "application",
           "name": "pqscan",
-          "version": "0.5.0"
+          "version": "0.6.0"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "name": "Empresa Exemplo",
       "bom-ref": "alvo"
     },
-    "timestamp": "2026-12-17T01:57:30Z"
+    "timestamp": "2026-12-28T16:11:06Z"
   },
   "components": [
     {
@@ -118,7 +118,7 @@
           {
             "location": "sistema-exemplo/go/main.go",
             "line": 17,
-            "additionalContext": "_ = md5.Sum([]byte(\"x\"))"
+            "additionalContext": "_ = md5.Sum([]byte(\"***\"))"
           },
           {
             "location": "sistema-exemplo/java/Cripto.java",
@@ -128,7 +128,7 @@
           {
             "location": "sistema-exemplo/js/legado.ts",
             "line": 3,
-            "additionalContext": "export const md5 = (s: string) => crypto.createHash('md5').update(s).digest('hex');"
+            "additionalContext": "export const md5 = (s: string) => crypto.createHash('md5').update(s).digest('***');"
           }
         ]
       },
@@ -418,7 +418,7 @@
           {
             "location": "sistema-exemplo/js/server.js",
             "line": 8,
-            "additionalContext": "return crypto.createHash('sha1').update(s).digest('hex');"
+            "additionalContext": "return crypto.createHash('sha1').update(s).digest('***');"
           }
         ]
       },
@@ -507,7 +507,7 @@
         },
         {
           "name": "pqscan:confianca",
-          "value": "media"
+          "value": "alta"
         },
         {
           "name": "pqscan:recomendacao",
@@ -1070,7 +1070,7 @@
         },
         {
           "name": "pqscan:confianca",
-          "value": "media"
+          "value": "alta"
         },
         {
           "name": "pqscan:recomendacao",
@@ -1583,7 +1583,7 @@
         }
       ],
       "version": "v3.2.0+incompatible",
-      "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0+incompatible"
+      "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0%2Bincompatible"
     },
     {
       "type": "cryptographic-asset",
@@ -2707,7 +2707,7 @@
         }
       ],
       "version": "^0.2.1",
-      "purl": "pkg:npm/@noble/post-quantum@0.2.1"
+      "purl": "pkg:npm/%40noble/post-quantum@0.2.1"
     }
   ]
 }

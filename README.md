@@ -1,5 +1,7 @@
 # pqscan
 
+Português | [English](README.en.md)
+
 [![testes](https://github.com/lucv555/pqscan/actions/workflows/testes.yml/badge.svg)](https://github.com/lucv555/pqscan/actions/workflows/testes.yml)
 ![licença](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.12%2B-blue)
@@ -8,7 +10,9 @@ O pqscan mostra onde um sistema usa criptografia que o computador quântico vai 
 
 Também assina documentos com assinatura pós-quântica, para contratos e laudos que precisam continuar válidos por décadas.
 
-É gratuito, roda na sua máquina e não envia nada para fora.
+É gratuito, roda na sua máquina e não envia nada para fora ([privacidade](PRIVACY.md)).
+
+Vídeo de 1 minuto: [em português](docs/video/demonstracao.mp4) · [in English](docs/video/demo-en.mp4). Para usar numa organização, siga o [guia corporativo](docs/guia-corporativo.md).
 
 ![Saída do pqscan no terminal](docs/img/terminal.png)
 
@@ -54,6 +58,12 @@ Em poucos segundos, a pasta `saida/` recebe cinco arquivos:
 
 Os HTML abrem sem internet e viram PDF pelo "Imprimir" do navegador. Há um exemplo de cada em [`docs/exemplo`](docs/exemplo).
 
+Senhas escritas no código não vão para os relatórios. O trecho mostrado guarda só o que é criptografia:
+
+| No código | No relatório |
+|---|---|
+| `hashlib.md5("SENHA-FICTICIA-123".encode())` | `hashlib.md5("***".encode())` |
+
 ### Relatório executivo
 
 ![Relatório executivo](docs/img/executivo.png)
@@ -62,6 +72,10 @@ Os HTML abrem sem internet e viram PDF pelo "Imprimir" do navegador. Há um exem
 
 ![Relatório técnico](docs/img/relatorio.png)
 
+A lista de achados, com filtro por texto, risco e origem:
+
+![Lista de achados](docs/img/achados.png)
+
 ## Comandos
 
 ```bash
@@ -69,8 +83,13 @@ pqscan code ./meu-sistema                     # código, dependências, certific
 pqscan code https://github.com/org/repo.git   # clona e analisa (precisa do git instalado)
 pqscan tls servidores.txt --autorizado        # servidores TLS, um host[:porta] por linha
 pqscan init                                   # cria um pqscan.yaml de exemplo
+pqscan diagnostico                            # mostra as versões instaladas, para pedir ajuda
 pqscan all --config pqscan.yaml --autorizado  # tudo o que está no pqscan.yaml
 ```
+
+Se nenhum alvo abrir, o comando termina com código 1, para um caminho errado não parecer aprovação. Os demais códigos estão na [arquitetura](docs/arquitetura.md#contratos).
+
+Para levar as bibliotecas ao Dependency-Track 4.x, que recusa CBOM, use `--bibliotecas-cdx arquivo.json` ([testes com outras ferramentas](docs/interoperabilidade.md)).
 
 Use `--out` para mudar a pasta de saída. O motor de análise de código é escolhido sozinho: Semgrep quando instalado, texto quando não. Dá para forçar com `--motor semgrep` ou `--motor regex`.
 
@@ -187,7 +206,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lucv555/pqscan@v0.5.0
+      - uses: lucv555/pqscan@v0.6.0
         with:
           falhar-em: CRITICO
 ```
@@ -226,25 +245,27 @@ O arquivo [`tests/benchmark/casos.yaml`](tests/benchmark/casos.yaml) tem 100 cas
 
 Para rodar: `python tests/benchmark/benchmark.py --motor semgrep` (ou `--motor regex`). Os casos foram escritos junto com as regras, e código do mundo real é mais variado. Trate os números como teste de regressão, não como garantia. Casos novos são bem-vindos.
 
+Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan achou toda a criptografia vulnerável dos exemplos, mas deixou passar HMAC e PBKDF2 nas três linguagens e AES em Python e Go.
+
 ## Limitações
 
 - A análise de código não segue o caminho dos dados. Um algoritmo escolhido em tempo de execução, lido de uma variável, passa despercebido.
 - Binários, HSM, KMS de nuvem e servidores SSH remotos ainda não são analisados.
 - O selo não tem carimbo de tempo de terceiros.
+- HMAC, PBKDF2 e, em Python e Go, AES e parte dos hashes passam despercebidos ([comparativo](docs/comparativo.md)). O inventário não é completo.
+- A versão de cada biblioteca é a escrita no manifesto, que pode não ser a instalada.
+- Não é auditoria, teste de invasão nem certificação. O resultado precisa da revisão de quem conhece o sistema.
 
 ## Uso responsável
 
 Analise só sistemas seus, públicos ou com autorização por escrito do dono. Por isso a análise de servidores exige a opção `--autorizado`. Detalhes de segurança e como avisar sobre uma falha estão em [SECURITY.md](SECURITY.md).
 
-## Desenvolvimento
+## Suporte e desenvolvimento
 
-```bash
-pip install -e ".[dev,semgrep]"
-pytest
-```
+O projeto é mantido por uma pessoa, sem prazo garantido. Os canais e a política de versões estão em [SUPPORT.md](SUPPORT.md), e o passo a passo para contribuir em [CONTRIBUTING.md](CONTRIBUTING.md). O estado atual e o que falta estão em [PROJECT_STATUS.md](PROJECT_STATUS.md), e os testes feitos em [TEST_RESULTS.md](TEST_RESULTS.md).
 
 O teste real do grupo pós-quântico roda quando a variável `PQSCAN_OPENSSL35` aponta para um OpenSSL 3.5 ou mais novo. A página do verificador do selo é gerada a partir de [`web/verificador`](web/verificador) com `npm ci && npm run build`. As mudanças de cada versão estão no [CHANGELOG](CHANGELOG.md).
 
 ## Licença
 
-[Apache-2.0](LICENSE). A página do verificador inclui as bibliotecas [noble](https://paulmillr.com/noble/) (MIT).
+[Apache-2.0](LICENSE). A página do verificador inclui as bibliotecas [noble](https://paulmillr.com/noble/) (MIT, [aviso](pqscan/selo/LICENCAS-TERCEIROS.txt)). O Semgrep é opcional, instalado à parte e tem licença própria (LGPL-2.1).

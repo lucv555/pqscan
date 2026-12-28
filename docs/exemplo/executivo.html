@@ -43,7 +43,10 @@
   .decidir li { margin-bottom: 6px; }
   .rodape { color: var(--suave); font-size: 12px; margin-top: 18px; }
   .nota-sr { position: absolute; left: -9999px; }
+  .rolagem { overflow-x: auto; }
+  @media screen and (max-width: 700px) { .topo, .graficos { grid-template-columns: 1fr; } main { padding: 10px; } .folha { padding: 18px 16px; } header { display: block; } header .meta { text-align: left; } .rolagem table { min-width: 640px; } }
   @media print {
+    .rolagem { overflow: visible; }
     body { background: #fff; font-size: 12px; } table { font-size: 10.5px; } th, td { padding: 3px 5px; } .decidir li { margin-bottom: 2px; }
     .heroi .valor { font-size: 52px; } h2 { margin: 14px 0 6px; } main { padding: 0; max-width: none; }
     .folha { border: 0; padding: 0; margin: 0; break-after: page; }
@@ -62,7 +65,7 @@
       <div style="color:var(--suave);font-size:13px">Relatório executivo</div>
       <h1>Prontidão pós-quântica — Empresa Exemplo</h1>
     </div>
-    <div class="meta">17 de dezembro de 2026<br>1 sistema(s) e servidor(es) avaliados</div>
+    <div class="meta">28 de dezembro de 2026<br>1 sistema(s) e servidor(es) avaliados</div>
   </header>
 
   <div class="topo">
@@ -166,7 +169,8 @@
 <section class="folha">
   <h2 style="margin-top:0">Os 10 maiores riscos</h2>
   
-  <table>
+  <div class="rolagem" tabindex="0" role="region" aria-label="Maiores riscos">
+<table>
     <thead><tr><th>#</th><th>Sistema</th><th>Problema</th><th>Risco</th><th>Ocorrências</th><th>Prazo</th><th>O que fazer</th></tr></thead>
     <tbody>
     
@@ -272,6 +276,7 @@
     
     </tbody>
   </table>
+</div>
   
 
   <h2>O que decidir agora</h2>
@@ -281,7 +286,7 @@
     <li><strong>Repetir este inventário a cada trimestre</strong> e incluí-lo na esteira de desenvolvimento, para que nenhum sistema novo nasça vulnerável.</li>
   </ol>
 
-  <p class="rodape">Gerado pelo pqscan 0.5.0. Inventário completo em relatorio.html, achados.csv e cbom.json (CycloneDX 1.6). A nota de prontidão considera os achados por sistema avaliado: 100 − (críticos × 10 + altos × 4 + médios × 1) ÷ nº de sistemas.</p>
+  <p class="rodape">Gerado pelo pqscan 0.6.0. Inventário completo em relatorio.html, achados.csv e cbom.json (CycloneDX 1.6). A nota de prontidão considera os achados por sistema avaliado: 100 − (críticos × 10 + altos × 4 + médios × 1) ÷ nº de sistemas.</p>
 </section>
 
 </main>

@@ -1,0 +1,669 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:e0969afa-5fc2-4053-a9ff-c6878b87dacc",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqscan",
+          "version": "0.6.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "Empresa Exemplo",
+      "bom-ref": "alvo"
+    },
+    "timestamp": "2026-12-28T16:11:06Z"
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "lib-0-7b40561347b5",
+      "name": "pycrypto",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 2,
+            "additionalContext": "Biblioteca abandonada desde 2013, com falhas conhecidas."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "5"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por cryptography (47+) ou pycryptodome."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "2.6.1",
+      "purl": "pkg:pypi/pycrypto@2.6.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-1-09fd1276eeb7",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 1,
+            "additionalContext": "Biblioteca criptográfica principal do Python. A versão 41.0.7 é anterior à 47.0.0, que traz os algoritmos pós-quânticos."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "4"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Manter atualizada; ML-KEM e ML-DSA disponíveis a partir da 47 (com OpenSSL 3.5 a partir da 48)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "41.0.7",
+      "purl": "pkg:pypi/cryptography@41.0.7"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-2-f54652565c9f",
+      "name": "github.com/dgrijalva/jwt-go",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 6,
+            "additionalContext": "Biblioteca arquivada, com falha conhecida."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar por github.com/golang-jwt/jwt."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "v3.2.0+incompatible",
+      "purl": "pkg:golang/github.com/dgrijalva/jwt-go@v3.2.0%2Bincompatible"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-3-a24e498b720f",
+      "name": "crypto-js",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 4,
+            "additionalContext": "Desenvolvimento descontinuado pelo mantenedor."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "ALTO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Trocar pelo módulo crypto nativo do Node ou Web Crypto."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^4.2.0",
+      "purl": "pkg:npm/crypto-js@4.2.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-4-778540411a5c",
+      "name": "pyjwt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/python/requirements.txt",
+            "line": 3,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "3"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "2.8",
+      "purl": "pkg:pypi/pyjwt@2.8"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-5-0a8db56c52e0",
+      "name": "Portable.BouncyCastle",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 6,
+            "additionalContext": "Pacote antigo do Bouncy Castle."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para BouncyCastle.Cryptography 2.x."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.9.0",
+      "purl": "pkg:nuget/Portable.BouncyCastle@1.9.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-6-399235f27a5c",
+      "name": "go",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 3,
+            "additionalContext": "Versões do Go anteriores à 1.24 não têm crypto/mlkem nem o grupo híbrido X25519MLKEM768 no TLS."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Atualizar para Go 1.24 ou mais novo."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.22",
+      "purl": "pkg:golang/go@1.22"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-7-09eb7100b088",
+      "name": "org.bouncycastle:bcpkix-jdk18on",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/java/pom.xml",
+            "line": 13,
+            "additionalContext": "Bouncy Castle. A versão 1.78.1 é anterior à 1.79, que traz os algoritmos pós-quânticos."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Usar 1.79+ para os algoritmos pós-quânticos padronizados pelo NIST."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.78.1",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.78.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-8-a5598a79ce49",
+      "name": "org.bouncycastle:bcprov-jdk15on",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/java/pom.xml",
+            "line": 8,
+            "additionalContext": "Linha jdk15on do Bouncy Castle, descontinuada."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "MEDIO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "2"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Migrar para bcprov-jdk18on 1.79+ (ML-KEM, ML-DSA e SLH-DSA)."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "1.70",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.70"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-9-70feb9f95c64",
+      "name": ".NET",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 3,
+            "additionalContext": "ML-KEM e ML-DSA nativos (MLKem, MLDsa) só existem a partir do .NET 10."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Planejar atualização para .NET 10+ antes da migração pós-quântica."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "net8.0",
+      "purl": "pkg:nuget/dotnet@net8.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-10-efcd287bbc3c",
+      "name": "System.IdentityModel.Tokens.Jwt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/csharp/Demo.csproj",
+            "line": 7,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "7.5.1",
+      "purl": "pkg:nuget/System.IdentityModel.Tokens.Jwt@7.5.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-11-83ae8905669f",
+      "name": "golang.org/x/crypto",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/go/go.mod",
+            "line": 7,
+            "additionalContext": "Pacotes criptográficos extras do Go."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Manter atualizada."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "v0.21.0",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.21.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-12-a8d31038b1d7",
+      "name": "jsonwebtoken",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 5,
+            "additionalContext": "Tokens JWT."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "BAIXO"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "1"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Conferir o algoritmo dos tokens: RS256/ES256 são vulneráveis a quântico."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^9.0.2",
+      "purl": "pkg:npm/jsonwebtoken@9.0.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-13-c962035f8bf0",
+      "name": "@noble/post-quantum",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "sistema-exemplo/js/package.json",
+            "line": 9,
+            "additionalContext": "ML-KEM, ML-DSA e SLH-DSA."
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqscan:risco",
+          "value": "OK"
+        },
+        {
+          "name": "pqscan:prioridade",
+          "value": "0"
+        },
+        {
+          "name": "pqscan:vulneravel_quantico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:fraco_classico",
+          "value": "false"
+        },
+        {
+          "name": "pqscan:confianca",
+          "value": "alta"
+        },
+        {
+          "name": "pqscan:recomendacao",
+          "value": "Nenhuma."
+        },
+        {
+          "name": "pqscan:origem",
+          "value": "dependency"
+        }
+      ],
+      "version": "^0.2.1",
+      "purl": "pkg:npm/%40noble/post-quantum@0.2.1"
+    }
+  ]
+}

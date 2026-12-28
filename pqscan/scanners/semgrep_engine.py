@@ -53,6 +53,11 @@ def executavel() -> str | None:
     return None
 
 
+def ambiente() -> dict[str, str]:
+    """Variáveis que impedem o Semgrep de consultar a internet (versão nova e estatísticas de uso)."""
+    return {**os.environ, "SEMGREP_ENABLE_VERSION_CHECK": "0", "SEMGREP_SEND_METRICS": "off"}
+
+
 def disponivel() -> bool:
     return executavel() is not None
 
@@ -70,7 +75,9 @@ def rule_ids() -> set[str]:
 
 
 def _chunks(paths: list[Path]) -> list[list[Path]]:
-    out, atual, tam = [], [], 0
+    out: list[list[Path]] = []
+    atual: list[Path] = []
+    tam = 0
     for p in paths:
         n = len(str(p)) + 3
         if atual and tam + n > MAX_CMD:
@@ -112,7 +119,7 @@ def run(files: list[Path], timeout: int = 600) -> Resultado:
     alvos = [p.resolve() for p in files if p.suffix.lower() in EXTENSOES]
     if not exe or not alvos:
         return res
-    env = {**os.environ, "SEMGREP_ENABLE_VERSION_CHECK": "0", "SEMGREP_SEND_METRICS": "off"}
+    env = ambiente()
     for chunk in _chunks(alvos):
         cmd = [exe, "scan", "--metrics=off", "--disable-version-check", "--quiet", "--json",
                "--timeout", "30", "--config", str(rules_dir()), *map(str, chunk)]

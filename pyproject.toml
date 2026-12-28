@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqscan"
-version = "0.5.0"
+version = "0.6.0"
 description = "Inventário criptográfico e plano de migração pós-quântica (CBOM CycloneDX 1.6)"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -32,7 +32,7 @@ Repositorio = "https://github.com/lucv555/pqscan"
 Problemas = "https://github.com/lucv555/pqscan/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "jsonschema>=4.18"]
+dev = ["pytest>=8", "jsonschema>=4.18", "ruff>=0.14", "mypy>=1.18", "types-PyYAML", "build>=1.2"]
 semgrep = ["semgrep>=1.100"]
 
 [project.scripts]
@@ -42,7 +42,21 @@ pqscan = "pqscan.cli:app"
 include = ["pqscan*"]
 
 [tool.setuptools.package-data]
-pqscan = ["rules/*.yaml", "rules/semgrep/*.yaml", "output/templates/*.j2", "selo/verificador.html"]
+pqscan = ["rules/*.yaml", "rules/semgrep/*.yaml", "output/templates/*.j2", "selo/verificador.html", "selo/LICENCAS-TERCEIROS.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B904", "S602", "S604", "S605"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "E702", "E741"]
+"tests/fixtures/demo-repo/*" = ["ALL"]
+
+[tool.mypy]
+packages = ["pqscan"]
+ignore_missing_imports = true
