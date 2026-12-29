@@ -2,9 +2,9 @@
 
 Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Situação:** as versões `v0.6.0` e `v0.7.0` foram publicadas em 28/12/2026. A 0.7.0 encontra AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#. O aviso privado de falhas está ligado.
+**Situação:** as versões `v0.6.0`, `v0.7.0` e `v0.7.1` foram publicadas em 28/12/2026. A 0.7.0 encontra AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#. A 0.7.1 corrige chamadas com o nome completo em Java, Kotlin e C#. O aviso privado de falhas está ligado.
 
-**Próximo passo:** publicar a 0.7.1, que corrige chamadas com o nome completo em Java, Kotlin e C# ([CHANGELOG](CHANGELOG.md)). Depois, trocar `v0.7.0` por `v0.7.1` nos exemplos do README, de `ci/` e de `docs/`.
+**Próximo passo:** convidar uma pessoa que nunca usou o pqscan para seguir o guia. Para o código, veja a cobertura nas propostas.
 
 ## O que foi feito
 
@@ -44,8 +44,7 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 
 ## Depende do mantenedor
 
-1. Publicar a tag `v0.7.1`.
-2. Convidar uma pessoa para testar o guia.
+1. Convidar uma pessoa para testar o guia.
 
 ## Propostas, sem compromisso
 

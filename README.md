@@ -206,7 +206,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lucv555/pqscan@v0.7.0
+      - uses: lucv555/pqscan@v0.7.1
         with:
           falhar-em: CRITICO
 ```
