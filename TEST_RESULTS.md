@@ -1,6 +1,6 @@
 # Resultados dos testes
 
-## Versão 0.8.0, de 29/12/2026
+## Versão 0.8.0, publicada em 29/12/2026
 
 | Conferência | Resultado |
 |---|---|
@@ -9,6 +9,7 @@
 | Benchmark de 100 casos, só texto | 86 de 89 encontrados, 9 alarmes falsos |
 | 60 projetos reais em C#, SHA-2, SHA-3 e AES | 365 de 366 chamadas diretas, contra 3 na 0.7.1. Mesmo resultado nos dois motores |
 | Achados que a 0.7.1 já trazia nesses projetos | nenhum perdido |
+| Instalação a partir da tag `v0.8.0`, com Semgrep, Linux, Python 3.13 | passou |
 | `ruff check .` e `mypy` | sem avisos e 0 erros |
 
 O caso 100 do benchmark mudou de gabarito: usava SHA-512 em C# e esperava nenhum achado. Agora esse hash faz parte do inventário. Por isso o total passou de 88 para 89.
