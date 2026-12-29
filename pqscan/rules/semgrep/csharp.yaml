@@ -314,3 +314,168 @@ rules:
       - pattern-either:
           - pattern: '$A $V = new(...);'
       - metavariable-regex: {metavariable: $A, regex: '^SHA(256|384|512)(Managed|CryptoServiceProvider|Cng)$'}
+  - id: CS031
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecurityAlgorithms.$A'
+          - pattern: '$N.SecurityAlgorithms.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^Rsa(Sha(1|256|384|512)|SsaPssSha(256|384|512)|OAEP|OaepKeyWrap|PKCS1|V15KeyWrap)(Signature)?$'}
+  - id: CS032
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=ECDSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecurityAlgorithms.$A'
+          - pattern: '$N.SecurityAlgorithms.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^EcdsaSha(256|384|512)(Signature)?$'}
+  - id: CS033
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=ECDH"
+    metadata: {primitive: key-agree}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecurityAlgorithms.$A'
+          - pattern: '$N.SecurityAlgorithms.$A'
+          - pattern: 'JweAlgorithm.$A'
+          - pattern: '$N.JweAlgorithm.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^(EcdhEs(A(128|192|256)kw)?|ECDH_ES\w*)$'}
+  - id: CS034
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'new SigningCredentials(..., "$A", ...)'
+          - pattern: 'new $N.SigningCredentials(..., "$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(RS|PS|ES)(256|384|512)$'}
+  - id: CS035
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $N.$A(...)'
+          - pattern: '$A $V = new(...);'
+      - metavariable-regex: {metavariable: $A, regex: '^(RsaSecurityKey|RSACng|RSAOpenSsl|RSACryptoServiceProvider|RsaKeyPairGenerator|RsaEngine|RsaDigestSigner|PssSigner|(RS|PS)(256|384|512|1024|2048|4096)Algorithm)$'}
+  - id: CS036
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=ECDSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $N.$A(...)'
+          - pattern: '$A $V = new(...);'
+      - metavariable-regex: {metavariable: $A, regex: '^(ECDsaSecurityKey|ECDsaOpenSsl|ECDsaSigner|ES(256|384|512)Algorithm)$'}
+  - id: CS037
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'JwsAlgorithm.$A'
+          - pattern: '$N.JwsAlgorithm.$A'
+          - pattern: 'RsaSigningAlgorithm.$A'
+          - pattern: '$N.RsaSigningAlgorithm.$A'
+          - pattern: 'ECDsaSigningAlgorithm.$A'
+          - pattern: '$N.ECDsaSigningAlgorithm.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^(RS|PS|ES)(256|384|512)$'}
+  - id: CS038
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: pke}
+    patterns:
+      - pattern-either:
+          - pattern: 'JweAlgorithm.$A'
+          - pattern: '$N.JweAlgorithm.$A'
+          - pattern: 'RSAEncryptionPadding.$A'
+          - pattern: '$N.RSAEncryptionPadding.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^(RSA(1_5|_OAEP(_\d+)?)|Pkcs1|OaepSHA\w+|CreateOaep)$'}
+  - id: CS039
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: '$X.$A(...)'
+          - pattern: '$X?.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^GetRSA(Private|Public)Key$'}
+  - id: CS044
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'RSASignaturePadding.$A'
+          - pattern: '$N.RSASignaturePadding.$A'
+          - pattern: 'SignedXml.$A'
+          - pattern: '$N.SignedXml.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^(Pkcs1|Pss|XmlDsigRSASHA(1|256|384|512)Url)$'}
+  - id: CS040
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=ECDSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: '$X.$A(...)'
+          - pattern: '$X?.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^GetECDsa(Private|Public)Key$'}
+  - id: CS041
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=RSA"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: '$X.AddDeveloperSigningCredential(...)'
+          - pattern: '$X.AddEphemeralSigningKey()'
+          - pattern: '$X.AddEphemeralEncryptionKey()'
+          - pattern: '$X.AddDevelopmentSigningCertificate(...)'
+          - pattern: '$X.AddDevelopmentEncryptionCertificate(...)'
+  - id: CS042
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $N.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(Ed25519|Ed448)(Signer|KeyPairGenerator)$'}
+  - id: CS043
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: signature}
+    patterns:
+      - pattern-either:
+          - pattern: 'SignerUtilities.GetSigner("$A")'
+          - pattern: '$N.SignerUtilities.GetSigner("$A")'
+  - id: CS045
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'new SigningCredentials(..., "$A", ...)'
+          - pattern: 'new $N.SigningCredentials(..., "$A", ...)'
+          - pattern: 'JwsAlgorithm.$A'
+          - pattern: '$N.JwsAlgorithm.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^HS(256|384|512)$'}
