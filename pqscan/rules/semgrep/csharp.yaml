@@ -163,3 +163,154 @@ rules:
       - pattern-either:
           - pattern: '$A $V = new(...);'
       - metavariable-regex: {metavariable: $A, regex: '^HMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS019
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: '$A.Create(...)'
+          - pattern: 'System.Security.Cryptography.$A.Create(...)'
+          - pattern: '$A.HashData(...)'
+          - pattern: 'System.Security.Cryptography.$A.HashData(...)'
+          - pattern: '$A.HashDataAsync(...)'
+          - pattern: 'System.Security.Cryptography.$A.HashDataAsync(...)'
+          - pattern: '$A.TryHashData(...)'
+          - pattern: 'System.Security.Cryptography.$A.TryHashData(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS020
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $A {...}'
+          - pattern: 'new $N.$A(...)'
+          - pattern: 'new System.Security.Cryptography.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(SHA(256|384|512)(Managed|CryptoServiceProvider|Cng)|Sha(224|256|384|512)Digest)$'}
+  - id: CS021
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: 'IncrementalHash.CreateHash(HashAlgorithmName.$A, ...)'
+          - pattern: 'IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.$A, ...)'
+          - pattern: 'System.Security.Cryptography.IncrementalHash.CreateHash(HashAlgorithmName.$A, ...)'
+          - pattern: 'System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.$A, ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS022
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=HMAC-$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'IncrementalHash.CreateHMAC(HashAlgorithmName.$A, ...)'
+          - pattern: 'IncrementalHash.CreateHMAC(System.Security.Cryptography.HashAlgorithmName.$A, ...)'
+          - pattern: 'System.Security.Cryptography.IncrementalHash.CreateHMAC(HashAlgorithmName.$A, ...)'
+          - pattern: 'System.Security.Cryptography.IncrementalHash.CreateHMAC(System.Security.Cryptography.HashAlgorithmName.$A, ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)$'}
+  - id: CS023
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: 'HashAlgorithm.Create("$A", ...)'
+          - pattern: 'System.Security.Cryptography.HashAlgorithm.Create("$A", ...)'
+          - pattern: 'CryptoConfig.CreateFromName("$A", ...)'
+          - pattern: 'System.Security.Cryptography.CryptoConfig.CreateFromName("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(System\.Security\.Cryptography\.)?(MD5|SHA1|SHA|SHA-?256|SHA-?384|SHA-?512)$'}
+  - id: CS024
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'KeyedHashAlgorithm.Create("$A", ...)'
+          - pattern: 'System.Security.Cryptography.KeyedHashAlgorithm.Create("$A", ...)'
+          - pattern: 'HMAC.Create("$A", ...)'
+          - pattern: 'System.Security.Cryptography.HMAC.Create("$A", ...)'
+          - pattern: 'CryptoConfig.CreateFromName("$A", ...)'
+          - pattern: 'System.Security.Cryptography.CryptoConfig.CreateFromName("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(System\.Security\.Cryptography\.)?HMAC(MD5|SHA1|SHA256|SHA384|SHA512)$'}
+  - id: CS025
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: block-cipher}
+    patterns:
+      - pattern-either:
+          - pattern: 'SymmetricAlgorithm.Create("$A", ...)'
+          - pattern: 'System.Security.Cryptography.SymmetricAlgorithm.Create("$A", ...)'
+          - pattern: 'CryptoConfig.CreateFromName("$A", ...)'
+          - pattern: 'System.Security.Cryptography.CryptoConfig.CreateFromName("$A", ...)'
+      - metavariable-regex: {metavariable: $A, regex: '^(System\.Security\.Cryptography\.)?(AES|Aes|Rijndael|DES|3DES|TripleDES|RC2)$'}
+  - id: CS026
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: mac}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $N.$A(...)'
+      - metavariable-regex: {metavariable: $A, regex: '^HMACSHA(256|384|512)Algorithm$'}
+  - id: CS027
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=AES"
+    metadata: {primitive: block-cipher}
+    patterns:
+      - pattern-either:
+          - pattern: 'Aes.Create(...)'
+          - pattern: 'System.Security.Cryptography.Aes.Create(...)'
+          - pattern: 'Rijndael.Create(...)'
+          - pattern: 'System.Security.Cryptography.Rijndael.Create(...)'
+          - patterns:
+              - pattern-either:
+                  - pattern: 'new $A(...)'
+                  - pattern: 'new $A {...}'
+                  - pattern: 'new $N.$A(...)'
+                  - pattern: 'new System.Security.Cryptography.$A(...)'
+                  - pattern: '$A $V = new(...);'
+              - metavariable-regex: {metavariable: $A, regex: '^(Aes(Managed|CryptoServiceProvider|Cng|Engine|FastEngine|LightEngine)|Rijndael(Managed|Engine))$'}
+  - id: CS028
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=AES"
+    metadata: {primitive: ae}
+    patterns:
+      - pattern-either:
+          - pattern: 'new $A(...)'
+          - pattern: 'new $A {...}'
+          - pattern: 'new $N.$A(...)'
+          - pattern: 'new System.Security.Cryptography.$A(...)'
+          - pattern: '$A $V = new(...);'
+      - metavariable-regex: {metavariable: $A, regex: '^Aes(Gcm|Ccm)$'}
+  - id: CS029
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: ae}
+    patterns:
+      - pattern-either:
+          - pattern: 'SecurityAlgorithms.$A'
+          - pattern: '$N.SecurityAlgorithms.$A'
+      - metavariable-regex: {metavariable: $A, regex: '^Aes(128|192|256)(CbcHmacSha\d+|Gcm|KW|KeyWrap|Encryption)$'}
+  - id: CS030
+    languages: [csharp]
+    severity: WARNING
+    message: "alg=$A"
+    metadata: {primitive: hash}
+    patterns:
+      - pattern-either:
+          - pattern: '$A $V = new(...);'
+      - metavariable-regex: {metavariable: $A, regex: '^SHA(256|384|512)(Managed|CryptoServiceProvider|Cng)$'}

@@ -147,6 +147,10 @@ _ALIASES: list[tuple[str, str]] = [
     (r"^SHA[-_]?(2[-_])?256$", "SHA-256"),
     (r"^SHA[-_]?(2[-_])?384$", "SHA-384"),
     (r"^SHA[-_]?(2[-_])?512(/256)?$", "SHA-512"),
+    (r"^SHA[-_]?(224|256|384|512)(MANAGED|CRYPTOSERVICEPROVIDER|CNG|DIGEST)$", "SHA-{1}"),  # classes do .NET e BouncyCastle
+    (r"^HMACSHA(256|384|512)ALGORITHM$", "HMAC-SHA{1}"),
+    (r"^RIJNDAEL$", "AES"),
+    (r"^AES(128|192|256)(CBCHMACSHA\d+|GCM|KW|KEYWRAP|ENCRYPTION)$", "AES-{1}"),  # Microsoft.IdentityModel
     (r"^SHA3.*$", "SHA3"),
     (r"^(3DES|TRIPLEDES|DESEDE|DES[-_]?EDE3?(-CBC)?|DES3|TDEA)$", "3DES"),
     (r"^DES([-_]?(CBC|ECB|CFB|OFB))?$", "DES"),
@@ -169,7 +173,7 @@ _COMPILED = [(re.compile(rx, re.IGNORECASE), name) for rx, name in _ALIASES]
 
 def normalize(name: str) -> str:
     """Converte um nome qualquer ('sha1', 'DESede', 'RS256') para o nome canônico."""
-    raw = name.strip().strip("'\"").replace(" ", "")
+    raw = name.strip().strip("'\"").replace(" ", "").removeprefix("System.Security.Cryptography.")
     if raw in _CATALOG:
         return raw
     if "/" in raw:  # transformação Java: "AES/ECB/PKCS5Padding", "RSA/ECB/OAEP..."

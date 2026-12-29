@@ -240,21 +240,21 @@ O arquivo [`tests/benchmark/casos.yaml`](tests/benchmark/casos.yaml) tem 100 cas
 
 | Motor | Encontrou o que devia | Não inventou achado |
 |---|---|---|
-| Semgrep + texto | 100% (88 de 88) | 100% (nenhum alarme falso) |
-| Só texto | 96,6% (85 de 88) | 90,4% (9 alarmes falsos) |
+| Semgrep + texto | 100% (89 de 89) | 100% (nenhum alarme falso) |
+| Só texto | 96,6% (86 de 89) | 90,5% (9 alarmes falsos) |
 
 Para rodar: `python tests/benchmark/benchmark.py --motor semgrep` (ou `--motor regex`). Os casos foram escritos junto com as regras, e código do mundo real é mais variado. Trate os números como teste de regressão, não como garantia. Casos novos são bem-vindos.
 
-Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan 0.5.0 achou toda a criptografia vulnerável dos exemplos, mas deixou passar AES, HMAC, PBKDF2 e hashes em Python e Go. A 0.7.0 corrige isso. Em 24 projetos reais, escolhidos antes de escrever as regras, ela encontrou 152 de 158 usos de hashes, HMAC e AES, contra 49 da versão anterior.
+Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan 0.5.0 achou toda a criptografia vulnerável dos exemplos, mas deixou passar AES, HMAC, PBKDF2 e hashes em Python e Go. A 0.7.0 corrige isso. Em 24 projetos reais, escolhidos antes de escrever as regras, ela encontrou 152 de 158 usos de hashes, HMAC e AES, contra 49 da versão anterior. A 0.8.0 faz o mesmo com SHA-2 e AES em C#: em outros 60 projetos, escolhidos do mesmo jeito, encontrou 365 de 366 chamadas diretas, contra 3 antes.
 
-![Barras comparando quantos usos de criptografia as versões 0.6.0 e 0.7.0 encontram](docs/img/cobertura.png)
+![Barras comparando quantos usos de criptografia o pqscan encontra antes e depois das versões 0.7.0 e 0.8.0](docs/img/cobertura.png)
 
 ## Limitações
 
 - A análise de código não segue o caminho dos dados. Um algoritmo escolhido em tempo de execução, lido de uma variável, passa despercebido.
 - Binários, HSM, KMS de nuvem e servidores SSH remotos ainda não são analisados.
 - O selo não tem carimbo de tempo de terceiros.
-- O inventário não é completo. Em Java, JavaScript e C#, a 0.7.0 encontrou 70 de 80 usos de HMAC e PBKDF2 em projetos reais, e em C# ainda não há regra para SHA-256 nem para AES fora do modo ECB ([comparativo](docs/comparativo.md)).
+- O inventário não é completo. Em Java, JavaScript e C#, a 0.7.0 encontrou 70 de 80 usos de HMAC e PBKDF2 em projetos reais. Em C#, um SHA-256 passado como opção para outra função, como `HKDF` ou `rsa.SignData`, não aparece ([comparativo](docs/comparativo.md)).
 - A versão de cada biblioteca é a escrita no manifesto, que pode não ser a instalada.
 - Não é auditoria, teste de invasão nem certificação. O resultado precisa da revisão de quem conhece o sistema.
 

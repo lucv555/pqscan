@@ -1,10 +1,10 @@
 # Estado do projeto
 
-Atualizado em 28/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
+Atualizado em 29/12/2026. Registro para continuar o trabalho sem depender de conversa anterior. Commit inicial desta etapa: `cbd0510` (v0.5.0), mais o `6210556` do PR 1 (comparativo e resumo em inglês).
 
-**Situação:** as versões `v0.6.0`, `v0.7.0` e `v0.7.1` foram publicadas em 28/12/2026. A 0.7.0 encontra AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#. A 0.7.1 corrige chamadas com o nome completo em Java, Kotlin e C#. O aviso privado de falhas está ligado.
+**Situação:** as versões `v0.6.0`, `v0.7.0` e `v0.7.1` foram publicadas em 28/12/2026. A 0.7.0 encontra AES, HMAC, PBKDF2 e hashes em Python e Go, mais HMAC e PBKDF2 em Java, JavaScript e C#. A 0.7.1 corrige chamadas com o nome completo em Java, Kotlin e C#. O aviso privado de falhas está ligado. A `v0.8.0`, com SHA-2, SHA-3 e AES em C#, está pronta e espera a revisão e a publicação pelo mantenedor.
 
-**Próximo passo:** convidar uma pessoa que nunca usou o pqscan para seguir o guia. Para o código, veja a cobertura nas propostas.
+**Próximo passo:** convidar uma pessoa que nunca usou o pqscan para seguir o guia. Depois de publicar a 0.8.0, trocar `v0.7.1` por `v0.8.0` nos exemplos. Para o código, veja a cobertura nas propostas.
 
 ## O que foi feito
 
@@ -49,5 +49,5 @@ Os documentos sugeridos foram juntados quando curtos: instalação no README, AP
 ## Propostas, sem compromisso
 
 - **P2, painel de inventários.** Não recomendado agora. Equipes, responsáveis e aprovações exigem servidor, login e guarda de dados sensíveis, o que muda a promessa de rodar só na máquina do usuário. Primeiro passo barato: um campo `responsavel` em cada ativo do `pqscan.yaml`, mostrado nos relatórios e no CSV.
-- **P2, cobertura.** Python, Go e o HMAC e PBKDF2 de Java, JavaScript e C# foram feitos na 0.7.0. Faltam SHA-256 e AES (fora do modo ECB) em C# e os 10 casos listados no [comparativo](docs/comparativo.md). Para estes, medir depois em projetos diferentes.
+- **P2, cobertura.** Python, Go e o HMAC e PBKDF2 de Java, JavaScript e C# foram feitos na 0.7.0. SHA-2, SHA-3 e AES em C# entraram na 0.8.0. Faltam `SecurityAlgorithms.RsaSha256` e parecidos em C#, que são assinaturas quebráveis por computador quântico e por isso vêm primeiro, e os casos que sobraram no [comparativo](docs/comparativo.md). Medir em projetos diferentes dos já usados.
 - **P3, plano de suporte.** Sem usuários conhecidos, não há base para definir. Reavaliar quando houver cinco organizações usando ou pedidos repetidos nas issues.
