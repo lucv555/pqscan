@@ -1,5 +1,15 @@
 # Resultados dos testes
 
+## Versão 0.9.0, de 29/12/2026
+
+| Conferência | Resultado |
+|---|---|
+| `pytest`, Linux, Python 3.13 | 160 passaram, 3 pulados |
+| Benchmark de 100 casos | igual ao da 0.8.0: Semgrep 89 de 89, só texto 86 de 89 |
+| 60 projetos reais em C#, RSA, ECDSA e ECDH | 128 de 137, contra 58 na 0.8.0. Depois de 2 correções feitas com base nesses projetos, 131 de 137 |
+| Achados que a 0.8.0 já trazia nesses projetos | nenhum perdido |
+| `ruff check .` e `mypy` | sem avisos e 0 erros |
+
 ## Versão 0.8.0, publicada em 29/12/2026
 
 | Conferência | Resultado |

@@ -2,6 +2,7 @@
 const { chromium } = require("playwright");
 const path = require("node:path");
 const linhas = [
+  ["60 projetos reais em C#: assinaturas RSA e curvas elípticas", 58, 128, 137, "0.8.0", "0.9.0"],
   ["60 projetos reais em C#: SHA-2 e AES", 3, 365, 366, "0.7.1", "0.8.0"],
   ["Python, exemplos do BF-CBOM", 7, 14, 14],
   ["Go, exemplos do BF-CBOM", 8, 14, 14],

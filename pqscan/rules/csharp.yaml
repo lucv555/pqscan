@@ -31,3 +31,18 @@ rules:
   - {id: CS028, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?Aes(?:Gcm|Ccm)\s*\(|\bAes(?:Gcm|Ccm)\s+\w+\s*=\s*new\s*\(', algorithm: AES, primitive: ae, confidence: alta}
   - {id: CS029, pattern: '\bSecurityAlgorithms\.Aes(128|192|256)(?:CbcHmacSha\d+|Gcm|KW|KeyWrap|Encryption)\b', algorithm: "AES-$1", primitive: ae, confidence: alta}
   - {id: CS030, pattern: '\bSHA(256|384|512)(?:Managed|CryptoServiceProvider|Cng)\s+\w+\s*=\s*new\s*\(', algorithm: "SHA-$1", primitive: hash, confidence: alta}
+  - {id: CS031, pattern: '\bSecurityAlgorithms\.Rsa(?:Sha(?:1|256|384|512)|SsaPssSha(?:256|384|512)|OAEP|OaepKeyWrap|PKCS1|V15KeyWrap)(?:Signature)?\b', algorithm: RSA, primitive: signature, confidence: alta}
+  - {id: CS032, pattern: '\bSecurityAlgorithms\.EcdsaSha(?:256|384|512)(?:Signature)?\b', algorithm: ECDSA, primitive: signature, confidence: alta}
+  - {id: CS033, pattern: '\bSecurityAlgorithms\.EcdhEs(?:A(?:128|192|256)kw)?\b|\bJweAlgorithm\.ECDH_ES\w*', algorithm: ECDH, primitive: key-agree, confidence: alta}
+  - {id: CS034, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?SigningCredentials\s*\([^;]*"((?:RS|PS|ES)(?:256|384|512))"', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: CS035, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?(?:RsaSecurityKey|RSACng|RSAOpenSsl|RsaKeyPairGenerator|RsaEngine|RsaDigestSigner|PssSigner|(?:RS|PS)(?:256|384|512|1024|2048|4096)Algorithm)\s*\(|\bRSA(?:CryptoServiceProvider|Cng)\s+\w+\s*=\s*new\s*\(', algorithm: RSA, primitive: signature, confidence: alta}
+  - {id: CS036, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?(?:ECDsaSecurityKey|ECDsaOpenSsl|ECDsaSigner|ES(?:256|384|512)Algorithm)\s*\(', algorithm: ECDSA, primitive: signature, confidence: alta}
+  - {id: CS037, pattern: '\b(?:JwsAlgorithm|RsaSigningAlgorithm|ECDsaSigningAlgorithm)\.((?:RS|PS|ES)(?:256|384|512))\b', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: CS038, pattern: '\bJweAlgorithm\.RSA(?:1_5|_OAEP(?:_\d+)?)\b|\bRSAEncryptionPadding\.(?:Pkcs1|OaepSHA\w+|CreateOaep)\b', algorithm: RSA, primitive: pke, confidence: alta}
+  - {id: CS039, pattern: '\.GetRSA(?:Private|Public)Key\s*\(', algorithm: RSA, primitive: signature, confidence: alta}
+  - {id: CS040, pattern: '\.GetECDsa(?:Private|Public)Key\s*\(', algorithm: ECDSA, primitive: signature, confidence: alta}
+  - {id: CS041, pattern: '\.AddDeveloperSigningCredential\s*\(|\.AddEphemeral(?:Signing|Encryption)Key\s*\(\s*\)|\.AddDevelopment(?:Signing|Encryption)Certificate\s*\(', algorithm: RSA, primitive: signature, confidence: alta}
+  - {id: CS042, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?(Ed25519|Ed448)(?:Signer|KeyPairGenerator)\s*\(', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: CS043, pattern: '\bSignerUtilities\.GetSigner\s*\(\s*"([\w-]+)"', algorithm: "$1", primitive: signature, confidence: alta}
+  - {id: CS044, pattern: '\bRSASignaturePadding\.(?:Pkcs1|Pss)\b|\bSignedXml\.XmlDsigRSASHA(?:1|256|384|512)Url\b', algorithm: RSA, primitive: signature, confidence: alta}
+  - {id: CS045, pattern: '(?:\b[Nn]ew\s+(?:[\w.]+\.)?SigningCredentials\s*\([^;]*"|\bJwsAlgorithm\.)(HS(?:256|384|512))\b', algorithm: "$1", primitive: mac, confidence: alta}

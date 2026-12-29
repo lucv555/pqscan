@@ -1,4 +1,4 @@
-"""AES, HMAC, PBKDF2 e hashes em Python e Go; HMAC e PBKDF2 em Java, JavaScript e C#. Nos dois motores."""
+"""AES, HMAC, PBKDF2 e hashes em Python e Go; HMAC e PBKDF2 em Java, JavaScript e C#; assinaturas em C#. Nos dois motores."""
 import pytest
 
 from pqscan import risk
@@ -141,6 +141,56 @@ CS = {
     "var hmacSha256 = Calcular(d);\nint pbkdf2 = 0;": set(),
     "// new HMACSHA256(k)\nint x = 1;": set(),
 }
+CS_ASSINATURA = {
+    # tokens de login (JWT): Microsoft.IdentityModel, JWT.Net, jose-jwt, IdentityServer e OpenIddict
+    "var c = new SigningCredentials(k, SecurityAlgorithms.RsaSha256);": {"RSA"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.RsaSha512Signature);": {"RSA"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.RsaSsaPssSha256);": {"RSA"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.EcdsaSha256);": {"ECDSA"},
+    "var c = new SigningCredentials(k, SecurityAlgorithms.EcdsaSha384Signature);": {"ECDSA"},
+    "var c = new SigningCredentials(k, Microsoft.IdentityModel.Tokens.SecurityAlgorithms.RsaSha256);": {"RSA"},
+    "var c = new EncryptingCredentials(k, SecurityAlgorithms.RsaOAEP, SecurityAlgorithms.Aes256CbcHmacSha512);": {"RSA", "AES-256"},
+    "var a = SecurityAlgorithms.RsaPKCS1;": {"RSA"},
+    "var a = SecurityAlgorithms.EcdhEsA256kw;": {"ECDH"},
+    "var c = new SigningCredentials(k, \"RS256\");": {"RSA"},
+    "var c = new SigningCredentials(k, \"ES256\");": {"ECDSA"},
+    "var c = new SigningCredentials(k, \"HS256\");": {"HMAC-SHA256"},
+    "var k = new RsaSecurityKey(p);": {"RSA"},
+    "var k = new ECDsaSecurityKey(e);": {"ECDSA"},
+    "var k = new RsaSecurityKey(p) { KeyId = i };": {"RSA"},
+    "var k = new ECDsaSecurityKey(e) { KeyId = i };": {"ECDSA"},
+    "var a = new RS256Algorithm(cert);": {"RSA"},
+    "var a = new ES256Algorithm(pub, priv);": {"ECDSA"},
+    "var t = JWT.Encode(p, k, JwsAlgorithm.RS256);": {"RSA"},
+    "var t = JWT.Encode(p, k, JwsAlgorithm.PS512);": {"RSA"},
+    "var t = JWT.Encode(p, k, JwsAlgorithm.ES384);": {"ECDSA"},
+    "var t = JWT.Encode(p, k, JwsAlgorithm.HS256);": {"HMAC-SHA256"},
+    "var t = JWT.Encode(p, k, JweAlgorithm.RSA_OAEP_256, e);": {"RSA"},
+    "var t = JWT.Encode(p, k, JweAlgorithm.ECDH_ES, e);": {"ECDH"},
+    "s.AddSigningCredential(k, IdentityServerConstants.RsaSigningAlgorithm.RS256);": {"RSA"},
+    "s.AddSigningCredential(k, IdentityServerConstants.ECDsaSigningAlgorithm.ES256);": {"ECDSA"},
+    "s.AddDeveloperSigningCredential();": {"RSA"},
+    "o.AddEphemeralSigningKey();": {"RSA"},
+    # chaves e assinaturas do .NET
+    "var r = new RSACng(2048);": {"RSA"},
+    "RSACryptoServiceProvider r = new(2048);": {"RSA"},
+    "var r = cert.GetRSAPrivateKey();": {"RSA"},
+    "var r = cert?.GetRSAPublicKey();": {"RSA"},
+    "var r = cert.GetECDsaPrivateKey();": {"ECDSA"},
+    "var a = chave.SignData(d, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);": {"RSA"},
+    "var a = chave.Encrypt(d, RSAEncryptionPadding.OaepSHA256);": {"RSA"},
+    "x.SignedInfo.SignatureMethod = SignedXml.XmlDsigRSASHA256Url;": {"RSA"},
+    # BouncyCastle
+    "var g = new RsaKeyPairGenerator();": {"RSA"},
+    "var g = new ECDsaSigner();": {"ECDSA"},
+    "var g = new Ed25519Signer();": {"Ed25519"},
+    "var g = SignerUtilities.GetSigner(\"SHA256withRSA\");": {"RSA", "SHA-256"},
+    # iscas
+    "// SecurityAlgorithms.RsaSha256\nint rsa = 0;": set(),
+    "var rsaSha256 = Montar(d);\nvar x = MinhasOpcoes.RsaSha256;": set(),
+    "var nome = \"RS256\";": set(),
+    "var p = new RsaSettings(d);\nvar e = Moeda.ES256;": set(),
+}
 SO_SEMGREP = {  # exigem entender os imports ou a chamada inteira
     "from hashlib import sha256\nh = sha256(d)": {"SHA-256"},
     "import hashlib as hl\nh = hl.sha256(d)": {"SHA-256"},
@@ -171,8 +221,8 @@ MOTORES = ["regex", pytest.param("semgrep", marks=pytest.mark.skipif(
 
 
 @pytest.mark.parametrize("motor", MOTORES)
-@pytest.mark.parametrize("ext,casos", [("py", PY), ("go", GO), ("java", JAVA), ("js", JS), ("ts", JS), ("cs", CS)])
-def test_encontra_criptografia_simetrica(tmp_path, motor, ext, casos):
+@pytest.mark.parametrize("ext,casos", [("py", PY), ("go", GO), ("java", JAVA), ("js", JS), ("ts", JS), ("cs", CS), ("cs", CS_ASSINATURA)])
+def test_encontra_criptografia(tmp_path, motor, ext, casos):
     esperado = {t: a for t, a in casos.items() if a is not None}
     if motor == "semgrep":
         esperado = {t: a or set() for t, a in casos.items()}
@@ -189,6 +239,14 @@ def test_semgrep_segue_constante_e_texto_nao_conta(tmp_path):
     casos = {'final String ALG = "HmacSHA256";\nMac m = Mac.getInstance(ALG);': {"HMAC-SHA256"},
              'String ajuda = "use Mac.getInstance(\\"HmacSHA256\\")";': set()}
     assert achados(tmp_path, casos, "java", "semgrep") == casos
+
+
+@pytest.mark.parametrize("motor", MOTORES)
+def test_chamadas_em_cadeia_apontam_a_linha_certa(tmp_path, motor):
+    (tmp_path / "a.cs").write_text(MOLDE["cs"] % "servicos\n  .AddDevelopmentEncryptionCertificate()\n"
+                                   "  .AddDevelopmentSigningCertificate();\nvar r = cert\n  .GetRSAPrivateKey();", encoding="utf-8")
+    linhas = [f.location.rsplit(":", 1)[1] for f in code.scan(tmp_path, motor=motor)]
+    assert sorted(linhas) == ["6", "7", "9"]
 
 
 def test_uso_seguro_nao_baixa_a_nota(tmp_path):

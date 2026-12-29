@@ -142,63 +142,123 @@ AES e PBKDF2	Go	database64128/swgp-go	fe9047a44a4a3a3fc9541afa81b9622007384637
 115 projetos	C#	DavidVeksler/CryptAByte	6eccb205a83012f613ac6ed6d9af37ec69b585f9
 115 projetos	C#	stephenhaunts/SafePad	3054df9aead438ab76ff849afe40d12cd29c2fd4
 115 projetos	C#	varunbr/ShoppingCart	8d273200272b82235836ae34df3d17447b375a59
-60 projetos	C#	AMEST/Heimdallr	1c3d15e30c4bbf64af92616b7f4fd87113c933d6
-60 projetos	C#	ToofDerling/CbzMage	89843888227606ba91e46615312b68f795d21898
-60 projetos	C#	uruk-project/Jwt	516d0df93bc554793f68c23b171ae0b4338ea5f9
-60 projetos	C#	TinyPlay/PixelSecurityToolkit	f6ea06e12490854b7635f1e8f86da5bbe13989ee
-60 projetos	C#	Paol0B/Argon2Sharp	d38607e825cd0513b5e1d89d38e92623e112d948
-60 projetos	C#	NoMoreFood/Crypture	086d77da9f820ed796b8ef1af539bd23439acfac
-60 projetos	C#	AlphaDelta/DUMB	c2be3f28655bcf61b7af54ff29b6b04e35063c9b
-60 projetos	C#	stulzq/RSAExtensions	8fc5b12876c2a6ce6dc81dbee11bb57c810969ce
-60 projetos	C#	stanac/EasyCrypto	78519edb3e8a99b47538965f00b566939c32ab15
-60 projetos	C#	63BeetleSmurf/PinnyNotes	fa7a9913053ba6e30b40d0620768d566740dc365
-60 projetos	C#	capkz/bw-picker	d145fc0cf173bb2a46c0cb0a27bd398d1e2a0985
-60 projetos	C#	Piotr-Kniaz/ESLockDecryptor	ec9b1564bd1441d061890fbf072f7b4485923e66
-60 projetos	C#	abeusher/timehash	bcdb3feedb0bdf99e488ce198c6532da63628469
-60 projetos	C#	secure-remote-password/srp.net	176098e90501659990b12e8ac086018d47f23ccb
-60 projetos	C#	RobThree/TwoFactorAuth.Net	d349c7f341127035b9c75d6ee6b0f1c2c81ec872
-60 projetos	C#	k8gege/PortTran	62739cd34161bbd9b00e834f6fb1cdc4d4dc89a9
-60 projetos	C#	Eppie-io/Eppie-CLI	4e43dd34f70324ccb32a47c2bb371839bebda8ca
-60 projetos	C#	Bukk94/CoubDownloader	24ad8d584458e5f683330b6858e60a8596e51b1d
-60 projetos	C#	christianspecht/scm-backup	5cdf91f8a728bc918a1738639cc95c4f4fa16399
-60 projetos	C#	spronkets/OpenCDN	5fa8b580466b9f7e665893cbff81d79ad87d0bf3
-60 projetos	C#	Pkcs11Interop/Pkcs11Interop.X509Store	7fb0545a21b3509068b6ed1ded27dae8db20fd33
-60 projetos	C#	mukaschultze/unity-zip-backup	71934bc2a3aeca336c4b3ac9dfca2c22c9cccd34
-60 projetos	C#	builtbybel/Appcopier	26e95b69308b5e05dc7a95be8d67e14705de805f
-60 projetos	C#	skills/secure-repository-supply-chain	d798165207ecfae7d83f0fff536a50dd239b1b42
-60 projetos	C#	baking-bad/netezos	ce09abdd366f8ffbaac7eb3907061028685394d8
-60 projetos	C#	mheyman/Isopoh.Cryptography.Argon2	cfcec8465ae181c6dfd209c3661896e53eff19ad
-60 projetos	C#	Semperis/GoldenDMSA	7d1cc2df4f1f0747a1d59de2d5a0a8fc62a505cb
-60 projetos	C#	alecgn/crypthash-net	044d578d21bb313ad194e6e8318144c0a9d60693
-60 projetos	C#	mustakimali/just-an-email	933eb74da275aed798dcc9119b19daaf854e302d
-60 projetos	C#	zeyadetman/Computer-Security-algorithms	e3aa133bdd5ef709acfdc8a9dfb1f17163e4b572
-60 projetos	C#	novotnyllc/RSAKeyVaultProvider	5efbad9ad737c6daaac5e03a558a4fd3da2148cb
-60 projetos	C#	gigi81/elastico	afd9ca342bc126b94aee5e0d7505d0d03d1932b2
-60 projetos	C#	nickbabcock/Farmhash.Sharp	ad4e7ecf94f766ebc1924298bc57521e863657c2
-60 projetos	C#	KBT096/windows-secure-toolkit	7eddd9dcc1a41824b6caeb090d8046ddd7bf4e78
-60 projetos	C#	bvdcode/cotton	5b57d595d9fb3152bee28e0d3650d2fb98131eda
-60 projetos	C#	AlphaDelta/Secure-Desktop	905a05d25951abdf562ef9394415f750df8976ec
-60 projetos	C#	bitbrute/evillimiter-windows	3006a37c3b90d4510afd67a42ed85150eca527bb
-60 projetos	C#	Azure-Samples/cloud-design-patterns	67704230a03a743f5ae3c4a339c715805d26e4eb
-60 projetos	C#	hellzerg/lain	6a657e716c601d9f1482532d85721689f8468049
-60 projetos	C#	POW-Software/ByteSync	4e5d99a4a7bb33f51684bf3e04123b915e2c8bd5
-60 projetos	C#	13xforever/psn-pkg-validator	1b453738261a19aae21a673b0bee900d0ab81155
-60 projetos	C#	damian-krychowski/plikshare	ce35dd0da57d0a63ed5f60724b2d57fcf9f94a9e
-60 projetos	C#	mihirdilip/aspnetcore-authentication-apikey	3635a6a810edafa9516b63067d7529de37502a4c
-60 projetos	C#	drJhonatan00/BackAuto	cae3f03be34fb42db5fe467dc232ecfe523a2220
-60 projetos	C#	Saeros-Security/Saeros	f00c577b32853cc8a4cc7dd12ee9230e981df41b
-60 projetos	C#	tmk907/MyTikTokBackup	8c180699dce9d3f7c0930bc906297e8c37d528b5
-60 projetos	C#	nagilum/cryptocsharp	9ea719e8ad9a5c7b4911ab7c69a2e13dae98f5ea
-60 projetos	C#	veler/PaZword	f7e6aa9b6ef204694eda3189a44ac0f6c600dba9
-60 projetos	C#	JellyPlugins/jellyfin-helper	14d4aabd48c5b077049fb6b0760353f308a756ec
-60 projetos	C#	Stratus-Security/Subdominator	9f9dfa0383de9ca786a118b8a01d3570cfe5bbd0
-60 projetos	C#	hasderhi/LANFileShare	be4f14982d66213dd61b602847504ec3cc89401e
-60 projetos	C#	BcryptNet/bcrypt.net	944f620c467527e4ec2b76ce3ddf2f9c2b32da98
-60 projetos	C#	mark-s/QnapBackupDecryptor	624f25100b7ca6702eb531ad482e00d5c2d07968
-60 projetos	C#	tobyash86/WebGoat.NET	df29d6f094220b53f7a38b08a184eabce3efc6d0
-60 projetos	C#	fullstackproltd/AspNetCoreSpa	e98a1494686e87b384a1d1b868af80f6dd2bd7df
-60 projetos	C#	mihirdilip/aspnetcore-authentication-basic	0107cf625a82b38a299d820b79e71f5d004cf3be
-60 projetos	C#	Wirmaple73/PZSaveManager	f0966d8deb99dcbcace98f77dfa530043ea6f57d
-60 projetos	C#	Erdemstar/VulnerableApp4APISecurity	2cc569520b36a73654c92aaaf8d7443138f57151
-60 projetos	C#	builtbybel/xd-AntiSpy	22496d690ff336d443ac598bb3872ca250548cc7
-60 projetos	C#	ZL154/JellyfinSecurity	8c4ab27c4eddd7d820470a0db6af2b27e2683f15
+60 projetos, SHA-2 e AES	C#	AMEST/Heimdallr	1c3d15e30c4bbf64af92616b7f4fd87113c933d6
+60 projetos, SHA-2 e AES	C#	ToofDerling/CbzMage	89843888227606ba91e46615312b68f795d21898
+60 projetos, SHA-2 e AES	C#	uruk-project/Jwt	516d0df93bc554793f68c23b171ae0b4338ea5f9
+60 projetos, SHA-2 e AES	C#	TinyPlay/PixelSecurityToolkit	f6ea06e12490854b7635f1e8f86da5bbe13989ee
+60 projetos, SHA-2 e AES	C#	Paol0B/Argon2Sharp	d38607e825cd0513b5e1d89d38e92623e112d948
+60 projetos, SHA-2 e AES	C#	NoMoreFood/Crypture	086d77da9f820ed796b8ef1af539bd23439acfac
+60 projetos, SHA-2 e AES	C#	AlphaDelta/DUMB	c2be3f28655bcf61b7af54ff29b6b04e35063c9b
+60 projetos, SHA-2 e AES	C#	stulzq/RSAExtensions	8fc5b12876c2a6ce6dc81dbee11bb57c810969ce
+60 projetos, SHA-2 e AES	C#	stanac/EasyCrypto	78519edb3e8a99b47538965f00b566939c32ab15
+60 projetos, SHA-2 e AES	C#	63BeetleSmurf/PinnyNotes	fa7a9913053ba6e30b40d0620768d566740dc365
+60 projetos, SHA-2 e AES	C#	capkz/bw-picker	d145fc0cf173bb2a46c0cb0a27bd398d1e2a0985
+60 projetos, SHA-2 e AES	C#	Piotr-Kniaz/ESLockDecryptor	ec9b1564bd1441d061890fbf072f7b4485923e66
+60 projetos, SHA-2 e AES	C#	abeusher/timehash	bcdb3feedb0bdf99e488ce198c6532da63628469
+60 projetos, SHA-2 e AES	C#	secure-remote-password/srp.net	176098e90501659990b12e8ac086018d47f23ccb
+60 projetos, SHA-2 e AES	C#	RobThree/TwoFactorAuth.Net	d349c7f341127035b9c75d6ee6b0f1c2c81ec872
+60 projetos, SHA-2 e AES	C#	k8gege/PortTran	62739cd34161bbd9b00e834f6fb1cdc4d4dc89a9
+60 projetos, SHA-2 e AES	C#	Eppie-io/Eppie-CLI	4e43dd34f70324ccb32a47c2bb371839bebda8ca
+60 projetos, SHA-2 e AES	C#	Bukk94/CoubDownloader	24ad8d584458e5f683330b6858e60a8596e51b1d
+60 projetos, SHA-2 e AES	C#	christianspecht/scm-backup	5cdf91f8a728bc918a1738639cc95c4f4fa16399
+60 projetos, SHA-2 e AES	C#	spronkets/OpenCDN	5fa8b580466b9f7e665893cbff81d79ad87d0bf3
+60 projetos, SHA-2 e AES	C#	Pkcs11Interop/Pkcs11Interop.X509Store	7fb0545a21b3509068b6ed1ded27dae8db20fd33
+60 projetos, SHA-2 e AES	C#	mukaschultze/unity-zip-backup	71934bc2a3aeca336c4b3ac9dfca2c22c9cccd34
+60 projetos, SHA-2 e AES	C#	builtbybel/Appcopier	26e95b69308b5e05dc7a95be8d67e14705de805f
+60 projetos, SHA-2 e AES	C#	skills/secure-repository-supply-chain	d798165207ecfae7d83f0fff536a50dd239b1b42
+60 projetos, SHA-2 e AES	C#	baking-bad/netezos	ce09abdd366f8ffbaac7eb3907061028685394d8
+60 projetos, SHA-2 e AES	C#	mheyman/Isopoh.Cryptography.Argon2	cfcec8465ae181c6dfd209c3661896e53eff19ad
+60 projetos, SHA-2 e AES	C#	Semperis/GoldenDMSA	7d1cc2df4f1f0747a1d59de2d5a0a8fc62a505cb
+60 projetos, SHA-2 e AES	C#	alecgn/crypthash-net	044d578d21bb313ad194e6e8318144c0a9d60693
+60 projetos, SHA-2 e AES	C#	mustakimali/just-an-email	933eb74da275aed798dcc9119b19daaf854e302d
+60 projetos, SHA-2 e AES	C#	zeyadetman/Computer-Security-algorithms	e3aa133bdd5ef709acfdc8a9dfb1f17163e4b572
+60 projetos, SHA-2 e AES	C#	novotnyllc/RSAKeyVaultProvider	5efbad9ad737c6daaac5e03a558a4fd3da2148cb
+60 projetos, SHA-2 e AES	C#	gigi81/elastico	afd9ca342bc126b94aee5e0d7505d0d03d1932b2
+60 projetos, SHA-2 e AES	C#	nickbabcock/Farmhash.Sharp	ad4e7ecf94f766ebc1924298bc57521e863657c2
+60 projetos, SHA-2 e AES	C#	KBT096/windows-secure-toolkit	7eddd9dcc1a41824b6caeb090d8046ddd7bf4e78
+60 projetos, SHA-2 e AES	C#	bvdcode/cotton	5b57d595d9fb3152bee28e0d3650d2fb98131eda
+60 projetos, SHA-2 e AES	C#	AlphaDelta/Secure-Desktop	905a05d25951abdf562ef9394415f750df8976ec
+60 projetos, SHA-2 e AES	C#	bitbrute/evillimiter-windows	3006a37c3b90d4510afd67a42ed85150eca527bb
+60 projetos, SHA-2 e AES	C#	Azure-Samples/cloud-design-patterns	67704230a03a743f5ae3c4a339c715805d26e4eb
+60 projetos, SHA-2 e AES	C#	hellzerg/lain	6a657e716c601d9f1482532d85721689f8468049
+60 projetos, SHA-2 e AES	C#	POW-Software/ByteSync	4e5d99a4a7bb33f51684bf3e04123b915e2c8bd5
+60 projetos, SHA-2 e AES	C#	13xforever/psn-pkg-validator	1b453738261a19aae21a673b0bee900d0ab81155
+60 projetos, SHA-2 e AES	C#	damian-krychowski/plikshare	ce35dd0da57d0a63ed5f60724b2d57fcf9f94a9e
+60 projetos, SHA-2 e AES	C#	mihirdilip/aspnetcore-authentication-apikey	3635a6a810edafa9516b63067d7529de37502a4c
+60 projetos, SHA-2 e AES	C#	drJhonatan00/BackAuto	cae3f03be34fb42db5fe467dc232ecfe523a2220
+60 projetos, SHA-2 e AES	C#	Saeros-Security/Saeros	f00c577b32853cc8a4cc7dd12ee9230e981df41b
+60 projetos, SHA-2 e AES	C#	tmk907/MyTikTokBackup	8c180699dce9d3f7c0930bc906297e8c37d528b5
+60 projetos, SHA-2 e AES	C#	nagilum/cryptocsharp	9ea719e8ad9a5c7b4911ab7c69a2e13dae98f5ea
+60 projetos, SHA-2 e AES	C#	veler/PaZword	f7e6aa9b6ef204694eda3189a44ac0f6c600dba9
+60 projetos, SHA-2 e AES	C#	JellyPlugins/jellyfin-helper	14d4aabd48c5b077049fb6b0760353f308a756ec
+60 projetos, SHA-2 e AES	C#	Stratus-Security/Subdominator	9f9dfa0383de9ca786a118b8a01d3570cfe5bbd0
+60 projetos, SHA-2 e AES	C#	hasderhi/LANFileShare	be4f14982d66213dd61b602847504ec3cc89401e
+60 projetos, SHA-2 e AES	C#	BcryptNet/bcrypt.net	944f620c467527e4ec2b76ce3ddf2f9c2b32da98
+60 projetos, SHA-2 e AES	C#	mark-s/QnapBackupDecryptor	624f25100b7ca6702eb531ad482e00d5c2d07968
+60 projetos, SHA-2 e AES	C#	tobyash86/WebGoat.NET	df29d6f094220b53f7a38b08a184eabce3efc6d0
+60 projetos, SHA-2 e AES	C#	fullstackproltd/AspNetCoreSpa	e98a1494686e87b384a1d1b868af80f6dd2bd7df
+60 projetos, SHA-2 e AES	C#	mihirdilip/aspnetcore-authentication-basic	0107cf625a82b38a299d820b79e71f5d004cf3be
+60 projetos, SHA-2 e AES	C#	Wirmaple73/PZSaveManager	f0966d8deb99dcbcace98f77dfa530043ea6f57d
+60 projetos, SHA-2 e AES	C#	Erdemstar/VulnerableApp4APISecurity	2cc569520b36a73654c92aaaf8d7443138f57151
+60 projetos, SHA-2 e AES	C#	builtbybel/xd-AntiSpy	22496d690ff336d443ac598bb3872ca250548cc7
+60 projetos, SHA-2 e AES	C#	ZL154/JellyfinSecurity	8c4ab27c4eddd7d820470a0db6af2b27e2683f15
+60 projetos, assinaturas	C#	MicroservicesBuildingBlocks/BuildingBlocks	950753a1155a6affb2dd8bdc7fafdd5db87b438a
+60 projetos, assinaturas	C#	mo-esmp/Dynamic-Authorization	a753183810aefcaa7856319c3efe0a8494b2d8f8
+60 projetos, assinaturas	C#	jkmu/Saml2.Authentication.Core	23b6dc9b32d8e7f147236af337c904ad0441e1e1
+60 projetos, assinaturas	C#	martincostello/SignInWithAppleSample	082d8d02bdd9b484463f76340a7c6901b6b2e204
+60 projetos, assinaturas	C#	AnkitSharma-007/ASPCore.Two-Factor-Authentication	07e76f0a7976135a57c6354b674de7bfab6eec69
+60 projetos, assinaturas	C#	Longfld/ASPNETcoreAngularJWT	4591f70c36139f06d3dd86300a1650dc840c49f4
+60 projetos, assinaturas	C#	MohammadYounes/OWIN-MixedAuth	7e6ce46a14be1d157e70d5a6e6bcba2f28b0ed17
+60 projetos, assinaturas	C#	hexxone/TeleJelly	93e6d7aefaf27d5bda0fbab94cb4c4de01fc9c58
+60 projetos, assinaturas	C#	elringus/unity-google-drive	ac3f7da2013c99d95104fff272708d26c0cce4ac
+60 projetos, assinaturas	C#	quicksln/LiteDB.Identity	c912e0b1930a39265176b7e3f84ddeccb2bf973e
+60 projetos, assinaturas	C#	akunzai/GSS.Authentication.CAS	e06fc0b4f2828ef4ab50702d7987cfe65cc72420
+60 projetos, assinaturas	C#	mini-software/MiniAuth	6c71a46027979827b59694ee995201cdf375453a
+60 projetos, assinaturas	C#	damienbod/azureb2c-fed-microsoft-entra-id	e508a40c42f3773bdff7e478cf24749590545a36
+60 projetos, assinaturas	C#	descope/descope-dotnet	be80fceb7ab61a89336f375cdd921e2078f79dde
+60 projetos, assinaturas	C#	yogyogi/IdentityServer-with-ASP.NET-Core-Identity-and-MongoDB-as-Database	76200ffd399aacf50eff6c6b77c6939fd849bc98
+60 projetos, assinaturas	C#	yuefengkai/Brook.Totp	ba4d9ea51f51a763a339996a71bfc4b5b97922dd
+60 projetos, assinaturas	C#	Toemsel/Network	cc99b4b5c518e973aaddff609e0444739596e6c6
+60 projetos, assinaturas	C#	damienbod/bff-aspnetcore-oidc-vuejs	980929849dd26d45a634e95e973af641c91261d7
+60 projetos, assinaturas	C#	NetDevPack/Security.Identity	c3a8391a67569f60514c6920125f691eab7a6ccf
+60 projetos, assinaturas	C#	auth0-samples/auth0-aspnet-owin-webapi-samples	bd0ddf97b2fec4561c3cbec7793aa1ee803bb4df
+60 projetos, assinaturas	C#	damienbod/OAuthGrantExchangeOidcDownstreamApi	d31d847875c1ec3673900af86d76b5d18db8cb4d
+60 projetos, assinaturas	C#	damienbod/AspNetCoreTenantSelect	53fce3b94c37863b85f9a7d529f49064f15e3dbe
+60 projetos, assinaturas	C#	damienbod/AspNetCoreCertificateAuth	bbd31bcf6f33b824904de8e5144094858e32e5ea
+60 projetos, assinaturas	C#	dominic-beger/nUpdate	0fdb26b2138aae51d12bedf7167f7b599e04ed91
+60 projetos, assinaturas	C#	NetDevPack/Security.Jwt	92af15c7c1aa4e02d366c2d7190b893e214740dc
+60 projetos, assinaturas	C#	miladashrafi/Blazor-Server-JWT-Identity-LDAP-Sample	562a43fc50ad58e7cda6b3136f1b4a384da63967
+60 projetos, assinaturas	C#	moh-hassan/odata2poco	90b8f44392fb9563b0438354bbc001ef7d847e11
+60 projetos, assinaturas	C#	Aimeast/FxSsh	5e7006cda00aa3068a5210c78441a005d241247d
+60 projetos, assinaturas	C#	zkavtaskin/Multitenancy-Microservice-FederatedIdentity-Example	4bfd816872e032c5bcfc2c76ced5f197c01c13f0
+60 projetos, assinaturas	C#	miltador/AspNetCore.Identity.DynamoDB	865d8da38ac22cea36bb44ac0dfadf63aed2df6c
+60 projetos, assinaturas	C#	scottbrady91/ScottBrady91.AspNetCore.Identity.Argon2PasswordHasher	424ff8f517159737e5f5bcdb8e09baf357089aeb
+60 projetos, assinaturas	C#	cihatsolak/net7-ecommerce-microservice	96660e683988ef3099d1c229f5dc3215326e4ae6
+60 projetos, assinaturas	C#	Nordes/IdentityServer4.LdapExtension	f5abf18c5a88d2cc8a2d47909a4feada7bac980e
+60 projetos, assinaturas	C#	emoacht/HelloSwitcher	b4ba5c258101db8cc349126c622510e365108353
+60 projetos, assinaturas	C#	TheSweMaster/OnlinePizzaWebShop	6dd7983883d3075ebbf18bd24bda8bd303887461
+60 projetos, assinaturas	C#	dotnetfan/FluentSpotifyApi	beffae41f189ccbb36d9b034156b4113643e86ae
+60 projetos, assinaturas	C#	itbackyard/CryptoNet	b6e938416a2321406f401b01bb739719d68c41eb
+60 projetos, assinaturas	C#	damienbod/TeamsAdminUI	f54107b6fe9ce4478937d1379a477d83a9f17ddf
+60 projetos, assinaturas	C#	HoussemDellai/CheapIdeas	b4d69e384c95a4f33fbd3c0f793b25b096c7b9d1
+60 projetos, assinaturas	C#	antiduh/nsspi	3a7629fadabe47557bb4d25b68ecd21f4ccaac35
+60 projetos, assinaturas	C#	pmorelli92/Orleans.Tournament	49257cc9207f8122bddfb9618e1ae6a35d313ec7
+60 projetos, assinaturas	C#	mmacneil/AngularASPNETCoreOAuth	8951af5ef78bcf6fbc6751b62da03dbd0d413bdc
+60 projetos, assinaturas	C#	thangchung/ShoppingCartDemo	12e227d115274a4407eef12ec6d542fec15aec32
+60 projetos, assinaturas	C#	dotnet/Kerberos.NET	a5aeffbdd9045850e6cbfbe5d1ca541533bf68fa
+60 projetos, assinaturas	C#	simple-acme/simple-acme	2f28629843fbb8c2512ecf8d7a9a8c6f1d8411c6
+60 projetos, assinaturas	C#	marcominerva/TwoFactorAuthenticationSample	e41a46eaf65b5b6aebccc27eadff0c9dba989011
+60 projetos, assinaturas	C#	fschick/Keycloak.ASPNet.Angular	0dbd98f0142cbb458ffcae6b01fda2fa5728f4e4
+60 projetos, assinaturas	C#	damienbod/SeparatingApisPerSecurityLevel	f8902e351a0c5e6ea00c877bf72f3a3eb85c50eb
+60 projetos, assinaturas	C#	pwoltschk/PragmaticCleanArchitecture	d0fb6e70cf82a852b0418b113ef7f2bcd43a6c23
+60 projetos, assinaturas	C#	feriel214/ASP.NET-Core-CleanArchitecture-CQRS-Identity	d141d919382e186d71f2e93708d2448646308b66
+60 projetos, assinaturas	C#	byo-software/steam-openid-connect-provider	4f4d9241f06a673729edc31027d285be9f05a129
+60 projetos, assinaturas	C#	Amine-Smahi/Jetweet	b4e5d72a3ecfa3abafa9dbc447b7ae4d20620ad7
+60 projetos, assinaturas	C#	scottbrady91/IdentityServer4-Swagger-Integration	9c07982c74ae7081bd6700bc72c857f43ed71ec8
+60 projetos, assinaturas	C#	CodeBeamOrg/UltimateAuth	cb414701636eec7d5fa980cf20b3162e1f0a1b7c
+60 projetos, assinaturas	C#	ArcherTrister/LeXun.Security.OAuth	b8fa86ffb50f853eb713753f6211185f2c57a73e
+60 projetos, assinaturas	C#	abdullokhonz/Bookkeeping	82fb2b93facfed093032c7d8b49ba0e140c3f1c7
+60 projetos, assinaturas	C#	rd003/MovieStoreMvc	1df7456cfe0ca1b5935e3a446f8eb73406835ca0
+60 projetos, assinaturas	C#	Sleepw4lker/TameMyCerts	55b3396d5f8f6e215af5e0152b98c9a76cc155bf
+60 projetos, assinaturas	C#	its-kaktos/Kaktos.UserImmediateActions	a21bec570c3f46f345eb326662951bc3b18e92f0
+60 projetos, assinaturas	C#	damienbod/AspNetCoreMvcAngular	40d99fd9bc7e6c5ef0dc1d51ce539dd684d70fa7

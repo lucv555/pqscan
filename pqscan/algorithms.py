@@ -135,6 +135,7 @@ _ALIASES: list[tuple[str, str]] = [
     (r"^(EC|ECC|ELLIPTIC|ELLIPTICCURVE|SECP\d+[RK]1|PRIME256V1|P-?(256|384|521))$", "EC"),
     (r"^(ED25519|SSH-ED25519)$", "Ed25519"),
     (r"^ED448$", "Ed448"),
+    (r"^ED(25519|448)(SIGNER|KEYPAIRGENERATOR)$", "Ed{1}"),  # BouncyCastle
     (r"^X25519$", "X25519"),
     (r"^X448$", "X448"),
     (r"^(DSA|SSH-DSS)$", "DSA"),
