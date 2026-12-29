@@ -19,3 +19,15 @@ rules:
   - {id: CS016, pattern: '\bSecurityAlgorithms\.HmacSha(256|384|512)(?:Signature)?\b', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
   - {id: CS017, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?(?:Rfc2898DeriveBytes|Pkcs5S2ParametersGenerator)\s*\(|\b(?:Rfc2898DeriveBytes|KeyDerivation)\.Pbkdf2\s*\(', algorithm: "PBKDF2", primitive: kdf, confidence: alta}
   - {id: CS018, pattern: '\bHMAC(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)\s+\w+\s*=\s*new\s*\(', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: CS019, pattern: '\b(SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)\.(?:Create|HashData|HashDataAsync|TryHashData)\s*\(', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: CS020, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?S[Hh][Aa](224|256|384|512)(?:Managed|CryptoServiceProvider|Cng|Digest)\b', algorithm: "SHA-$1", primitive: hash, confidence: alta}
+  - {id: CS021, pattern: '\bIncrementalHash\.CreateHash\s*\(\s*(?:[\w.]+\.)?HashAlgorithmName\.(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)\b', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: CS022, pattern: '\bIncrementalHash\.CreateHMAC\s*\(\s*(?:[\w.]+\.)?HashAlgorithmName\.(MD5|SHA1|SHA256|SHA384|SHA512|SHA3_256|SHA3_384|SHA3_512)\b', algorithm: "HMAC-$1", primitive: mac, confidence: alta}
+  - {id: CS023, pattern: '\b(?:HashAlgorithm\.Create|CryptoConfig\.CreateFromName)\s*\(\s*"(?:System\.Security\.Cryptography\.)?(MD5|SHA1|SHA|SHA-?256|SHA-?384|SHA-?512)"', algorithm: "$1", primitive: hash, confidence: alta}
+  - {id: CS024, pattern: '\b(?:KeyedHashAlgorithm\.Create|HMAC\.Create|CryptoConfig\.CreateFromName)\s*\(\s*"(?:System\.Security\.Cryptography\.)?(HMAC(?:MD5|SHA1|SHA256|SHA384|SHA512))"', algorithm: "$1", primitive: mac, confidence: alta}
+  - {id: CS025, pattern: '\b(?:SymmetricAlgorithm\.Create|CryptoConfig\.CreateFromName)\s*\(\s*"(?:System\.Security\.Cryptography\.)?(AES|Aes|Rijndael|DES|3DES|TripleDES|RC2)"', algorithm: "$1", primitive: block-cipher, confidence: alta}
+  - {id: CS026, pattern: '\b[Nn]ew\s+HMACSHA(256|384|512)Algorithm\s*\(', algorithm: "HMAC-SHA$1", primitive: mac, confidence: alta}
+  - {id: CS027, pattern: '\b(?:Aes|Rijndael)\.Create\s*\(|\b[Nn]ew\s+(?:[\w.]+\.)?(?:Aes(?:Managed|CryptoServiceProvider|Cng|Engine|FastEngine|LightEngine)|Rijndael(?:Managed|Engine))\b|\b(?:Aes(?:Managed|CryptoServiceProvider|Cng)|RijndaelManaged)\s+\w+\s*=\s*new\s*\(', algorithm: AES, primitive: block-cipher, confidence: alta}
+  - {id: CS028, pattern: '\b[Nn]ew\s+(?:[\w.]+\.)?Aes(?:Gcm|Ccm)\s*\(|\bAes(?:Gcm|Ccm)\s+\w+\s*=\s*new\s*\(', algorithm: AES, primitive: ae, confidence: alta}
+  - {id: CS029, pattern: '\bSecurityAlgorithms\.Aes(128|192|256)(?:CbcHmacSha\d+|Gcm|KW|KeyWrap|Encryption)\b', algorithm: "AES-$1", primitive: ae, confidence: alta}
+  - {id: CS030, pattern: '\bSHA(256|384|512)(?:Managed|CryptoServiceProvider|Cng)\s+\w+\s*=\s*new\s*\(', algorithm: "SHA-$1", primitive: hash, confidence: alta}

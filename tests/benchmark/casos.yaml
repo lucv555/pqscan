@@ -100,4 +100,4 @@
 - {id: 97, lang: cs, esperado: [TLS 1.1], codigo: "var p = SslProtocols.Tls11;"}
 - {id: 98, lang: cs, esperado: [ML-KEM], codigo: "using var k = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);"}
 - {id: 99, lang: cs, esperado: [], dificil: true, codigo: "var dica = \"MD5.Create() não deve ser usado\";"}
-- {id: 100, lang: cs, esperado: [], codigo: "using var s = SHA512.Create();\n// MD5.Create()"}
+- {id: 100, lang: cs, esperado: [SHA-512], codigo: "using var s = SHA512.Create();\n// MD5.Create()"}
