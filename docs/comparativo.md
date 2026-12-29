@@ -1,10 +1,39 @@
 # Comparação com outras ferramentas de CBOM
 
-Há duas medições aqui. A primeira, de 24/12/2026, comparou o pqscan 0.5.0 com outras ferramentas, sem nenhum ajuste. Ela mostrou que o pqscan achava toda a criptografia vulnerável dos exemplos, mas deixava passar AES, HMAC, PBKDF2 e hashes em Python e Go, e HMAC e PBKDF2 em Java. A segunda, de 28/12/2026, mede a versão 0.7.0, que ganhou regras para isso.
+Há três medições aqui. A primeira, de 24/12/2026, comparou o pqscan 0.5.0 com outras ferramentas, sem nenhum ajuste. Ela mostrou que o pqscan achava toda a criptografia vulnerável dos exemplos, mas deixava passar AES, HMAC, PBKDF2 e hashes em Python e Go, e HMAC e PBKDF2 em Java. A segunda, de 28/12/2026, mede a versão 0.7.0, que ganhou regras para isso. A terceira, de 29/12/2026, mede a 0.8.0, que passou a encontrar SHA-2, SHA-3 e AES em C#.
 
-![Barras comparando as versões 0.6.0 e 0.7.0: Python de 7 para 14 de 14, Go de 8 para 14 de 14, Java de 12 para 14 de 14, 24 projetos reais em Python e Go de 49 para 152 de 158, AES e PBKDF2 em 4 projetos reais de 0 para 19 de 19, HMAC e PBKDF2 em 115 projetos reais em Java, JavaScript e C# de 2 para 70 de 80](img/cobertura.png)
+![Barras de antes e depois. Da 0.7.1 para a 0.8.0: SHA-2 e AES em 60 projetos reais em C#, de 3 para 365 de 366. Da 0.6.0 para a 0.7.0: Python de 7 para 14 de 14, Go de 8 para 14 de 14, Java de 12 para 14 de 14, 24 projetos reais em Python e Go de 49 para 152 de 158, AES e PBKDF2 em 4 projetos reais de 0 para 19 de 19, HMAC e PBKDF2 em 115 projetos reais em Java, JavaScript e C# de 2 para 70 de 80](img/cobertura.png)
 
-## Depois da melhoria (0.7.0)
+## SHA-2, SHA-3 e AES em C# (0.8.0)
+
+SHA-256 é uma impressão digital de um arquivo ou texto: serve para saber se algo mudou. AES é a cifra que tranca dados com uma chave. São os dois usos de criptografia mais comuns em C#, e até a 0.7.1 o pqscan só via o AES no modo ECB, que é inseguro.
+
+| 60 projetos reais em C# | 0.7.1 | 0.8.0 |
+|---|---|---|
+| SHA-256 | 0 | 247 |
+| AES | 0 | 78 |
+| SHA-384 | 0 | 20 |
+| SHA-512 | 0 | 17 |
+| AES em modo ECB | 3 | 3 |
+| **Total de chamadas diretas encontradas, de 366** | **3** | **365** |
+
+1. Os 60 projetos vieram de buscas no GitHub pelos temas `cryptography`, `security`, `password-manager`, `hashing`, `backup` e `file-sharing`, com mais de 20 estrelas e menos de 20 MB. Nenhum tinha sido usado antes. A ordem veio de um cálculo sobre o nome. Os nomes e as versões exatas estão em [projetos-reais.tsv](../tests/benchmark/bf_cbom/projetos-reais.tsv).
+2. A lista foi fechada antes de escrever as regras. As regras foram gravadas (commit) antes de baixar o código e não mudaram depois.
+3. Dos 60 projetos, 33 citam SHA-2, SHA-3 ou AES, e 25 têm achados. Só os arquivos que citam esses termos foram analisados: 548 de 9.741.
+4. Os 362 achados novos foram lidos um a um. Todos são usos reais, muitos em código de teste. Nenhum baixa a nota. Dois projetos concentram 158 dos achados.
+5. Uma busca ampla por `sha256`, `aes` e parecidos procurou o que faltou. Os dois motores, Semgrep e texto, deram o mesmo resultado.
+
+**O que conta como chamada direta:** a linha que cria ou chama o algoritmo pela biblioteca do .NET, pela BouncyCastle ou pelo Windows. O caso que faltou é um AES aberto direto no Windows, com `BCryptOpenAlgorithmProvider`.
+
+**O que ficou fora da conta, e o pqscan não mostra como SHA-2 ou AES:**
+
+- 68 linhas em que o SHA-2 é só uma opção de outra função, como `rsa.SignData(dados, HashAlgorithmName.SHA256, ...)` ou `HKDF.DeriveKey(HashAlgorithmName.SHA256, ...)`;
+- classes de AES e SHA escritas pelo próprio projeto, sem usar uma biblioteca;
+- algoritmo escolhido por uma variável.
+
+Também apareceram 3 usos novos de HMAC-SHA256, 2 da JWT.Net e 1 de `IncrementalHash`, que a 0.7.0 não encontrava. SHA-3 não apareceu em nenhum projeto: a regra só foi testada com exemplos escritos para isso.
+
+## Python, Go, Java e JavaScript (0.7.0)
 
 | O que foi analisado | 0.6.0 | 0.7.0 |
 |---|---|---|
@@ -52,7 +81,7 @@ Os 68 achados novos foram lidos um a um. Todos são reais e nenhum baixa a nota:
 | C# | `CryptoConfig.CreateFromName(nome)`, com o nome recebido de outra função | 1 |
 | JavaScript | lista de algoritmos aceitos, escolhida pela configuração | 1 |
 
-Eles não foram corrigidos agora para o número continuar valendo: ajustar as regras a estes projetos exigiria medir em outros. Ficam fora da conta 9 trechos em C# com `Aes256CbcHmacSha512`, que é um modo de AES, e os tokens JWT criados sem dizer o algoritmo.
+Eles não foram corrigidos na 0.7.0 para o número continuar valendo: ajustar as regras a estes projetos exigiria medir em outros. Ficam fora da conta 9 trechos em C# com `Aes256CbcHmacSha512`, que é um modo de AES, e os tokens JWT criados sem dizer o algoritmo. A 0.8.0 passou a encontrar `HMACSHA256Algorithm`, `CreateHMAC` e `Aes256CbcHmacSha512`, mas o 70 de 80 continua sendo o número da 0.7.0.
 
 ### O que muda no uso
 
@@ -62,7 +91,7 @@ Em Python e Go, dos 103 achados novos, 2 são críticos (MD5 da biblioteca pycry
 
 A leitura dos achados foi feita por IA (Claude), sem uma segunda conferência. O motor de texto, usado sem o Semgrep, não entende `from hashlib import sha256` e deu 1 alarme falso, em um texto de ajuda. Nele, uma chamada quebrada em várias linhas aparece como "HMAC", sem o hash. Em Java, JavaScript e C#, ele encontrou 67 dos 80, sem alarme falso.
 
-Em C#, SHA-256 e AES (fora do modo ECB) ainda não têm regra. Em JavaScript e C#, o que foi medido é só HMAC e PBKDF2.
+Em C#, os tokens assinados com `SecurityAlgorithms.RsaSha256`, `EcdsaSha256` e parecidos ainda não têm regra. Em JavaScript, o que foi medido é só HMAC e PBKDF2.
 
 ## Comparação com outras ferramentas (0.5.0)
 

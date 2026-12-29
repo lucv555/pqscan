@@ -1,5 +1,11 @@
 # Mudanças
 
+## 0.8.0
+- Em C#, encontra SHA-256, SHA-384, SHA-512, SHA-3 e AES em qualquer modo, não só ECB. Em 60 projetos reais, passou de 3 para 365 usos encontrados, de 366 ([comparativo](docs/comparativo.md)).
+- Em C#, encontra também HMAC da biblioteca JWT.Net e de `IncrementalHash`, MD5 e SHA-1 em `IncrementalHash`, `HashAlgorithm.Create("...")`, `CryptoConfig.CreateFromName("...")` e `SymmetricAlgorithm.Create("...")`, com o nome escrito no código.
+- **Mudança de comportamento:** os relatórios de projetos em C# trazem mais linhas de risco baixo ou OK, que não baixam a nota. MD5, SHA-1, DES, 3DES, RC2 e AES-128 criados pelas chamadas acima baixam a nota quando aparecem.
+- Se você usa `--comparar-com` em um projeto com C#, gere a base de novo com a 0.8.0. Senão, o que passou a ser encontrado aparece como novo e pode bloquear o CI com `--falhar-em`.
+
 ## 0.7.1
 - **Correção:** com o Semgrep, que é o padrão, chamadas escritas com o nome completo e sem `import` não apareciam em Java, Kotlin e C#. Isso valia para todos os algoritmos, inclusive os críticos, por exemplo `javax.crypto.Cipher.getInstance("DES")` e `System.Security.Cryptography.MD5.Create()`. O motor de texto só falhava em `new System.Security.Cryptography...`. A falha existe desde a primeira versão pública.
 - Exemplos de CI e de instalação apontam para a `v0.7.0`.
