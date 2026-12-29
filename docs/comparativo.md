@@ -1,8 +1,37 @@
 # Comparação com outras ferramentas de CBOM
 
-Há três medições aqui. A primeira, de 24/12/2026, comparou o pqscan 0.5.0 com outras ferramentas, sem nenhum ajuste. Ela mostrou que o pqscan achava toda a criptografia vulnerável dos exemplos, mas deixava passar AES, HMAC, PBKDF2 e hashes em Python e Go, e HMAC e PBKDF2 em Java. A segunda, de 28/12/2026, mede a versão 0.7.0, que ganhou regras para isso. A terceira, de 29/12/2026, mede a 0.8.0, que passou a encontrar SHA-2, SHA-3 e AES em C#.
+Há quatro medições aqui. A primeira, de 24/12/2026, comparou o pqscan 0.5.0 com outras ferramentas, sem nenhum ajuste. Ela mostrou que o pqscan achava toda a criptografia vulnerável dos exemplos, mas deixava passar AES, HMAC, PBKDF2 e hashes em Python e Go, e HMAC e PBKDF2 em Java. A segunda, de 28/12/2026, mede a versão 0.7.0, que ganhou regras para isso. A terceira, de 29/12/2026, mede a 0.8.0, que passou a encontrar SHA-2, SHA-3 e AES em C#. A quarta, do mesmo dia, mede a 0.9.0, com as assinaturas RSA e de curvas elípticas em C#.
 
-![Barras de antes e depois. Da 0.7.1 para a 0.8.0: SHA-2 e AES em 60 projetos reais em C#, de 3 para 365 de 366. Da 0.6.0 para a 0.7.0: Python de 7 para 14 de 14, Go de 8 para 14 de 14, Java de 12 para 14 de 14, 24 projetos reais em Python e Go de 49 para 152 de 158, AES e PBKDF2 em 4 projetos reais de 0 para 19 de 19, HMAC e PBKDF2 em 115 projetos reais em Java, JavaScript e C# de 2 para 70 de 80](img/cobertura.png)
+![Barras de antes e depois. Da 0.8.0 para a 0.9.0: RSA e curvas elípticas em 60 projetos reais em C#, de 58 para 128 de 137. Da 0.7.1 para a 0.8.0: SHA-2 e AES em 60 projetos reais em C#, de 3 para 365 de 366. Da 0.6.0 para a 0.7.0: Python de 7 para 14 de 14, Go de 8 para 14 de 14, Java de 12 para 14 de 14, 24 projetos reais em Python e Go de 49 para 152 de 158, AES e PBKDF2 em 4 projetos reais de 0 para 19 de 19, HMAC e PBKDF2 em 115 projetos reais em Java, JavaScript e C# de 2 para 70 de 80](img/cobertura.png)
+
+## Assinaturas RSA e de curvas elípticas em C# (0.9.0)
+
+Quando você entra em um site, ele costuma entregar um token, que é um crachá digital. A assinatura prova que o crachá é verdadeiro. Muitas usam RSA ou curvas elípticas (ECDSA), e um computador quântico grande o bastante conseguiria falsificá-las. O pqscan já via a criação dessas chaves em C#, mas não a forma mais comum de assinar os tokens.
+
+| 60 projetos reais em C# | 0.8.0 | 0.9.0 |
+|---|---|---|
+| RSA | 37 | 94 |
+| ECDSA | 13 | 26 |
+| ECDH, troca de chaves | 8 | 8 |
+| **Total de usos encontrados, de 137** | **58** | **128** |
+| Projetos com algum desses achados | 10 | 20 |
+
+1. Os 60 projetos vieram de buscas no GitHub por temas de login e certificados, como `oauth2`, `openid-connect`, `identityserver4`, `authentication`, `saml` e `rsa`, com mais de 20 estrelas e menos de 20 MB. São, portanto, projetos com mais chance de usar assinaturas do que a média. Nenhum tinha sido usado antes.
+2. A lista foi fechada antes de escrever as regras, e as regras foram gravadas (commit) antes de baixar o código. O 128 é o resultado dessas regras.
+3. Só os arquivos com termos ligados ao tema foram analisados: 1.396 de 8.875, em 41 projetos.
+4. Os 70 achados novos foram lidos um a um. Todos são reais. Entram na conta as linhas que conferem assinaturas ou listam os algoritmos aceitos, e não só as que assinam. São 67 de risco alto e 3 de risco médio.
+
+**Os 9 que faltaram:**
+
+| O que não foi encontrado | Vezes | Agora |
+|---|---|---|
+| `new RsaSecurityKey(...) { KeyId = ... }` e o mesmo com ECDSA, só no Semgrep | 2 | corrigido |
+| Duas chamadas na mesma cadeia contadas como uma, só no Semgrep | 1 | corrigido |
+| `AddSigningCredential(certificado, "RS256")` | 2 | falta |
+| Lista de algoritmos aceitos escrita como texto, como `["HS256", "RS256"]` | 2 | falta |
+| `RSA.Create` passado sem parênteses para outra função | 2 | falta |
+
+As correções vieram depois de ver estes projetos. Com elas, o número neles sobe para 131 nos dois motores, mas o que vale como medida é o 128. Ficam fora da conta o algoritmo escolhido por uma variável, o certificado carregado de um arquivo, que não diz no código qual algoritmo usa, e os nomes de algoritmos do SSH. JWT.Net, jose-jwt, as assinaturas da BouncyCastle e o Ed25519 têm regra, mas quase não apareceram nos projetos: foram testados com exemplos escritos para isso.
 
 ## SHA-2, SHA-3 e AES em C# (0.8.0)
 
@@ -91,7 +120,7 @@ Em Python e Go, dos 103 achados novos, 2 são críticos (MD5 da biblioteca pycry
 
 A leitura dos achados foi feita por IA (Claude), sem uma segunda conferência. O motor de texto, usado sem o Semgrep, não entende `from hashlib import sha256` e deu 1 alarme falso, em um texto de ajuda. Nele, uma chamada quebrada em várias linhas aparece como "HMAC", sem o hash. Em Java, JavaScript e C#, ele encontrou 67 dos 80, sem alarme falso.
 
-Em C#, os tokens assinados com `SecurityAlgorithms.RsaSha256`, `EcdsaSha256` e parecidos ainda não têm regra. Em JavaScript, o que foi medido é só HMAC e PBKDF2.
+Em JavaScript, o que foi medido é só HMAC e PBKDF2.
 
 ## Comparação com outras ferramentas (0.5.0)
 

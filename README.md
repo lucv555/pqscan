@@ -245,9 +245,9 @@ O arquivo [`tests/benchmark/casos.yaml`](tests/benchmark/casos.yaml) tem 100 cas
 
 Para rodar: `python tests/benchmark/benchmark.py --motor semgrep` (ou `--motor regex`). Os casos foram escritos junto com as regras, e código do mundo real é mais variado. Trate os números como teste de regressão, não como garantia. Casos novos são bem-vindos.
 
-Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan 0.5.0 achou toda a criptografia vulnerável dos exemplos, mas deixou passar AES, HMAC, PBKDF2 e hashes em Python e Go. A 0.7.0 corrige isso. Em 24 projetos reais, escolhidos antes de escrever as regras, ela encontrou 152 de 158 usos de hashes, HMAC e AES, contra 49 da versão anterior. A 0.8.0 faz o mesmo com SHA-2 e AES em C#: em outros 60 projetos, escolhidos do mesmo jeito, encontrou 365 de 366 chamadas diretas, contra 3 antes.
+Há também uma [comparação com outras 13 ferramentas](docs/comparativo.md) num conjunto independente. Nela o pqscan 0.5.0 achou toda a criptografia vulnerável dos exemplos, mas deixou passar AES, HMAC, PBKDF2 e hashes em Python e Go. A 0.7.0 corrige isso. Em 24 projetos reais, escolhidos antes de escrever as regras, ela encontrou 152 de 158 usos de hashes, HMAC e AES, contra 49 da versão anterior. A 0.8.0 faz o mesmo com SHA-2 e AES em C#: em outros 60 projetos, escolhidos do mesmo jeito, encontrou 365 de 366 chamadas diretas, contra 3 antes. A 0.9.0 cuida das assinaturas RSA e de curvas elípticas em C#, que um computador quântico quebraria: em mais 60 projetos, encontrou 128 de 137, contra 58 antes.
 
-![Barras comparando quantos usos de criptografia o pqscan encontra antes e depois das versões 0.7.0 e 0.8.0](docs/img/cobertura.png)
+![Barras comparando quantos usos de criptografia o pqscan encontra antes e depois das versões 0.7.0, 0.8.0 e 0.9.0](docs/img/cobertura.png)
 
 ## Limitações
 

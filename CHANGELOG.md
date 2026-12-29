@@ -1,5 +1,10 @@
 # Mudanças
 
+## 0.9.0
+- Em C#, encontra mais assinaturas e chaves RSA e de curvas elípticas, que um computador quântico quebraria: tokens de login JWT (`SecurityAlgorithms.RsaSha256`, `EcdsaSha256`, JWT.Net, jose-jwt, IdentityServer e OpenIddict), `RSASignaturePadding`, `GetRSAPrivateKey()`, assinaturas de XML e BouncyCastle. Em 60 projetos reais, passou de 58 para 128 usos encontrados, de 137, e corrigiu 3 dos 9 que faltavam depois da medição ([comparativo](docs/comparativo.md)).
+- **Mudança de comportamento:** esses achados são de risco alto (médio em código de teste) e **baixam a nota** de projetos em C# que os usam.
+- Se você usa `--comparar-com` em um projeto com C#, gere a base de novo com a 0.9.0. Senão, o que passou a ser encontrado aparece como novo e bloqueia o CI com `--falhar-em ALTO`.
+
 ## 0.8.0
 - Em C#, encontra SHA-256, SHA-384, SHA-512, SHA-3 e AES em qualquer modo, não só ECB. Em 60 projetos reais, passou de 3 para 365 usos encontrados, de 366 ([comparativo](docs/comparativo.md)).
 - Em C#, encontra também HMAC da biblioteca JWT.Net e de `IncrementalHash`, MD5 e SHA-1 em `IncrementalHash`, `HashAlgorithm.Create("...")`, `CryptoConfig.CreateFromName("...")` e `SymmetricAlgorithm.Create("...")`, com o nome escrito no código.

@@ -157,6 +157,8 @@ CS_ASSINATURA = {
     "var c = new SigningCredentials(k, \"HS256\");": {"HMAC-SHA256"},
     "var k = new RsaSecurityKey(p);": {"RSA"},
     "var k = new ECDsaSecurityKey(e);": {"ECDSA"},
+    "var k = new RsaSecurityKey(p) { KeyId = i };": {"RSA"},
+    "var k = new ECDsaSecurityKey(e) { KeyId = i };": {"ECDSA"},
     "var a = new RS256Algorithm(cert);": {"RSA"},
     "var a = new ES256Algorithm(pub, priv);": {"ECDSA"},
     "var t = JWT.Encode(p, k, JwsAlgorithm.RS256);": {"RSA"},
@@ -237,6 +239,14 @@ def test_semgrep_segue_constante_e_texto_nao_conta(tmp_path):
     casos = {'final String ALG = "HmacSHA256";\nMac m = Mac.getInstance(ALG);': {"HMAC-SHA256"},
              'String ajuda = "use Mac.getInstance(\\"HmacSHA256\\")";': set()}
     assert achados(tmp_path, casos, "java", "semgrep") == casos
+
+
+@pytest.mark.parametrize("motor", MOTORES)
+def test_chamadas_em_cadeia_apontam_a_linha_certa(tmp_path, motor):
+    (tmp_path / "a.cs").write_text(MOLDE["cs"] % "servicos\n  .AddDevelopmentEncryptionCertificate()\n"
+                                   "  .AddDevelopmentSigningCertificate();\nvar r = cert\n  .GetRSAPrivateKey();", encoding="utf-8")
+    linhas = [f.location.rsplit(":", 1)[1] for f in code.scan(tmp_path, motor=motor)]
+    assert sorted(linhas) == ["6", "7", "9"]
 
 
 def test_uso_seguro_nao_baixa_a_nota(tmp_path):
