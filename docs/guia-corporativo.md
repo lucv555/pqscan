@@ -82,7 +82,7 @@ Para levar a outra ferramenta, veja [interoperabilidade](interoperabilidade.md).
 ```bash
 cd pqscan
 git fetch --tags
-git checkout v0.7.0                    # a versão que você quer
+git checkout v0.7.1                    # a versão que você quer
 pipx install --force ".[semgrep]"
 python scripts/verificar_instalacao.py
 ```
